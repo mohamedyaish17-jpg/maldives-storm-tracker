@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   var ST = window.ST;
+  var MIL = document.body && document.body.getAttribute("data-site") === "milandhoo";
   var D = ST.days;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var NS = "http://www.w3.org/2000/svg";
@@ -100,8 +101,15 @@
       '<ellipse cx="390" cy="38" rx="46" ry="20" fill="#fff" stroke="#D3DEE8"/><text x="390" y="43" text-anchor="middle" font-size="14" fill="' + C.grey + '">Sri Lanka</text>' +
       '<rect x="86" y="85" width="48" height="130" rx="14" fill="rgba(26,166,168,.22)"/>' +
       '<line x1="110" x2="110" y1="40" y2="275" stroke="#9DB6C6" stroke-width="2"/>';
-    [55, 105, 195, 265].forEach(function (y) { h += '<circle cx="110" cy="' + y + '" r="5.5" fill="' + C.head + '"/>'; });
-    h += '<text x="124" y="60" font-size="15" fill="' + C.grey + '">North atolls</text>' +
+    [55, 105, 195, 265].forEach(function (y) { if (MIL && y === 55) return; h += '<circle cx="110" cy="' + y + '" r="5.5" fill="' + C.head + '"/>'; });
+    if (MIL) {
+      h += '<circle cx="110" cy="55" r="15" fill="none" stroke="#E8C15A" stroke-width="2" opacity=".85"/>' +
+        '<circle cx="110" cy="55" r="8" fill="#E8C15A" stroke="#fff" stroke-width="2.5"/>' +
+        '<text x="124" y="60" font-size="16" fill="' + C.head + '" font-weight="700">Sh. Milandhoo</text>';
+    } else {
+      h += '<text x="124" y="60" font-size="15" fill="' + C.grey + '">North atolls</text>' + '';
+    }
+    h += '' +
       '<text x="124" y="110" font-size="17" fill="' + C.head + '" font-weight="600">Malé</text>' +
       '<text x="124" y="200" font-size="17" fill="' + C.head + '" font-weight="600">Laamu</text>' +
       '<text x="124" y="270" font-size="15" fill="' + C.grey + '">Addu (south)</text>' +
@@ -330,6 +338,12 @@
       h += '<circle class="dot" cx="' + x + '" cy="' + y + '" r="8" fill="' + LEVEL_COL[0] + '" stroke="#fff" stroke-width="2"/>';
       h += '<text class="lab" x="' + lx + '" y="' + (y - 2) + '" text-anchor="' + anchor + '">' + a.name + "</text>";
       h += '<text class="code" x="' + lx + '" y="' + (y + 13) + '" text-anchor="' + anchor + '">' + a.short + " · " + (a.region === "north" ? "North" : a.region === "south" ? "South" : "Central") + "</text>";
+      if (MIL && a.id === "sh") {
+        var pw = 132, ph = 22, px0 = right ? x + 20 : x - 20 - pw, py0 = y + 20;
+        h += '<g class="mil-pin" aria-hidden="true"><rect x="' + px0 + '" y="' + py0 + '" width="' + pw + '" height="' + ph + '" rx="11" fill="#0A2A40" stroke="#E8C15A" stroke-width="1.5"/>' +
+          '<circle cx="' + (px0 + 12) + '" cy="' + (py0 + 11) + '" r="4" fill="#E8C15A"/>' +
+          '<text x="' + (px0 + 22) + '" y="' + (py0 + 15) + '" font-size="12" font-weight="600" fill="#fff">Milandhoo island</text></g>';
+      }
       h += "</g>";
     });
     svg.innerHTML = h;
@@ -344,6 +358,7 @@
         dot.setAttribute("fill", LEVEL_COL[lv]);
         dot.setAttribute("r", on ? "11" : "8");
         dot.setAttribute("stroke", on ? C.navy : "#fff");
+        if (MIL && a.id === "sh") { dot.setAttribute("stroke", "#E8C15A"); dot.setAttribute("stroke-width", "3.5"); }
         glow.setAttribute("fill", LEVEL_COL[lv]);
         glow.setAttribute("opacity", lv === 0 ? (on ? ".28" : "0") : (on ? ".45" : ".28"));
         glow.setAttribute("r", on ? "26" : (lv > 1 ? "20" : "16"));
@@ -397,6 +412,12 @@
       if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (err) {} }
     }
 
+    if (MIL) {
+      selected = "sh";
+      // desktop: side card opens straight away; phone: bottom sheet would cover the chain, so show a compact summary chip instead
+      if (!window.matchMedia("(max-width: 760px)").matches) openSheet("sh");
+      else paint();
+    }
     svg.querySelectorAll(".atoll-node").forEach(function (g) {
       var go = function () { openSheet(g.getAttribute("data-id")); };
       g.addEventListener("click", go);
@@ -453,13 +474,31 @@
     document.addEventListener("click", function (e) { if (!e.target.closest(".find")) hideSugs(); });
   }
 
+  /* ---------- Milandhoo copy: northern atolls outlook from ST.regions.north (data.js) ---------- */
+  function initMilandhoo() {
+    if (!MIL) return;
+    var r = ST.regions && ST.regions.north; if (!r) return;
+    ["expect", "when", "good"].forEach(function (k) {
+      $$('[data-r="' + k + '"]').forEach(function (li) { li.textContent = r[k] || ""; if (!r[k]) li.hidden = true; });
+    });
+  }
+
   /* ---------- ready checklist ---------- */
   function initReady() {
     var list = $("#checks"); if (!list) return;
     var saved = [];
     try { saved = JSON.parse(store("st-ready") || "[]"); } catch (e) { saved = []; }
-    var state = ST.ready.map(function (_, i) { return !!saved[i]; });
-    list.innerHTML = ST.ready.map(function (t, i) {
+    var items = ST.ready;
+    if (MIL) {
+      // same checklist, phrased for island life on Sh. Milandhoo (no local facts added)
+      var MIL_READY = {
+        "Sandbags ready at doorways and low spots": "Sandbags ready at doorways and low-lying spots on the island",
+        "Boats and moorings secured (if you own or run one)": "Boats and moorings secured in the harbour (if you own or run one)"
+      };
+      items = ST.ready.map(function (x) { return MIL_READY[x] || x; });
+    }
+    var state = items.map(function (_, i) { return !!saved[i]; });
+    list.innerHTML = items.map(function (t, i) {
       return '<button type="button" class="check" data-i="' + i + '" aria-pressed="' + state[i] + '"><span class="box"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>' + t + "</span></button>";
     }).join("");
     var bar = $("#progress"), msg = $("#readyMsg"), count = $("#readyCount");
@@ -764,6 +803,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initDayCard(); initMap(); initScrubber(); initCards(); initChart(); initAtoll(); initReady();
+    initMilandhoo();
     initCounters(); initReveal(); initParallax(); initHeatTints(); initHeroFx(); initInteract();
     listeners.forEach(function (fn) { fn(day, "init"); });
   });

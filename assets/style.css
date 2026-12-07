@@ -437,3 +437,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   .tile.lift,.strip .s,.tel,.day-card{transform:none!important}
   .tabbar .tab-pill.go{transition:none}
 }
+
+/* ===== Sh. Milandhoo copy (/milandhoo/) ===== */
+.tel.local{gap:0;padding:14px 16px}
+.tel.local .numline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:44px;padding:4px 0;color:var(--head);text-decoration:none;border-bottom:1px solid rgba(18,138,140,.12);position:relative;z-index:1}
+.tel.local .numline:last-of-type{border-bottom:0}
+.tel.local .num{font-size:28px}
+.tel.local .call{margin-top:0;white-space:nowrap}
+.tel.local .name{margin-top:8px;font-weight:600;color:var(--head)}
+.tel.local .numline:hover .num,.tel.local .numline:focus-visible .num{color:var(--peri)}
+.tel.local .numline:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
+.tel.local .numline .call::after{content:" \2192";display:inline-block;transition:transform .2s ease}
+.tel.local .numline:hover .call::after{transform:translateX(4px)}
+@media (max-width:520px){.tel.local .num{font-size:26px}}
+.north-card .bits{margin-top:10px}
+.mil-pin{pointer-events:none}
+@media (max-width:520px){.grid.sm.local-grid{grid-template-columns:1fr}.tel.local{padding:12px 16px}.tel.local .num{font-size:30px}}
