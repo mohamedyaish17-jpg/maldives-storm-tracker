@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "15"
+V = "18"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -21,6 +21,12 @@ def updated_label():
     return "Updated " + s
 UPDATED = updated_label()
 SCALE = """<div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>"""
+
+THEME = {"index.html": "home", "map.html": "map", "atoll.html": "atoll", "ready.html": "ready", "emergency.html": "help"}
+FX_SUN = '<div class="fx-sun" aria-hidden="true"></div>'
+FX_BEAM = '<div class="fx-beam" aria-hidden="true"><i class="tower"></i><i class="lamp"></i><b class="beam"></b></div>'
+SEA = '<div class="sea" aria-hidden="true">' + "".join(
+    f'<i class="wv" style="--t:{i*11}%;--d:{18+(i*5)%17}s;--o:{0.30+0.05*(i%4):.3f};--dir:{"normal" if i%2==0 else "reverse"}"></i>' for i in range(9)) + '</div>'
 
 ICON = {
  "home": '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -93,7 +99,7 @@ def head(title, desc, page):
 <script src="assets/data.js?v={V}" defer></script>
 <script src="assets/app.js?v={V}" defer></script>
 </head>
-<body>
+<body data-theme="{THEME[page]}">
 <a class="skip" href="#main">Skip to content</a>
 '''
 
@@ -110,13 +116,13 @@ def foot(page):
     return f'''<footer class="site-footer"><div class="wrap">
 <p>Created by YAVE 🌊</p>
 </div></footer>
-<nav class="tabbar" aria-label="Pages">{tabs}</nav>
+<nav class="tabbar" aria-label="Pages"><span class="tab-pill" aria-hidden="true"></span>{tabs}</nav>
 </body>
 </html>
 '''
 
-def page_head(eyebrow, h1, lede):
-    return f'''<section class="page-head"><canvas class="wind-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
+def page_head(eyebrow, h1, lede, fx=""):
+    return f'''<section class="page-head"><canvas class="wind-field" aria-hidden="true"></canvas>{fx}<div class="glow" aria-hidden="true"></div><div class="wrap">
 <span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p>{lede}</p></div>{WAVES}</section>
 '''
 
@@ -129,7 +135,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 <p class="hero-tag">{SITE_TAGLINE}</p>
 <p class="lede">What is expected, when, and what to do — 10–14 December 2026.</p>
 <div class="hero-media">
-<div class="hero-img"><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1280w" sizes="(max-width: 1040px) 100vw, 1008px" width="1280" height="720" alt="Illustration of a small island with palms under evening storm clouds over a teal ocean" fetchpriority="high"></div>
+<div class="hero-img"><canvas class="rain-field" aria-hidden="true"></canvas><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1280w" sizes="(max-width: 1040px) 100vw, 1008px" width="1280" height="720" alt="Illustration of a small island with palms under evening storm clouds over a teal ocean" fetchpriority="high"></div>
 <div class="glass" id="dayCard">
 <div class="glass-top"><span class="pill-ghost">Maldives waters · pick a day in December</span><span class="muted-w" data-f="long">Monday 7 December</span></div>
 <div class="chips dark" style="margin-top:14px" role="group" aria-label="Choose a day"></div>
@@ -223,7 +229,7 @@ atoll = head(f"{SITE_NAME} · Your atoll",
 </div>
 <div class="atoll-layout">
 <div class="chain-wrap">
-<svg id="atollChain" viewBox="0 0 360 980" role="img" aria-label="Stylised north-to-south chain of Maldives atolls"></svg>
+<div class="sea-frame">{SEA}<svg id="atollChain" viewBox="0 0 360 980" role="img" aria-label="Stylised north-to-south chain of Maldives atolls"></svg></div>
 <div class="scale scale-outlook" role="img" aria-label="Colour scale for the MMS regional outlook, from not yet or calm through to higher expected weather">
 <div class="scale-bar"></div>
 <div class="scale-ticks"><span>Calm / not yet</span><span>Higher outlook</span></div>
@@ -249,7 +255,7 @@ atoll = head(f"{SITE_NAME} · Your atoll",
 # ---------------- ready ----------------
 ready = head(f"{SITE_NAME} · Get ready",
   "A simple, calm checklist to prepare your home, family and boat for the rain, wind and rough seas expected in the Maldives on 10–14 December.", "ready.html") + nav("ready.html") + page_head(
-  "Get ready", "Am I ready?", "Simple, low-cost steps. Worth doing even if the weather turns out milder.") + f'''
+  "Get ready", "Am I ready?", "Simple, low-cost steps. Worth doing even if the weather turns out milder.", fx=FX_SUN) + f'''
 <main id="main"><div class="wrap stack">
 <section class="card reveal" id="readyCard"><h2>Your checklist</h2><p class="sub">Tap what you have already done. Your ticks stay on this device only.</p>
 <div class="checks" id="checks"></div>
@@ -286,7 +292,7 @@ NUMS = [("119","Police Service"),("118","Fire and Rescue Service"),("100","Natio
 tels = "".join(f'<a class="tel lift" href="tel:{n}"><span class="num">{n}</span><span class="name">{name}</span><span class="call">Tap to call</span></a>' for n,name in NUMS)
 emerg = head(f"{SITE_NAME} · Emergency numbers",
   "Verified Maldives emergency numbers: police, fire and rescue, ambulance, coast guard, NDMA and the Maldivian Red Crescent. Tap to call.", "emergency.html") + nav("emergency.html") + page_head(
-  "Emergency", "Help is a tap away", "Keep these handy. On a phone, tap a number to call it.") + f'''
+  "Emergency", "Help is a tap away", "Keep these handy. On a phone, tap a number to call it.", fx=FX_BEAM) + f'''
 <main id="main"><div class="wrap stack">
 <section class="card reveal"><h2>Emergency numbers</h2><p class="sub">Listed on the NDMA website (ndma.gov.mv), except the Malé City Council hotline.</p>
 <div class="grid sm">{tels}</div>

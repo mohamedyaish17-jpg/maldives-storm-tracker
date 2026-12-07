@@ -265,7 +265,8 @@ body{background:
   radial-gradient(ellipse 45% 50% at 88% 88%,rgba(46,207,154,.22),transparent 50%),
   linear-gradient(165deg,#061525 0%,#0A2A40 48%,#0C3D4A 100%)}
 .wind-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.hero .wrap,.page-head .wrap,.waves{position:relative;z-index:1}
+.hero .wrap,.page-head .wrap{position:relative;z-index:1}
+.waves{position:absolute;z-index:1}
 .glow{background:radial-gradient(circle,rgba(26,166,168,.42),transparent 65%);z-index:0}
 .hero-media::after{background:linear-gradient(180deg,rgba(6,21,37,.12) 0%,rgba(6,21,37,.45) 55%,rgba(6,21,37,.92) 100%)}
 .glass{background:rgba(6,21,37,.62);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
@@ -358,4 +359,90 @@ body{background:
 @media (prefers-reduced-motion:reduce){
   .sheet{transition:none}
   #atollChain .dot,#atollChain .glowc{transition:none}
+}
+
+/* ===== weather fx + interactive layer ===== */
+.wind-field{width:100%;height:100%}
+.hero-img{position:relative}
+.rain-field{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.fx-sun,.fx-beam{position:absolute;pointer-events:none;z-index:0}
+.fx-sun{right:-18%;top:-70%;width:min(95vw,720px);aspect-ratio:1;
+  background:radial-gradient(circle,rgba(255,228,150,.6) 0,rgba(255,228,150,.2) 13%,transparent 36%),
+  repeating-conic-gradient(from 0deg,rgba(255,232,160,.17) 0 4deg,transparent 4deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#000 28%,transparent 66%);mask:radial-gradient(circle,#000 0,#000 28%,transparent 66%);
+  animation:sunspin 140s linear infinite}
+@keyframes sunspin{to{transform:rotate(360deg)}}
+.fx-beam{right:9%;top:30%;width:0;height:0}
+.fx-beam .lamp{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#FFE9A8;box-shadow:0 0 16px 5px rgba(255,233,168,.55),0 0 54px 18px rgba(255,233,168,.22);animation:lamp 4.2s ease-in-out infinite}
+.fx-beam .tower{position:absolute;left:-7px;top:7px;width:14px;height:44px;background:linear-gradient(#EAF3F5,#8FA9B1);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);opacity:.5}
+.fx-beam .beam{position:absolute;left:0;top:-34px;width:min(112vw,780px);height:68px;transform-origin:0 50%;
+  background:linear-gradient(90deg,rgba(255,236,170,.26),rgba(255,236,170,.08) 55%,transparent);
+  clip-path:polygon(0 46%,100% 0,100% 100%,0 54%);transform:rotate(166deg);animation:sweep 7s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(163deg)}to{transform:rotate(199deg)}}
+@keyframes lamp{50%{opacity:.7;transform:scale(.88)}}
+
+/* rolling waves under the atoll chain */
+.sea-frame{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(26,166,168,.13) 60%,rgba(18,138,140,.2))}
+.sea{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sea .wv{position:absolute;left:0;top:var(--t);width:calc(100% + 200px);height:60px;opacity:var(--o);animation:roll var(--d) linear infinite;animation-direction:var(--dir);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231AA6A8'/%3E%3Cstop offset='1' stop-color='%231AA6A8' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 16C25 4 75 4 100 16S175 28 200 16V60H0z' fill='url(%23g)'/%3E%3C/svg%3E") repeat-x;background-size:200px 60px}
+@keyframes roll{to{transform:translateX(-200px)}}
+.sea-frame #atollChain{position:relative;z-index:1}
+.chain-wrap{margin-top:8px}
+
+/* scroll reveal stagger (uses `translate`, so it composes with tilt transforms) */
+.reveal .grid>*,.reveal .checks>*,.reveal ol.steps>li,.strip.reveal>.s{opacity:0;translate:0 12px;
+  transition:transform .18s ease,box-shadow .25s ease,background .2s,border-color .2s,color .2s,opacity .5s ease calc(var(--i,0)*55ms + 120ms),translate .5s ease calc(var(--i,0)*55ms + 120ms)}
+.reveal.in .grid>*,.reveal.in .checks>*,.reveal.in ol.steps>li,.strip.reveal.in>.s{opacity:1;translate:0 0}
+
+/* interactive: ripple, ring glow, press, tilt */
+.chip,.tab,.day-card,.tile.lift,.tel,.check,.sheet-close,.strip .s,.nav-links a,.sugs button,.tabbar a{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.rip{position:absolute;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(46,207,154,.5),rgba(26,166,168,.2) 55%,transparent 70%);transform:scale(0);animation:rip .65s ease-out forwards}
+.tabbar .rip,.chips.dark .rip,.nav-links .rip{background:radial-gradient(circle,rgba(255,255,255,.45),rgba(255,255,255,.12) 55%,transparent 70%)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.chip::after,.tab::after,.day-card::after,.tile.lift::after,.tel::after,.check::after,.sheet-close::after,.strip .s::after,.nav-links a::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:var(--heat);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .25s ease}
+@media (hover:hover){
+  .chip:hover::after,.tab:hover::after,.day-card:hover::after,.tile.lift:hover::after,.tel:hover::after,.check:hover::after,.sheet-close:hover::after,.strip .s:hover::after,.nav-links a:hover::after{opacity:1}
+  .chip:hover,.tab:hover,.check:hover,.sheet-close:hover{box-shadow:0 8px 22px rgba(26,166,168,.22)}
+  .tile.lift:hover,.tel:hover,.day-card:hover,.strip .s:hover{box-shadow:0 14px 32px rgba(26,166,168,.24)}
+  .tile.lift:hover .ico{transform:rotate(-7deg) scale(1.1)}
+}
+.chip:focus-visible::after,.tab:focus-visible::after,.day-card:focus-visible::after,.tel:focus-visible::after,.check:focus-visible::after{opacity:1}
+.ico{transition:transform .25s ease}
+.chip:active,.tab:active,.check:active,.sheet-close:active,.sugs button:active{transform:scale(.95)}
+.tile.lift,.tile.lift:hover,.tile.lift:active,.strip .s,.strip .s:hover,.tel,.tel:hover,.tel:active,.day-card,.day-card:hover,.day-card:active,.day-card[aria-pressed="true"]{
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)) scale(var(--s,1))}
+.day-card[aria-pressed="true"]{--ty:-3px}
+@media (hover:hover){.tile.lift:hover,.tel:hover,.day-card:hover,.strip .s:hover{--ty:-3px}}
+.tile.lift:active,.tel:active,.day-card:active{--s:.97}
+.tel .call::after{content:" \2192";display:inline-block;transition:transform .2s ease}
+.tel:hover .call::after{transform:translateX(5px)}
+.sheet-safe a::after{content:" \2192";display:inline-block;transition:transform .2s ease}
+.sheet-safe a:hover::after,.sheet-safe a:focus-visible::after{transform:translateX(4px)}
+.atoll-node:hover .glowc{opacity:.55}
+.atoll-node:focus-visible{outline:none}
+.atoll-node:focus-visible .hit{stroke:#0C3D48;stroke-width:3;fill:rgba(255,255,255,.4)}
+
+/* sliding active pill in the tab bar */
+.tab-pill{display:none}
+@media (max-width:760px){
+  .tabbar .tab-pill{display:block;position:absolute;left:6px;top:6px;height:52px;width:calc((100% - 12px)/5);border-radius:16px;background:linear-gradient(165deg,#128A8C,#1FA87A);box-shadow:0 6px 18px rgba(31,168,122,.35);pointer-events:none;z-index:0}
+  .tabbar .tab-pill.go{transition:transform .45s cubic-bezier(.3,1.25,.4,1)}
+  .tabbar a{z-index:1}
+  .tabbar.has-pill a[aria-current="page"]{background:transparent}
+  .glass{backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15)}
+}
+
+/* visible focus rings (AA on light and dark) */
+a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #0E7C7E;outline-offset:3px}
+.hero a:focus-visible,.hero button:focus-visible,.page-head a:focus-visible,.glass button:focus-visible,.tabbar a:focus-visible,.site-header a:focus-visible{outline-color:#fff}
+.tabbar a:focus-visible{outline-offset:-3px}
+
+@media (prefers-reduced-motion:reduce){
+  .wind-field,.rain-field,.rip{display:none}
+  .fx-sun,.fx-beam .beam,.fx-beam .lamp,.sea .wv{animation:none!important}
+  .reveal .grid>*,.reveal .checks>*,.reveal ol.steps>li,.strip.reveal>.s{opacity:1;translate:none}
+  .tile.lift,.strip .s,.tel,.day-card{transform:none!important}
+  .tabbar .tab-pill.go{transition:none}
 }
