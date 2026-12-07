@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "12"
+V = "13"
 
 ICON = {
  "home": '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -156,6 +156,13 @@ mapp = head(f"{SITE_NAME} · Storm map",
   "Scrub through 7–14 December and see the depression's approximate path toward the Maldives, with the wind forecast for each day.", "map.html") + nav("map.html") + page_head(
   "Storm map", "The days ahead", "Swipe the day cards or drag the scrubber to move the marker.") + f'''
 <main id="main"><div class="wrap stack">
+<section class="card reveal" id="liveWind">
+<h2>Live wind map</h2>
+<div class="windy-wrap">
+<iframe title="Live ECMWF surface wind forecast for the Maldives, from Windy.com" src="https://embed.windy.com/embed.html?type=map&amp;location=coordinates&amp;lat=3.5&amp;lon=73.3&amp;zoom=5&amp;overlay=wind&amp;product=ecmwf&amp;level=surface&amp;metricWind=km%2Fh&amp;marker=false&amp;calendar=now" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen" allowfullscreen></iframe>
+</div>
+<p class="note">Live forecast model by Windy.com (ECMWF). Model guidance, not an official warning.</p>
+</section>
 <section class="card reveal"><h2>Pick a day</h2><p class="sub">Swipe the cards, drag the scrubber, or tap a day marker on the map.</p>
 <div class="rail" id="dayRail" aria-label="Days, 7 to 14 December"></div>
 <p class="swipe-hint">Swipe for more days</p>

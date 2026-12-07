@@ -24,9 +24,9 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=12">
-<script src="assets/data.js?v=12" defer></script>
-<script src="assets/app.js?v=12" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=13">
+<script src="assets/data.js?v=13" defer></script>
+<script src="assets/app.js?v=13" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,6 +42,13 @@
 </div></section>
 
 <main id="main"><div class="wrap stack">
+<section class="card reveal" id="liveWind">
+<h2>Live wind map</h2>
+<div class="windy-wrap">
+<iframe title="Live ECMWF surface wind forecast for the Maldives, from Windy.com" src="https://embed.windy.com/embed.html?type=map&amp;location=coordinates&amp;lat=3.5&amp;lon=73.3&amp;zoom=5&amp;overlay=wind&amp;product=ecmwf&amp;level=surface&amp;metricWind=km%2Fh&amp;marker=false&amp;calendar=now" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen" allowfullscreen></iframe>
+</div>
+<p class="note">Live forecast model by Windy.com (ECMWF). Model guidance, not an official warning.</p>
+</section>
 <section class="card reveal"><h2>Pick a day</h2><p class="sub">Swipe the cards, drag the scrubber, or tap a day marker on the map.</p>
 <div class="rail" id="dayRail" aria-label="Days, 7 to 14 December"></div>
 <p class="swipe-hint">Swipe for more days</p>
