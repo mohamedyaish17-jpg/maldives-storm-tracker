@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your atoll · Maldives Storm Tracker</title>
+<meta name="description" content="What the northern, central and southern atolls of the Maldives should expect from the December depression, and when.">
+<meta name="theme-color" content="#0B0B3F">
+<link rel="canonical" href="https://maldives-storm-tracker.onrender.com/atoll.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maldives Storm Tracker">
+<meta property="og:title" content="Your atoll · Maldives Storm Tracker">
+<meta property="og:description" content="What the northern, central and southern atolls of the Maldives should expect from the December depression, and when.">
+<meta property="og:url" content="https://maldives-storm-tracker.onrender.com/atoll.html">
+<meta property="og:image" content="https://maldives-storm-tracker.onrender.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration of a small island under evening storm clouds over a calm teal ocean">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your atoll · Maldives Storm Tracker">
+<meta name="twitter:description" content="What the northern, central and southern atolls of the Maldives should expect from the December depression, and when.">
+<meta name="twitter:image" content="https://maldives-storm-tracker.onrender.com/assets/og-image.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/style.css?v=6">
+<script src="assets/data.js?v=6" defer></script>
+<script src="assets/app.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="30" height="30"><span>Storm Tracker<small>Maldives · Dec 2026</small></span></a>
+<nav aria-label="Main"><ul class="nav-links"><li><a href="index.html">Overview</a></li><li><a href="map.html">Storm map</a></li><li><a href="atoll.html" aria-current="page">Your atoll</a></li><li><a href="ready.html">Get ready</a></li><li><a href="emergency.html">Emergency</a></li></ul></nav>
+</div></header>
+<section class="page-head"><div class="glow" aria-hidden="true"></div><div class="wrap">
+<span class="eyebrow">Your atoll</span><h1>What to expect where you are</h1><p>Choose your region to see what MMS and its meteorologists have said for your area.</p></div><div class="waves" aria-hidden="true">
+<svg class="w1" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#38A8D8" fill-opacity=".25" d="M0 38c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v32H0z"/></svg>
+<svg class="w2" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#6B6BF0" fill-opacity=".25" d="M0 46c120 18 240 18 360 0s240-18 360 0 240 18 360 0 240-18 360 0v24H0z"/></svg>
+<svg class="w3" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#F4F8FB" d="M0 54c120-12 240-12 360 0s240 12 360 0 240-12 360 0 240 12 360 0v16H0z"/></svg>
+</div></section>
+
+<main id="main"><div class="wrap stack">
+<section class="card reveal" id="atoll"><h2>Choose your region</h2><p class="sub">Tap a region, then pick a day to see where it sits in the MMS weather window.</p>
+<div class="tabs" role="tablist" aria-label="Region">
+<button class="tab" role="tab" data-r="north" aria-controls="atollPanel">North</button>
+<button class="tab" role="tab" data-r="central" aria-controls="atollPanel">Central</button>
+<button class="tab" role="tab" data-r="south" aria-controls="atollPanel">South</button>
+</div>
+<div class="chips" id="atollDays" role="group" aria-label="Choose a day" style="margin:16px 0 14px"></div>
+<span class="status-pill before" data-f="apill" aria-live="polite"></span>
+<div class="grid" id="atollPanel" role="tabpanel" aria-live="polite">
+<div class="tile icon"><span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8.5" r="2.5"/><path d="M10 17.5s-5.5-5-5.5-9a5.5 5.5 0 0 1 11 0c0 4-5.5 9-5.5 9z"/></svg></span><div><div class="tiny" data-f="rlabel"></div><p data-f="expect"></p></div></div>
+<div class="tile icon"><span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4l2.5 2"/></svg></span><div><div class="tiny">When</div><p data-f="when"></p></div></div>
+<div class="tile icon"><span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM10 9v5M10 6.2v.1"/></svg></span><div><div class="tiny">Good to know</div><p data-f="good"></p></div></div>
+</div>
+<p class="note">MMS has not published separate arrival times for each atoll.</p>
+</section>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="index.html">Overview</a><a href="map.html">Storm map</a><a href="atoll.html">Your atoll</a><a href="ready.html">Get ready</a><a href="emergency.html">Emergency</a></nav>
+<p>An independent summary of Maldives Meteorological Service and RSMC New Delhi bulletins, as of 5:30 PM MVT, 7 Dec 2026. Follow MMS for official warnings. Made by MYC2521.</p>
+</div></footer>
+<nav class="tabbar" aria-label="Pages"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="map.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 4l6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></a><a href="atoll.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg><span>Atoll</span></a><a href="ready.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Ready</span></a><a href="emergency.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Help</span></a></nav>
+</body>
+</html>
