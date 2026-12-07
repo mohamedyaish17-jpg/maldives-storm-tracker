@@ -3,7 +3,7 @@
 Run `python3 gen.py` after editing. Output files are committed, so no build step is needed to host."""
 import os
 SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com").rstrip("/")
-V = "7"
+V = "9"
 
 ICON = {
  "home": '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -93,7 +93,7 @@ def foot(page):
     flinks = "".join(f'<a href="{f}">{label}</a>' for f,_,label,_s in PAGES)
     return f'''<footer class="site-footer"><div class="wrap">
 <nav aria-label="Footer">{flinks}</nav>
-<p>An independent summary of Maldives Meteorological Service and RSMC New Delhi bulletins, as of 5:30 PM MVT, 7 Dec 2026. Follow MMS for official warnings. Made by MYC2521.</p>
+<p>Created by YAVE 🌊</p>
 </div></footer>
 <nav class="tabbar" aria-label="Pages">{tabs}</nav>
 </body>
@@ -111,7 +111,7 @@ index = head("Maldives Storm Tracker · 10–14 December 2026",
 <section class="hero"><div class="glow" aria-hidden="true"></div><div class="wrap">
 <span class="eyebrow">Independent summary · as of 5:30 PM MVT, 7 Dec 2026</span>
 <h1>Maldives Storm Tracker</h1>
-<p class="lede">10–14 December 2026. A calm, plain-English guide to the depression east of Malé: what is expected, when, and exactly what to do. You have days to prepare.</p>
+<p class="lede">What is expected, when, and what to do — 10–14 December 2026.</p>
 <div class="hero-media">
 <div class="hero-img"><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1280w" sizes="(max-width: 1040px) 100vw, 1008px" width="1280" height="720" alt="Illustration of a small island with palms under evening storm clouds over a teal ocean" fetchpriority="high"></div>
 <div class="glass" id="dayCard">
@@ -137,14 +137,14 @@ index = head("Maldives Storm Tracker · 10–14 December 2026",
 <div class="s"><div class="tiny">Calm on land until</div><div class="n">~10<small>Dec</small></div></div>
 <div class="s"><div class="tiny">Crossing window</div><div class="n">10–12<small>Dec</small></div></div>
 </div>
-<section class="card reveal"><h2>First, the steady facts</h2><p class="sub">What the Maldives Meteorological Service and local authorities have said.</p>
+<section class="card reveal"><h2>First, the steady facts</h2><p class="sub">From MMS and local authorities.</p>
 <div class="grid two">
-<div class="tile icon lift">{ico("globe")}<div><div class="t">Close to the equator</div><p>MMS says strong cyclones rarely threaten the Maldives. The islands sit so close to the equator that the spin that powers cyclones is practically absent.</p></div></div>
-<div class="tile icon lift">{ico("calendar")}<div><div class="t">About 80 years of records</div><p>MMS's records show no cyclone passing directly over the Maldives in about 80 years.</p></div></div>
-<div class="tile icon lift">{ico("wave")}<div><div class="t">A seasonal pattern</div><p>December starts the northeast monsoon, and westward-moving rain systems are a regular seasonal feature (MMS, via edition.mv).</p></div></div>
-<div class="tile icon lift">{ico("shield")}<div><div class="t">Time to prepare</div><p>Conditions are expected to stay calm until about 10 December. NDMA, MNDF, Police, Red Crescent, the Health Protection Agency and MMS have already met to coordinate, and councils are preparing pumps and sandbags.</p></div></div>
+<div class="tile icon lift">{ico("globe")}<div><div class="t">Close to the equator</div><ul class="bits"><li>Strong cyclones rarely threaten the Maldives (MMS).</li><li>The islands sit so close to the equator that the spin that powers cyclones is practically absent.</li></ul></div></div>
+<div class="tile icon lift">{ico("calendar")}<div><div class="t">About 80 years of records</div><p>No cyclone has passed directly over the Maldives in about 80 years (MMS).</p></div></div>
+<div class="tile icon lift">{ico("wave")}<div><div class="t">A seasonal pattern</div><ul class="bits"><li>December starts the northeast monsoon.</li><li>Westward-moving rain systems are a regular seasonal feature (MMS, via edition.mv).</li></ul></div></div>
+<div class="tile icon lift">{ico("shield")}<div><div class="t">Time to prepare</div><ul class="bits"><li>Calm conditions expected until about 10 December.</li><li>NDMA, MNDF, Police, Red Crescent, the Health Protection Agency and MMS have already met to coordinate.</li><li>Councils are preparing pumps and sandbags.</li></ul></div></div>
 </div>
-<p class="note">It is still worth taking seriously: MMS expects widespread rain, strong winds and rough seas from 10 to 14 December, and some islands may flood. Being ready is the best way to feel at ease.</p>
+<p class="note">MMS expects widespread rain, strong winds and rough seas from 10 to 14 December. Some islands may flood.</p>
 </section>
 <section class="grid cta-grid reveal" aria-label="Explore">
 <a class="card lift" href="map.html"><div class="t"><h2>Storm map</h2>{ico("arrow")}</div><p class="sub" style="margin-bottom:0">Scrub through the days and watch the system's approximate path.</p></a>
@@ -156,7 +156,7 @@ index = head("Maldives Storm Tracker · 10–14 December 2026",
 # ---------------- map ----------------
 mapp = head("Storm map · Maldives Storm Tracker",
   "Scrub through 7–14 December and see the depression's approximate path toward the Maldives, with the wind forecast for each day.", "map.html") + nav("map.html") + page_head(
-  "Storm map", "The days ahead", "Swipe the day cards or drag the scrubber to move the storm marker along its approximate path.") + f'''
+  "Storm map", "The days ahead", "Swipe the day cards or drag the scrubber to move the marker.") + f'''
 <main id="main"><div class="wrap stack">
 <section class="card reveal"><h2>Pick a day</h2><p class="sub">Swipe the cards, drag the scrubber, or tap a day marker on the map.</p>
 <div class="rail" id="dayRail" aria-label="Days, 7 to 14 December"></div>
@@ -165,7 +165,7 @@ mapp = head("Storm map · Maldives Storm Tracker",
 <input class="scrub" id="scrub" type="range" min="0" max="7" step="1" value="0">
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of the depression's approximate track toward the Maldives"></svg></div>
-<p class="note">Schematic only: approximate and not to scale. Only the 7 December position and the MMS 10–12 December crossing window come from bulletins; the day markers and the shaded band are drawn along the west-southwest heading to show the idea.</p>
+<ul class="bits note-bits"><li>Schematic only: approximate and not to scale.</li><li>Only the 7 December position and the MMS 10–12 December crossing window come from bulletins.</li><li>Day markers and the shaded band follow the west-southwest heading, to show the idea.</li></ul>
 </section>
 <section class="card reveal" id="readout" aria-live="polite"><h2>What that day looks like</h2><p class="sub">From MMS and RSMC New Delhi bulletins.</p>
 <span class="status-pill before" data-f="pill">Monday 7 December: Depression (RSMC)</span>
@@ -175,7 +175,7 @@ mapp = head("Storm map · Maldives Storm Tracker",
 <div class="tile icon">{ico("wave")}<div><div class="tiny">Sea</div><p data-f="sea"></p></div></div>
 <div class="tile icon">{ico("info")}<div><div class="tiny">What this means</div><p data-f="tip"></p></div></div>
 </div></section>
-<section class="card reveal"><h2>Wind forecast</h2><p class="sub">Hover or tap a day for its figures. RSMC sea-area forecast as reported by MV+; island conditions can differ.</p>
+<section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC sea-area forecast as reported by MV+; island conditions can differ.</p>
 <svg id="chart" viewBox="0 0 520 220" role="img" aria-label="Forecast sustained wind range and gusts, 7 to 11 December" style="width:100%;display:block"></svg>
 <p class="chart-tip" id="chartTip" aria-live="polite"></p>
 <p class="note">No wind figures have been published yet for 12 to 14 December.</p>
@@ -186,7 +186,7 @@ mapp = head("Storm map · Maldives Storm Tracker",
 # ---------------- atoll ----------------
 atoll = head("Your atoll · Maldives Storm Tracker",
   "What the northern, central and southern atolls of the Maldives should expect from the December depression, and when.", "atoll.html") + nav("atoll.html") + page_head(
-  "Your atoll", "What to expect where you are", "Choose your region to see what MMS and its meteorologists have said for your area.") + f'''
+  "Your atoll", "What to expect where you are", "Choose a region to see what MMS has said for your area.") + f'''
 <main id="main"><div class="wrap stack">
 <section class="card reveal" id="atoll"><h2>Choose your region</h2><p class="sub">Tap a region, then pick a day to see where it sits in the MMS weather window.</p>
 <div class="tabs" role="tablist" aria-label="Region">
@@ -209,7 +209,7 @@ atoll = head("Your atoll · Maldives Storm Tracker",
 # ---------------- ready ----------------
 ready = head("Get ready · Maldives Storm Tracker",
   "A simple, calm checklist to prepare your home, family and boat for the rain, wind and rough seas expected in the Maldives on 10–14 December.", "ready.html") + nav("ready.html") + page_head(
-  "Get ready", "Am I ready?", "Simple steps that cost little and are worth doing even if the weather turns out milder. You have days to do them.") + f'''
+  "Get ready", "Am I ready?", "Simple, low-cost steps. Worth doing even if the weather turns out milder.") + f'''
 <main id="main"><div class="wrap stack">
 <section class="card reveal" id="readyCard"><h2>Your checklist</h2><p class="sub">Tap what you have already done. Your ticks stay on this device only.</p>
 <div class="checks" id="checks"></div>
@@ -221,15 +221,22 @@ ready = head("Get ready · Maldives Storm Tracker",
 <section class="card reveal"><h2>At home</h2><p class="sub">From NDMA, the Maldivian Red Crescent and MMS guidance.</p>
 <ol class="steps">
 <li><b>Get sandbags ready</b>Place them at doorways and low spots now, not once water is at the door.</li>
-<li><b>Move valuables up</b>Lift electrical appliances and valuables out of reach of floodwater.</li>
-<li><b>Test water pumps</b>Check that pumps held by island councils or households work.</li>
-<li><b>Secure roofs and loose items</b>Fasten roofing and bring in or tie down items on balconies, rooftops and yards. Keep windows and doors closed in high-rise buildings.</li>
+<li><b>Move valuables up</b>Lift electrical appliances and valuables off the floor, out of reach of floodwater.</li>
+<li><b>Test water pumps</b>Check pumps held by island councils or households.</li>
+<li><b>Secure roofs and loose items</b>Fasten roofing; bring in or tie down balcony, rooftop and yard items. Keep windows and doors closed in high-rises.</li>
 <li><b>Trim trees and palms</b>Cut branches that could fall and cause damage.</li>
-<li><b>Stock essentials</b>NDMA urges residents to make sure essential supplies are available. Keep phones charged.</li>
-<li><b>Check on neighbours</b>Look in on elderly neighbours, people with disabilities and families in exposed areas, and pass accurate updates on in the languages spoken around you.</li>
+<li><b>Stock essentials</b>Keep essential supplies on hand and phones charged (NDMA).</li>
+<li><b>Check on neighbours</b>Look in on elderly neighbours, people with disabilities and families in exposed areas. Pass on accurate updates in the languages spoken around you.</li>
 </ol></section>
 <section class="sand reveal"><div class="t">Fishermen and boat operators</div>
-<p style="margin:6px 0 0">RSMC advises fishermen not to go out to sea; rough to high seas are forecast through 11 December. Check the latest MMS update before any sea trip, check moorings and safety equipment, secure vessels well before the weather changes, and follow NDMA and MNDF instructions.</p></section>
+<ul class="bits">
+<li>RSMC: do not go out to sea.</li>
+<li>Rough to high seas are forecast through 11 December.</li>
+<li>Check the latest MMS update before any sea trip.</li>
+<li>Check moorings and safety equipment.</li>
+<li>Secure vessels well before the weather changes.</li>
+<li>Follow NDMA and MNDF instructions.</li>
+</ul></section>
 </div></main>
 ''' + foot("ready.html")
 
@@ -243,7 +250,7 @@ emerg = head("Emergency numbers · Maldives Storm Tracker",
 <main id="main"><div class="wrap stack">
 <section class="card reveal"><h2>Emergency numbers</h2><p class="sub">Listed on the NDMA website (ndma.gov.mv), except the Malé City Council hotline.</p>
 <div class="grid sm">{tels}</div>
-<p class="note">The Malé City Council number is from its own 6 December post, as reported by Sun Online. Some foreign travel advice lists 102 for an ambulance; NDMA lists 100.</p>
+<ul class="bits note-bits"><li>Malé City Council hotline: from its 6 December post, as reported by Sun Online.</li><li>Some foreign travel advice lists 102 for an ambulance; NDMA lists 100.</li></ul>
 </section>
 </div></main>
 ''' + foot("emergency.html")

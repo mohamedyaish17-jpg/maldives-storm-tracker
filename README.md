@@ -5,4 +5,4 @@ An independent summary of Maldives Meteorological Service (MMS) and RSMC New Del
 
 Plain HTML/CSS/JS, no build step needed. Pages are generated from `gen.py` (`python3 gen.py`) and committed.
 
-Made by MYC2521.
+Created by YAVE.
