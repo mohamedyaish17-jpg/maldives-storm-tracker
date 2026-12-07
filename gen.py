@@ -334,7 +334,7 @@ def _mil_tile(name, nums):
     rows = "".join(f'<a class="numline" href="tel:+960{n}" aria-label="Call {name}, {n}"><span class="num">{n}</span><span class="call">Tap to call</span></a>' for n in nums)
     return f'<div class="tel local lift">{rows}<span class="name">{name}</span></div>'
 MIL_CONTACTS = ('''<section class="card reveal" id="milContacts"><h2>Milandhoo</h2><p class="sub">Local contacts on Sh. Milandhoo. Tap a number to call it.</p>
-<div class="grid sm local-grid">''' + "".join(_mil_tile(n, nums) for n, nums in MIL_LOCAL) + "</div>\n</section>\n") if MIL else ""
+<div class="grid sm local-grid">''' + "".join(_mil_tile(n, nums) for n, nums in MIL_LOCAL) + "</div>\n</section>\n")
 # ---------------- emergency ----------------
 NUMS = [("119","Police Service"),("118","Fire and Rescue Service"),("100","National Ambulance Service"),("191","Coast Guard (MNDF)"),
         ("115","National Disaster Management Authority"),("3333456","NDMA landline"),("1425","Maldivian Red Crescent"),("1622","Malé City Council flood hotline (Malé)")]
@@ -343,7 +343,7 @@ emerg = head(f"{SITE_NAME} · Milandhoo · Emergency numbers" if MIL else f"{SIT
   "Verified Maldives emergency numbers: police, fire and rescue, ambulance, coast guard, NDMA and the Maldivian Red Crescent. Tap to call.", "emergency.html") + nav("emergency.html") + page_head(
   "Emergency", "Help is a tap away", "Keep these handy. On a phone, tap a number to call it.", fx=FX_BEAM) + f'''
 <main id="main"><div class="wrap stack">
-{MIL_CONTACTS}<section class="card reveal"><h2>{"National emergency numbers" if MIL else "Emergency numbers"}</h2><p class="sub">Listed on the NDMA website (ndma.gov.mv), except the Malé City Council hotline.</p>
+{MIL_CONTACTS}<section class="card reveal"><h2>National emergency numbers</h2><p class="sub">Listed on the NDMA website (ndma.gov.mv), except the Malé City Council hotline.</p>
 <div class="grid sm">{tels}</div>
 </section>
 </div></main>
