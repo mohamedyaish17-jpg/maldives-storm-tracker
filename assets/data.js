@@ -1,5 +1,6 @@
 /* All figures come from MMS and RSMC New Delhi bulletins as reported on 7 Dec 2026 (as of 5:30 PM MVT). */
 window.ST = {
+  siteName: "Kanduhiyaa",
   asOf: "5:30 PM MVT, 7 Dec 2026",
   days: [
     {short:"Mon 7",num:7,wd:"Mon",long:"Monday 7 December",stage:"Depression (RSMC)",wind:"40–50 km/h",gusts:"60 km/h",sea:"Slight, 2–4 ft at Hulhulé (MMS)",seaShort:"Slight, 2–4 ft",rain:"Isolated showers at Hulhulé (MMS)",rainShort:"Isolated showers",tip:"A good day to start preparing. Wind is RSMC sea-area; MMS showed light winds in Malé at 5 PM."},

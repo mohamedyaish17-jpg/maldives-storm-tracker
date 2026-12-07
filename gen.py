@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Tiny generator: writes the five HTML pages with a shared header, tab bar and footer.
 Run `python3 gen.py` after editing. Output files are committed, so no build step is needed to host."""
-import os
+import os, json
 SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com").rstrip("/")
-V = "9"
+# Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
+SITE_NAME = "Kanduhiyaa"
+SITE_TAGLINE = "Maldives Storm Tracker"
+V = "11"
 
 ICON = {
  "home": '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -56,7 +59,7 @@ def head(title, desc, page):
 <meta name="theme-color" content="#0B0B3F">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Maldives Storm Tracker">
+<meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
@@ -83,7 +86,7 @@ def head(title, desc, page):
 def nav(page):
     links = "".join(f'<li><a href="{f}"{" aria-current=\"page\"" if f==page else ""}>{label}</a></li>' for f,_,label,_s in PAGES)
     return f'''<header class="site-header"><div class="wrap nav">
-<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="30" height="30"><span>Storm Tracker<small>Maldives · Dec 2026</small></span></a>
+<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="30" height="30"><span class="wordmark"><span class="wordmark-name">{SITE_NAME}</span><small>{SITE_TAGLINE}</small></span></a>
 <nav aria-label="Main"><ul class="nav-links">{links}</ul></nav>
 </div></header>
 '''
@@ -106,11 +109,12 @@ def page_head(eyebrow, h1, lede):
 '''
 
 # ---------------- index ----------------
-index = head("Maldives Storm Tracker · 10–14 December 2026",
+index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
   "A calm, plain-English guide to the depression east of Malé: what is expected, when, and exactly what to do. You have days to prepare.", "index.html") + nav("index.html") + f'''
 <section class="hero"><div class="glow" aria-hidden="true"></div><div class="wrap">
 <span class="eyebrow">Independent summary · as of 5:30 PM MVT, 7 Dec 2026</span>
-<h1>Maldives Storm Tracker</h1>
+<h1 class="wordmark-name">{SITE_NAME}</h1>
+<p class="hero-tag">{SITE_TAGLINE}</p>
 <p class="lede">What is expected, when, and what to do — 10–14 December 2026.</p>
 <div class="hero-media">
 <div class="hero-img"><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1280w" sizes="(max-width: 1040px) 100vw, 1008px" width="1280" height="720" alt="Illustration of a small island with palms under evening storm clouds over a teal ocean" fetchpriority="high"></div>
@@ -154,7 +158,7 @@ index = head("Maldives Storm Tracker · 10–14 December 2026",
 ''' + foot("index.html")
 
 # ---------------- map ----------------
-mapp = head("Storm map · Maldives Storm Tracker",
+mapp = head(f"{SITE_NAME} · Storm map",
   "Scrub through 7–14 December and see the depression's approximate path toward the Maldives, with the wind forecast for each day.", "map.html") + nav("map.html") + page_head(
   "Storm map", "The days ahead", "Swipe the day cards or drag the scrubber to move the marker.") + f'''
 <main id="main"><div class="wrap stack">
@@ -184,7 +188,7 @@ mapp = head("Storm map · Maldives Storm Tracker",
 ''' + foot("map.html")
 
 # ---------------- atoll ----------------
-atoll = head("Your atoll · Maldives Storm Tracker",
+atoll = head(f"{SITE_NAME} · Your atoll",
   "What the northern, central and southern atolls of the Maldives should expect from the December depression, and when.", "atoll.html") + nav("atoll.html") + page_head(
   "Your atoll", "What to expect where you are", "Choose a region to see what MMS has said for your area.") + f'''
 <main id="main"><div class="wrap stack">
@@ -207,7 +211,7 @@ atoll = head("Your atoll · Maldives Storm Tracker",
 ''' + foot("atoll.html")
 
 # ---------------- ready ----------------
-ready = head("Get ready · Maldives Storm Tracker",
+ready = head(f"{SITE_NAME} · Get ready",
   "A simple, calm checklist to prepare your home, family and boat for the rain, wind and rough seas expected in the Maldives on 10–14 December.", "ready.html") + nav("ready.html") + page_head(
   "Get ready", "Am I ready?", "Simple, low-cost steps. Worth doing even if the weather turns out milder.") + f'''
 <main id="main"><div class="wrap stack">
@@ -244,7 +248,7 @@ ready = head("Get ready · Maldives Storm Tracker",
 NUMS = [("119","Police Service"),("118","Fire and Rescue Service"),("100","National Ambulance Service"),("191","Coast Guard (MNDF)"),
         ("115","National Disaster Management Authority"),("3333456","NDMA landline"),("1425","Maldivian Red Crescent"),("1622","Malé City Council flood hotline (Malé)")]
 tels = "".join(f'<a class="tel lift" href="tel:{n}"><span class="num">{n}</span><span class="name">{name}</span><span class="call">Tap to call</span></a>' for n,name in NUMS)
-emerg = head("Emergency numbers · Maldives Storm Tracker",
+emerg = head(f"{SITE_NAME} · Emergency numbers",
   "Verified Maldives emergency numbers: police, fire and rescue, ambulance, coast guard, NDMA and the Maldivian Red Crescent. Tap to call.", "emergency.html") + nav("emergency.html") + page_head(
   "Emergency", "Help is a tap away", "Keep these handy. On a phone, tap a number to call it.") + f'''
 <main id="main"><div class="wrap stack">
@@ -259,5 +263,5 @@ for name, html in [("index.html", index), ("map.html", mapp), ("atoll.html", ato
     with open(name, "w", encoding="utf-8") as f:
         f.write(html)
 with open("site.webmanifest","w") as f:
-    f.write('{"name":"Maldives Storm Tracker","short_name":"Storm Tracker","start_url":"index.html","display":"standalone","background_color":"#F4F8FB","theme_color":"#0B0B3F","icons":[{"src":"assets/apple-touch-icon.png","sizes":"180x180","type":"image/png"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"}]}\n')
+    f.write('{"name":' + json.dumps(SITE_NAME) + ',"short_name":' + json.dumps(SITE_NAME) + ',"start_url":"index.html","display":"standalone","background_color":"#F4F8FB","theme_color":"#0B0B3F","icons":[{"src":"assets/apple-touch-icon.png","sizes":"180x180","type":"image/png"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"}]}\n')
 print("generated", SITE)

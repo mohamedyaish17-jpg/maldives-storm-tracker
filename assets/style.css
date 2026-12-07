@@ -15,9 +15,14 @@ a{color:var(--peri)}
 /* header / nav */
 .site-header{background:var(--navy);color:#fff}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.01em}
-.brand img{width:30px;height:30px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand img{width:30px;height:30px;flex-shrink:0}
+.wordmark{display:block;line-height:1.15}
+.wordmark-name{font-weight:650;letter-spacing:.08em}
+.brand .wordmark-name{display:block;font-size:17px;white-space:nowrap}
 .brand small{display:block;font-weight:400;font-size:11px;color:rgba(255,255,255,.65);letter-spacing:.08em;text-transform:uppercase}
+.hero h1.wordmark-name{letter-spacing:.06em}
+.hero-tag{margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72);font-weight:500}
 .nav-links{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .nav-links a{display:inline-block;color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:7px 13px;border-radius:999px;border:1px solid transparent;transition:background .2s,border-color .2s}
 .nav-links a:hover{background:rgba(255,255,255,.08)}
