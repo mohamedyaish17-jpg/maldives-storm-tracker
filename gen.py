@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "11"
+V = "12"
 
 ICON = {
  "home": '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -93,9 +93,7 @@ def nav(page):
 
 def foot(page):
     tabs = "".join(f'<a href="{f}"{" aria-current=\"page\"" if f==page else ""}>{icon(k)}<span>{label}</span></a>' for f,k,_l,label in PAGES)
-    flinks = "".join(f'<a href="{f}">{label}</a>' for f,_,label,_s in PAGES)
     return f'''<footer class="site-footer"><div class="wrap">
-<nav aria-label="Footer">{flinks}</nav>
 <p>Created by YAVE 🌊</p>
 </div></footer>
 <nav class="tabbar" aria-label="Pages">{tabs}</nav>
@@ -149,10 +147,6 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 <div class="tile icon lift">{ico("shield")}<div><div class="t">Time to prepare</div><ul class="bits"><li>Calm conditions expected until about 10 December.</li><li>NDMA, MNDF, Police, Red Crescent, the Health Protection Agency and MMS have already met to coordinate.</li><li>Councils are preparing pumps and sandbags.</li></ul></div></div>
 </div>
 <p class="note">MMS expects widespread rain, strong winds and rough seas from 10 to 14 December. Some islands may flood.</p>
-</section>
-<section class="grid cta-grid reveal" aria-label="Explore">
-<a class="card lift" href="map.html"><div class="t"><h2>Storm map</h2>{ico("arrow")}</div><p class="sub" style="margin-bottom:0">Scrub through the days and watch the system's approximate path.</p></a>
-<a class="card lift" href="atoll.html"><div class="t"><h2>Your atoll</h2>{ico("arrow")}</div><p class="sub" style="margin-bottom:0">What the north, central and south atolls should expect, and when.</p></a>
 </section>
 </div></main>
 ''' + foot("index.html")
