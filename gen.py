@@ -1,12 +1,25 @@
 #!/usr/bin/env python3
 """Tiny generator: writes the five HTML pages with a shared header, tab bar and footer.
 Run `python3 gen.py` after editing. Output files are committed, so no build step is needed to host."""
-import os, json
+import os, json, re
 SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com").rstrip("/")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "14"
+V = "15"
+
+def updated_label():
+    raw = "5:30 PM MVT, 7 Dec 2026"
+    try:
+        m = re.search(r'asOf:\s*"([^"]+)"', open("assets/data.js", encoding="utf-8").read())
+        if m: raw = m.group(1)
+    except OSError:
+        pass
+    s = raw.replace(" MVT", "")
+    s = re.sub(r",?\s*\d{4}$", "", s).strip()
+    s = re.sub(r"\s+,", ",", s)
+    return "Updated " + s
+UPDATED = updated_label()
 SCALE = """<div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>"""
 
 ICON = {
@@ -111,7 +124,7 @@ def page_head(eyebrow, h1, lede):
 index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
   "A calm, plain-English guide to the depression east of Malé: what is expected, when, and exactly what to do. You have days to prepare.", "index.html") + nav("index.html") + f'''
 <section class="hero"><canvas class="wind-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
-<span class="eyebrow">Independent summary · as of 5:30 PM MVT, 7 Dec 2026</span>
+<span class="eyebrow">{UPDATED}</span>
 <h1 class="wordmark-name">{SITE_NAME}</h1>
 <p class="hero-tag">{SITE_TAGLINE}</p>
 <p class="lede">What is expected, when, and what to do — 10–14 December 2026.</p>
@@ -169,19 +182,14 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <div class="rail" id="dayRail" aria-label="Days, 7 to 14 December"></div>
 <p class="swipe-hint">Swipe for more days</p>
 <div class="scrub-wrap"><label class="tiny" for="scrub">Timeline scrubber</label>
+<div class="scrub-ui">
+<div class="scrub-track" aria-hidden="true"><div class="scrub-fill" id="scrubFill"></div></div>
 <input class="scrub" id="scrub" type="range" min="0" max="7" step="1" value="0">
+</div>
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of the depression's approximate track toward the Maldives"></svg></div>
 <ul class="bits note-bits"><li>Schematic only: approximate and not to scale.</li><li>Only the 7 December position and the MMS 10–12 December crossing window come from bulletins.</li><li>Day markers and the shaded band follow the west-southwest heading, to show the idea.</li></ul>
 </section>
-<section class="card reveal" id="readout" aria-live="polite"><h2>What that day looks like</h2><p class="sub">From MMS and RSMC New Delhi bulletins.</p>
-<span class="status-pill before" data-f="pill">Monday 7 December: Depression (RSMC)</span>
-<div class="grid">
-<div class="tile icon">{ico("rain")}<div><div class="tiny">Rain</div><p data-f="rain"></p></div></div>
-<div class="tile icon">{ico("wind")}<div><div class="tiny">Wind</div><p data-f="wind"></p></div></div>
-<div class="tile icon">{ico("wave")}<div><div class="tiny">Sea</div><p data-f="sea"></p></div></div>
-<div class="tile icon">{ico("info")}<div><div class="tiny">What this means</div><p data-f="tip"></p></div></div>
-</div></section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC sea-area forecast as reported by MV+; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
 <svg id="chart" viewBox="0 0 520 220" role="img" aria-label="Forecast sustained wind range and gusts, 7 to 11 December" style="width:100%;display:block"></svg>
@@ -193,23 +201,47 @@ mapp = head(f"{SITE_NAME} · Storm map",
 
 # ---------------- atoll ----------------
 atoll = head(f"{SITE_NAME} · Your atoll",
-  "What the northern, central and southern atolls of the Maldives should expect from the December depression, and when.", "atoll.html") + nav("atoll.html") + page_head(
-  "Your atoll", "What to expect where you are", "Choose a region to see what MMS has said for your area.") + f'''
+  "Find your island on a stylised chain of Maldives atolls and see the MMS regional outlook for 7–14 December.", "atoll.html") + nav("atoll.html") + page_head(
+  "Your atoll", "Find your place on the chain", "Search for an island, or tap an atoll. Colours follow the MMS outlook for the north, centre and south — not a separate forecast for each atoll.") + f'''
 <main id="main"><div class="wrap stack">
-<section class="card reveal" id="atoll"><h2>Choose your region</h2><p class="sub">Tap a region, then pick a day to see where it sits in the MMS weather window.</p>
-<div class="tabs" role="tablist" aria-label="Region">
-<button class="tab" role="tab" data-r="north" aria-controls="atollPanel">North</button>
-<button class="tab" role="tab" data-r="central" aria-controls="atollPanel">Central</button>
-<button class="tab" role="tab" data-r="south" aria-controls="atollPanel">South</button>
+<section class="card reveal" id="atollApp">
+<h2>The atoll chain</h2>
+<p class="sub">Pick a day, then tap an atoll or search for an inhabited island.</p>
+<label class="tiny" for="islandFind">Find my island</label>
+<div class="find">
+<input class="find-input" id="islandFind" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try Malé, Kulhudhuffushi, Hithadhoo…" aria-autocomplete="list" aria-controls="islandSugs" aria-expanded="false">
+<ul class="sugs" id="islandSugs" role="listbox" hidden></ul>
 </div>
-<div class="chips" id="atollDays" role="group" aria-label="Choose a day" style="margin:16px 0 14px"></div>
-<span class="status-pill before" data-f="apill" aria-live="polite"></span>
-<div class="grid" id="atollPanel" role="tabpanel" aria-live="polite">
-<div class="tile icon">{ico("pin")}<div><div class="tiny" data-f="rlabel"></div><p data-f="expect"></p></div></div>
-<div class="tile icon">{ico("clock")}<div><div class="tiny">When</div><p data-f="when"></p></div></div>
-<div class="tile icon">{ico("info")}<div><div class="tiny">Good to know</div><p data-f="good"></p></div></div>
+<div class="chips" id="atollDays" role="group" aria-label="Choose a day"></div>
+<div class="scrub-wrap">
+<label class="tiny" for="atollScrub">Timeline scrubber</label>
+<div class="scrub-ui">
+<div class="scrub-track" aria-hidden="true"><div class="scrub-fill" id="atollScrubFill"></div></div>
+<input class="scrub" id="atollScrub" type="range" min="0" max="7" step="1" value="0">
 </div>
-<p class="note">MMS has not published separate arrival times for each atoll.</p>
+<div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
+</div>
+<div class="atoll-layout">
+<div class="chain-wrap">
+<svg id="atollChain" viewBox="0 0 360 980" role="img" aria-label="Stylised north-to-south chain of Maldives atolls"></svg>
+<div class="scale scale-outlook" role="img" aria-label="Colour scale for the MMS regional outlook, from not yet or calm through to higher expected weather">
+<div class="scale-bar"></div>
+<div class="scale-ticks"><span>Calm / not yet</span><span>Higher outlook</span></div>
+</div>
+<p class="note">Colours inherit the north, central or south outlook already published. MMS has not issued a separate day-by-day forecast for each atoll.</p>
+</div>
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<aside class="sheet" id="atollSheet" hidden role="dialog" aria-labelledby="sheetTitle" aria-modal="true">
+<div class="sheet-head">
+<h3 id="sheetTitle">Choose an atoll</h3>
+<button type="button" class="sheet-close" id="sheetClose" aria-label="Close atoll details">Close</button>
+</div>
+<p class="tiny" id="sheetRegion"></p>
+<span class="status-pill before" id="sheetPill"></span>
+<ul class="bits" id="sheetBits"></ul>
+<p class="sheet-safe">Stay safe: <a href="ready.html">Get ready</a> · <a href="emergency.html">Emergency numbers</a></p>
+</aside>
+</div>
 </section>
 </div></main>
 ''' + foot("atoll.html")
@@ -258,7 +290,6 @@ emerg = head(f"{SITE_NAME} · Emergency numbers",
 <main id="main"><div class="wrap stack">
 <section class="card reveal"><h2>Emergency numbers</h2><p class="sub">Listed on the NDMA website (ndma.gov.mv), except the Malé City Council hotline.</p>
 <div class="grid sm">{tels}</div>
-<ul class="bits note-bits"><li>Malé City Council hotline: from its 6 December post, as reported by Sun Online.</li><li>Some foreign travel advice lists 102 for an ambulance; NDMA lists 100.</li></ul>
 </section>
 </div></main>
 ''' + foot("emergency.html")

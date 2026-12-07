@@ -151,25 +151,22 @@
     });
     place(tCur);
 
-    // readout tiles
-    var ro = $("#readout");
-    if (ro) onDay(function (i) {
-      var d = D[i];
-      swapText($("[data-f=rain]", ro), d.rain);
-      swapText($("[data-f=wind]", ro), "Sustained " + d.wind + ". Gusts: " + d.gusts + ".");
-      swapText($("[data-f=sea]", ro), d.sea);
-      swapText($("[data-f=tip]", ro), d.tip);
-      var pill = $("[data-f=pill]", ro);
-      swapText(pill, d.long + ": " + d.stage);
-      pill.className = "status-pill " + (i < 3 ? "before" : "inside");
-    });
   }
 
   /* ---------- scrubber + swipe cards ---------- */
   function initScrubber() {
-    var s = $("#scrub"); if (!s) return;
-    s.addEventListener("input", function () { setDay(+s.value, "scrub"); });
-    onDay(function (i) { s.value = String(i); s.style.setProperty("--p", (i / (D.length - 1)) * 100 + "%"); s.setAttribute("aria-valuetext", D[i].long); });
+    var sliders = $$(".scrub"); if (!sliders.length) return;
+    sliders.forEach(function (s) {
+      s.addEventListener("input", function () { setDay(+s.value, "scrub"); });
+    });
+    onDay(function (i) {
+      sliders.forEach(function (s) {
+        s.value = String(i);
+        s.setAttribute("aria-valuetext", D[i].long);
+        var fill = s.parentNode && s.parentNode.querySelector(".scrub-fill");
+        if (fill) fill.style.width = (i / (D.length - 1)) * 100 + "%";
+      });
+    });
   }
   function initCards() {
     var rail = $("#dayRail"); if (!rail) return;
@@ -247,34 +244,213 @@
     onDay(function (i) { if (hov === null) show(i); });
   }
 
-  /* ---------- atoll ---------- */
+  /* ---------- atoll chain ---------- */
+  var ATOLLS = [
+    {id:"ha", name:"Haa Alif", short:"HA", region:"north", lat:6.98, xo:-8},
+    {id:"hdh", name:"Haa Dhaalu", short:"HDh", region:"north", lat:6.62, xo:-14},
+    {id:"sh", name:"Shaviyani", short:"Sh", region:"north", lat:6.28, xo:2},
+    {id:"n", name:"Noonu", short:"N", region:"north", lat:5.92, xo:8},
+    {id:"r", name:"Raa", short:"R", region:"north", lat:5.62, xo:-18},
+    {id:"b", name:"Baa", short:"B", region:"north", lat:5.18, xo:-22},
+    {id:"lh", name:"Lhaviyani", short:"Lh", region:"north", lat:5.32, xo:28},
+    {id:"k", name:"Kaafu · Malé", short:"K", region:"central", lat:4.25, xo:10},
+    {id:"aa", name:"Alif Alif", short:"AA", region:"central", lat:4.02, xo:-26},
+    {id:"adh", name:"Alif Dhaal", short:"ADh", region:"central", lat:3.72, xo:-24},
+    {id:"v", name:"Vaavu", short:"V", region:"central", lat:3.28, xo:22},
+    {id:"f", name:"Faafu", short:"F", region:"central", lat:3.12, xo:-28},
+    {id:"m", name:"Meemu", short:"M", region:"central", lat:2.98, xo:8},
+    {id:"dh", name:"Dhaalu", short:"Dh", region:"central", lat:2.72, xo:-16},
+    {id:"th", name:"Thaa", short:"Th", region:"central", lat:2.28, xo:0},
+    {id:"l", name:"Laamu", short:"L", region:"central", lat:1.92, xo:10},
+    {id:"ga", name:"Gaafu Alifu", short:"GA", region:"south", lat:0.72, xo:4},
+    {id:"gdh", name:"Gaafu Dhaalu", short:"GDh", region:"south", lat:0.30, xo:-8},
+    {id:"gn", name:"Gnaviyani", short:"Gn", region:"south", lat:-0.30, xo:8},
+    {id:"s", name:"Addu (Seenu)", short:"S", region:"south", lat:-0.64, xo:-4}
+  ];
+  var ISLANDS = [
+    ["Dhidhdhoo","ha"],["Hoarafushi","ha"],["Kelaa","ha"],["Ihavandhoo","ha"],
+    ["Kulhudhuffushi","hdh"],["Nolhivaranfaru","hdh"],["Nellaidhoo","hdh"],["Hanimaadhoo","hdh"],
+    ["Funadhoo","sh"],["Komandoo","sh"],["Milandhoo","sh"],
+    ["Manadhoo","n"],["Velidhoo","n"],["Holhudhoo","n"],
+    ["Ungoofaaru","r"],["Alifushi","r"],["Dhuvaafaru","r"],["Inguraidhoo","r"],
+    ["Eydhafushi","b"],["Thulhaadhoo","b"],["Dharavandhoo","b"],["Kamadhoo","b"],
+    ["Naifaru","lh"],["Hinnavaru","lh"],["Kurendhoo","lh"],
+    ["Malé","k"],["Hulhumalé","k"],["Villingili","k"],["Maafushi","k"],["Thulusdhoo","k"],["Guraidhoo","k"],["Himmafushi","k"],["Dhiffushi","k"],["Huraa","k"],["Kaashidhoo","k"],["Gaafaru","k"],["Gulhi","k"],
+    ["Rasdhoo","aa"],["Ukulhas","aa"],["Feridhoo","aa"],["Mathiveri","aa"],["Bodufolhudhoo","aa"],["Himandhoo","aa"],
+    ["Mahibadhoo","adh"],["Maamigili","adh"],["Dhangethi","adh"],["Dhigurah","adh"],["Fenfushi","adh"],["Mandhoo","adh"],
+    ["Felidhoo","v"],["Keyodhoo","v"],["Rakeedhoo","v"],
+    ["Muli","m"],["Dhiggaru","m"],["Kolhufushi","m"],["Mulah","m"],
+    ["Nilandhoo","f"],["Feeali","f"],["Bilehdhoo","f"],
+    ["Kudahuvadhoo","dh"],["Meedhoo (Dhaalu)","dh"],["Rinbudhoo","dh"],
+    ["Veymandoo","th"],["Thimarafushi","th"],["Kinbidhoo","th"],["Guraidhoo (Thaa)","th"],
+    ["Fonadhoo","l"],["Gan (Laamu)","l"],["Isdhoo","l"],["Maamendhoo","l"],["Hithadhoo (Laamu)","l"],
+    ["Villingili (GA)","ga"],["Dhaandhoo","ga"],["Dhevvadhoo","ga"],
+    ["Thinadhoo","gdh"],["Fiyoaree","gdh"],["Gadhdhoo","gdh"],["Vaadhoo","gdh"],["Madaveli","gdh"],
+    ["Fuvahmulah","gn"],
+    ["Hithadhoo","s"],["Maradhoo","s"],["Feydhoo","s"],["Hulhudhoo","s"],["Meedhoo","s"],["Gan (Addu)","s"],["Addu City","s"]
+  ];
+  /* Qualitative tint only, from existing regional bulletin text — not a measured per-atoll figure. */
+  var LEVEL_COL = ["#8AA0AA", "#1488A8", "#2ECF9A", "#E8C15A"];
+  function regionLevel(region, i) {
+    if (i < 3) return (region === "south" && i <= 1) ? 1 : 0;
+    if (i <= 5) return (region === "central" && i >= 4) ? 3 : 2;
+    return 1;
+  }
+  function normQ(s) {
+    return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "");
+  }
+
   function initAtoll() {
-    var box = $("#atoll"); if (!box) return;
-    var tabs = $$("[role=tab]", box);
-    var region = store("st-region") || "central";
-    function render() {
-      var r = ST.regions[region];
-      tabs.forEach(function (t) { var on = t.getAttribute("data-r") === region; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; });
-      swapText($("[data-f=rlabel]", box), "What to expect · " + r.label);
-      swapText($("[data-f=expect]", box), r.expect);
-      swapText($("[data-f=when]", box), r.when);
-      swapText($("[data-f=good]", box), r.good);
+    var box = $("#atollApp"); if (!box) return;
+    var svg = $("#atollChain");
+    var sheet = $("#atollSheet"), backdrop = $("#sheetBackdrop"), closeBtn = $("#sheetClose");
+    var selected = null, lastFocus = null;
+    var CX = 148, Y0 = 36, Y1 = 944;
+    var latMax = 7.15, latMin = -0.85;
+    function py(lat) { return Y0 + (latMax - lat) / (latMax - latMin) * (Y1 - Y0); }
+    function atollById(id) { for (var i = 0; i < ATOLLS.length; i++) if (ATOLLS[i].id === id) return ATOLLS[i]; return null; }
+
+    var spinePts = ATOLLS.slice().sort(function (a, b) { return b.lat - a.lat; }).map(function (a) { return [CX + a.xo, py(a.lat)]; });
+    var path = smooth(spinePts);
+    var laamu = ATOLLS.filter(function (a) { return a.id === "l"; })[0];
+    var gaafu = ATOLLS.filter(function (a) { return a.id === "ga"; })[0];
+    var h = '<defs><linearGradient id="spine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1488A8"/><stop offset=".55" stop-color="#2ECF9A"/><stop offset="1" stop-color="#E8C15A"/></linearGradient></defs>';
+    h += '<path d="' + path + '" fill="none" stroke="url(#spine)" stroke-width="3" stroke-linecap="round" opacity=".55"/>';
+    if (laamu && gaafu) {
+      h += '<text x="' + (CX + 36) + '" y="' + ((py(laamu.lat) + py(gaafu.lat)) / 2) + '" class="code">One and a Half Degree Channel</text>';
     }
-    tabs.forEach(function (t, k) {
-      t.addEventListener("click", function () { region = t.getAttribute("data-r"); store("st-region", region); render(); });
-      t.addEventListener("keydown", function (e) {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        var n = tabs[(k + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click();
+    ATOLLS.forEach(function (a) {
+      var x = CX + a.xo, y = py(a.lat);
+      var right = a.xo >= 4;
+      var lx = right ? x + 20 : x - 20;
+      var anchor = right ? "start" : "end";
+      h += '<g class="atoll-node" data-id="' + a.id + '" tabindex="0" role="button" aria-label="' + a.name + ', ' + ST.regions[a.region].label + '">';
+      h += '<circle class="glowc" cx="' + x + '" cy="' + y + '" r="18" fill="' + LEVEL_COL[0] + '" opacity="0"/>';
+      h += '<circle class="hit" cx="' + x + '" cy="' + y + '" r="20" fill="transparent"/>';
+      h += '<circle class="dot" cx="' + x + '" cy="' + y + '" r="8" fill="' + LEVEL_COL[0] + '" stroke="#fff" stroke-width="2"/>';
+      h += '<text class="lab" x="' + lx + '" y="' + (y - 2) + '" text-anchor="' + anchor + '">' + a.name + "</text>";
+      h += '<text class="code" x="' + lx + '" y="' + (y + 13) + '" text-anchor="' + anchor + '">' + a.short + " · " + (a.region === "north" ? "North" : a.region === "south" ? "South" : "Central") + "</text>";
+      h += "</g>";
+    });
+    svg.innerHTML = h;
+
+    function paint() {
+      ATOLLS.forEach(function (a) {
+        var lv = regionLevel(a.region, day);
+        var g = svg.querySelector('.atoll-node[data-id="' + a.id + '"]');
+        if (!g) return;
+        var on = selected === a.id;
+        var dot = $(".dot", g), glow = $(".glowc", g);
+        dot.setAttribute("fill", LEVEL_COL[lv]);
+        dot.setAttribute("r", on ? "11" : "8");
+        dot.setAttribute("stroke", on ? C.navy : "#fff");
+        glow.setAttribute("fill", LEVEL_COL[lv]);
+        glow.setAttribute("opacity", lv === 0 ? (on ? ".28" : "0") : (on ? ".45" : ".28"));
+        glow.setAttribute("r", on ? "26" : (lv > 1 ? "20" : "16"));
+        g.setAttribute("aria-current", on ? "true" : "false");
       });
+    }
+    function windowLine(i) {
+      return i < 3 ? D[i].short + ": before the MMS window (effects expected from Thu 10 Dec)" : D[i].short + ": inside the MMS 10–14 Dec weather window";
+    }
+    function openSheet(id) {
+      var a = atollById(id); if (!a) return;
+      selected = id;
+      var r = ST.regions[a.region], d = D[day];
+      $("#sheetTitle").textContent = a.name;
+      var rShort = a.region === "north" ? "Northern atolls" : a.region === "south" ? "Southern atolls" : "Central atolls";
+      $("#sheetRegion").textContent = rShort + " · " + a.short;
+      var pill = $("#sheetPill");
+      pill.className = "status-pill " + (day < 3 ? "before" : "inside");
+      pill.textContent = windowLine(day);
+      var gust = (d.gusts && d.gusts !== "Not yet forecast") ? "; gusts " + d.gusts.toLowerCase() : "";
+      var bits = [
+        "Rain: " + d.rainShort + ".",
+        "Wind: " + d.wind + gust + ".",
+        "Sea: " + d.seaShort + ".",
+        "From the MMS / RSMC outlook for this day, not a separate forecast for this atoll."
+      ];
+      if (a.region === "south" && day <= 1) bits.push("On 7 December, MMS expected rain across the southern atolls over the next 24 hours.");
+      else if (day < 3) bits.push("Land conditions expected to stay calm until about 10 December.");
+      else if (a.region === "central") bits.push("MMS expects the central atolls, Malé to Laamu, to be hit hardest — especially Friday and Saturday.");
+      else if (a.region === "north") bits.push("An MMS meteorologist named the north, with the central atolls, among the areas likely to feel the greatest impact.");
+      else bits.push("Rain and thunderstorms; heavy rain possible on some islands. Most significant effects: 10–12 December.");
+      $("#sheetBits").innerHTML = bits.map(function (b) { return "<li>" + b + "</li>"; }).join("");
+      lastFocus = document.activeElement;
+      sheet.hidden = false;
+      sheet.classList.add("open");
+      if (backdrop) backdrop.hidden = false;
+      if (closeBtn) closeBtn.focus();
+      paint();
+    }
+    function hideSheet() {
+      sheet.classList.remove("open");
+      var phone = window.matchMedia("(max-width: 760px)").matches;
+      if (backdrop) backdrop.hidden = true;
+      if (phone) {
+        if (reduce) sheet.hidden = true;
+        else setTimeout(function () { if (!sheet.classList.contains("open")) sheet.hidden = true; }, 350);
+      } else {
+        sheet.hidden = true;
+        $("#sheetTitle").textContent = "Choose an atoll";
+      }
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (err) {} }
+    }
+
+    svg.querySelectorAll(".atoll-node").forEach(function (g) {
+      var go = function () { openSheet(g.getAttribute("data-id")); };
+      g.addEventListener("click", go);
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
-    var chips = $("#atollDays"); if (chips) chipRow(chips, function (d) { return d.short; });
-    var pill = $("[data-f=apill]", box);
-    onDay(function (i) {
-      var before = i < 3;
-      pill.className = "status-pill " + (before ? "before" : "inside");
-      swapText(pill, before ? D[i].short + ": before the MMS window (effects expected from Thu 10 Dec)" : D[i].short + ": inside the MMS 10–14 Dec weather window");
+    if (closeBtn) closeBtn.addEventListener("click", hideSheet);
+    if (backdrop) backdrop.addEventListener("click", hideSheet);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.classList.contains("open")) hideSheet(); });
+
+    var chips = $("#atollDays");
+    if (chips) chipRow(chips, function (d) { return d.short; });
+
+    onDay(function () {
+      paint();
+      if (selected && sheet.classList.contains("open")) openSheet(selected);
     });
-    render();
+    paint();
+
+    /* Find my island */
+    var input = $("#islandFind"), list = $("#islandSugs"), active = -1, matches = [];
+    function hideSugs() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
+    function showSugs(items) {
+      matches = items;
+      list.innerHTML = items.slice(0, 8).map(function (it, i) {
+        var a = atollById(it[1]);
+        return '<li role="presentation"><button type="button" role="option" id="sug' + i + '" aria-selected="false"><span>' + it[0] + '</span><span class="sug-atoll">' + (a ? a.name : "") + "</span></button></li>";
+      }).join("") || '<li><button type="button" disabled>No matching island in this list</button></li>';
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      $$("button", list).forEach(function (b, i) {
+        b.addEventListener("click", function () { if (matches[i]) pickIsland(matches[i]); });
+      });
+    }
+    function pickIsland(it) {
+      input.value = it[0];
+      hideSugs();
+      openSheet(it[1]);
+      var node = svg.querySelector('.atoll-node[data-id="' + it[1] + '"]');
+      if (node && node.scrollIntoView) node.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    }
+    input.addEventListener("input", function () {
+      var q = normQ(input.value.trim());
+      if (!q) { hideSugs(); return; }
+      var hits = ISLANDS.filter(function (it) { return normQ(it[0]).indexOf(q) !== -1; });
+      showSugs(hits);
+    });
+    input.addEventListener("keydown", function (e) {
+      var btns = $$("button", list).filter(function (b) { return !b.disabled; });
+      if (e.key === "ArrowDown" && !list.hidden && btns.length) { e.preventDefault(); active = Math.min(btns.length - 1, active + 1); btns.forEach(function (b, i) { b.setAttribute("aria-selected", i === active ? "true" : "false"); }); }
+      else if (e.key === "ArrowUp" && !list.hidden && btns.length) { e.preventDefault(); active = Math.max(0, active - 1); btns.forEach(function (b, i) { b.setAttribute("aria-selected", i === active ? "true" : "false"); }); }
+      else if (e.key === "Enter" && !list.hidden) { e.preventDefault(); if (active >= 0 && matches[active]) pickIsland(matches[active]); else if (matches[0]) pickIsland(matches[0]); }
+      else if (e.key === "Escape") { hideSugs(); }
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".find")) hideSugs(); });
   }
 
   /* ---------- ready checklist ---------- */
