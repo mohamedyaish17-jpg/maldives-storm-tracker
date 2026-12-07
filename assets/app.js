@@ -4,7 +4,7 @@
   var D = ST.days;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var NS = "http://www.w3.org/2000/svg";
-  var C = { navy: "#0B0B3F", head: "#0B3B4A", grey: "#587583", peri: "#5C5CE6", sky: "#38A8D8", amber: "#F5B800", border: "#E5EAF0" };
+  var C = { navy: "#071B2C", head: "#0C3D48", grey: "#3A5560", peri: "#128A8C", sky: "#1AA6A8", amber: "#E8C15A", border: "#C5D9DC" };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -59,11 +59,11 @@
     var sx = function (i) { return 14 + i * 68; }, sy = function (v) { return 58 - (v - 40) * 0.85; };
     var pts = ST.hi.map(function (v, i) { return [sx(i), sy(v)]; });
     var line = smooth(pts);
-    var html = '<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5B800" stop-opacity=".35"/><stop offset="1" stop-color="#F5B800" stop-opacity="0"/></linearGradient></defs>' +
-      '<path d="' + line + " L" + sx(4) + ",62 L" + sx(0) + ',62 Z" fill="url(#sg)"/>' +
-      '<path class="draw" d="' + line + '" fill="none" stroke="#F5B800" stroke-width="2.5" stroke-linecap="round"/>';
+    var html = '<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1AA6A8"/><stop offset="1" stop-color="#E8C15A"/></linearGradient><linearGradient id="sfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C15A" stop-opacity=".32"/><stop offset="1" stop-color="#1AA6A8" stop-opacity="0"/></linearGradient></defs>' +
+      '<path d="' + line + " L" + sx(4) + ",62 L" + sx(0) + ',62 Z" fill="url(#sfill)"/>' +
+      '<path class="draw" d="' + line + '" fill="none" stroke="url(#sg)" stroke-width="2.5" stroke-linecap="round"/>';
     ST.hi.forEach(function (v, i) {
-      html += '<circle data-i="' + i + '" cx="' + sx(i) + '" cy="' + sy(v) + '" r="3.5" fill="#F5B800" stroke="#F5B800" stroke-width="2"/>' +
+      html += '<circle data-i="' + i + '" cx="' + sx(i) + '" cy="' + sy(v) + '" r="3.5" fill="#E8C15A" stroke="#E8C15A" stroke-width="2"/>' +
         '<text x="' + sx(i) + '" y="74" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.75)">' + (7 + i) + "</text>";
     });
     spark.innerHTML = html;
@@ -75,7 +75,7 @@
       ["stage", "gusts", "seaShort", "rainShort", "long"].forEach(function (k) { swapText($("[data-f=" + k + "]", card), d[k]); });
       $$("circle", spark).forEach(function (c) {
         var on = +c.getAttribute("data-i") === i;
-        c.setAttribute("r", on ? "6.5" : "3.5"); c.setAttribute("fill", on ? "#FFFFFF" : "#F5B800");
+        c.setAttribute("r", on ? "6.5" : "3.5"); c.setAttribute("fill", on ? "#FFFFFF" : "#E8C15A");
       });
     });
     // swipe on the card to change day
@@ -98,7 +98,7 @@
       '<rect width="520" height="340" rx="18" fill="url(#sea)"/>' +
       '<g class="swell" opacity=".5"><path d="M-40 312 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#C9DEEC" stroke-width="2"/></g>' +
       '<ellipse cx="390" cy="38" rx="46" ry="20" fill="#fff" stroke="#D3DEE8"/><text x="390" y="43" text-anchor="middle" font-size="14" fill="' + C.grey + '">Sri Lanka</text>' +
-      '<rect x="86" y="85" width="48" height="130" rx="14" fill="rgba(56,168,216,.2)"/>' +
+      '<rect x="86" y="85" width="48" height="130" rx="14" fill="rgba(26,166,168,.22)"/>' +
       '<line x1="110" x2="110" y1="40" y2="275" stroke="#9DB6C6" stroke-width="2"/>';
     [55, 105, 195, 265].forEach(function (y) { h += '<circle cx="110" cy="' + y + '" r="5.5" fill="' + C.head + '"/>'; });
     h += '<text x="124" y="60" font-size="15" fill="' + C.grey + '">North atolls</text>' +
@@ -108,7 +108,7 @@
       '<text x="124" y="228" font-size="14" fill="' + C.grey + '">MMS: worst impacts expected Malé to Laamu</text>' +
       '<line x1="10" x2="510" y1="240" y2="240" stroke="#B7C9D6" stroke-dasharray="3 6"/>' +
       '<text x="510" y="256" text-anchor="end" font-size="14" fill="' + C.grey + '">Equator (approximate)</text>' +
-      '<polygon points="' + cone + '" fill="rgba(92,92,230,.13)"/>' +
+      '<polygon points="' + cone + '" fill="rgba(26,166,168,.16)"/>' +
       '<line class="track" x1="' + mx(0) + '" y1="' + my(0) + '" x2="' + mx(1) + '" y2="' + my(1) + '" stroke="' + C.peri + '" stroke-width="2.5" stroke-dasharray="8 7"/>';
     for (var i = 0; i < 6; i++) {
       var t = ST.dayT[i];
@@ -207,20 +207,20 @@
     var px = function (i) { return X0 + i * (X1 - X0) / 4; }, py = function (v) { return Y0 - v / 100 * (Y0 - Y1); };
     var hiP = ST.hi.map(function (v, i) { return [px(i), py(v)]; }), loP = ST.lo.map(function (v, i) { return [px(i), py(v)]; });
     var band = smooth(hiP) + " L" + px(4) + "," + py(ST.lo[4]) + " " + smooth(loP.slice().reverse()).replace(/^M[^C]*/, "") + " Z";
-    var h = '<defs><linearGradient id="bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38A8D8" stop-opacity=".38"/><stop offset="1" stop-color="#38A8D8" stop-opacity=".08"/></linearGradient></defs>' +
-      '<rect id="hcol" y="' + (Y1 - 8) + '" width="' + colW + '" height="' + (Y0 - Y1 + 16) + '" rx="10" fill="rgba(92,92,230,.08)"/>';
+    var h = '<defs><linearGradient id="bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1AA6A8" stop-opacity=".38"/><stop offset="1" stop-color="#1AA6A8" stop-opacity=".08"/></linearGradient></defs>' +
+      '<rect id="hcol" y="' + (Y1 - 8) + '" width="' + colW + '" height="' + (Y0 - Y1 + 16) + '" rx="10" fill="rgba(26,166,168,.12)"/>';
     [0, 25, 50, 75, 100].forEach(function (t) {
       h += '<line x1="' + X0 + '" x2="' + X1 + '" y1="' + py(t) + '" y2="' + py(t) + '" stroke="' + C.border + '"/>' +
         '<text x="' + (X0 - 10) + '" y="' + (py(t) + 4) + '" text-anchor="end" font-size="15" fill="' + C.grey + '">' + t + "</text>";
     });
     h += '<text x="' + (X0 - 10) + '" y="' + (Y1 - 14) + '" text-anchor="end" font-size="15" fill="' + C.grey + '">km/h</text>' +
       '<path d="' + band + '" fill="url(#bf)"/>' +
-      '<path class="draw" d="' + smooth(hiP) + '" fill="none" stroke="#38A8D8" stroke-width="2"/>' +
-      '<path class="draw" d="' + smooth(loP) + '" fill="none" stroke="#38A8D8" stroke-width="2"/>' +
-      '<path class="draw" d="' + smooth([0, 1, 2].map(function (i) { return [px(i), py(ST.gust[i])]; })) + '" fill="none" stroke="#F5B800" stroke-width="3" stroke-linecap="round"/>';
+      '<path class="draw" d="' + smooth(hiP) + '" fill="none" stroke="#1AA6A8" stroke-width="2"/>' +
+      '<path class="draw" d="' + smooth(loP) + '" fill="none" stroke="#1AA6A8" stroke-width="2"/>' +
+      '<path class="draw" d="' + smooth([0, 1, 2].map(function (i) { return [px(i), py(ST.gust[i])]; })) + '" fill="none" stroke="#E8C15A" stroke-width="3" stroke-linecap="round"/>';
     ST.gust.forEach(function (g, i) {
       if (g === null) return;
-      h += '<circle class="gdot" data-i="' + i + '" cx="' + px(i) + '" cy="' + py(g) + '" r="4.5" fill="#F5B800" stroke="#fff" stroke-width="2"/>' +
+      h += '<circle class="gdot" data-i="' + i + '" cx="' + px(i) + '" cy="' + py(g) + '" r="4.5" fill="#E8C15A" stroke="#fff" stroke-width="2"/>' +
         '<text x="' + (px(i) + (i === 0 ? 14 : 0)) + '" y="' + (py(g) - 12) + '" text-anchor="middle" font-size="15" fill="' + C.head + '">' + g + "</text>";
     });
     for (var i = 0; i < 5; i++) h += '<text x="' + px(i) + '" y="' + (Y0 + 22) + '" text-anchor="middle" font-size="15" fill="' + C.grey + '">' + D[i].wd + " " + D[i].num + "</text>";
@@ -342,9 +342,101 @@
     }, { passive: true });
   }
 
+  /* ---------- heatmap tints + wind-streak field ---------- */
+  function parseKmh(s) {
+    if (!s) return null;
+    var m = String(s).match(/(\d+)(?:\s*[–-]\s*(\d+))?/);
+    if (!m) return null;
+    return m[2] ? (parseInt(m[1], 10) + parseInt(m[2], 10)) / 2 : parseInt(m[1], 10);
+  }
+  function heatColor(v) {
+    var stops = [[0, [10, 58, 92]], [20, [20, 136, 168]], [40, [26, 166, 168]], [60, [46, 207, 154]], [80, [212, 222, 74]], [100, [232, 193, 90]]];
+    if (v <= stops[0][0]) return "rgb(" + stops[0][1].join(",") + ")";
+    for (var i = 1; i < stops.length; i++) {
+      if (v <= stops[i][0]) {
+        var a = stops[i - 1], b = stops[i], t = (v - a[0]) / (b[0] - a[0]);
+        return "rgb(" + a[1].map(function (c, j) { return Math.round(c + (b[1][j] - c) * t); }).join(",") + ")";
+      }
+    }
+    return "rgb(" + stops[stops.length - 1][1].join(",") + ")";
+  }
+  function tint(el, v) {
+    if (!el) return;
+    el.style.color = (v == null || isNaN(v)) ? "" : heatColor(v);
+  }
+  function initHeatTints() {
+    onDay(function (i) {
+      var d = D[i], w = parseKmh(d.wind), g = parseKmh(d.gusts);
+      tint($("[data-f=big]"), w);
+      tint($("[data-f=gusts]"), g);
+      tint($("[data-f=wind]"), w);
+      $$(".day-card .dc-wind").forEach(function (el, j) { tint(el, parseKmh(D[j].wind)); });
+    });
+  }
+  function initWindField() {
+    if (reduce) return;
+    var hosts = $$(".hero, .page-head");
+    if (!hosts.length) return;
+    var phone = window.matchMedia("(max-width: 760px)").matches;
+    var hidden = false;
+    hosts.forEach(function (host) {
+      var c = $(".wind-field", host);
+      if (!c || !c.getContext) return;
+      var ctx = c.getContext("2d", { alpha: true });
+      var N = phone ? 28 : 72, parts = [], raf = 0, dpr = 1, w = 0, h = 0;
+      function resize() {
+        var r = host.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(1, r.width); h = Math.max(1, r.height);
+        c.width = Math.floor(w * dpr); c.height = Math.floor(h * dpr);
+        c.style.width = w + "px"; c.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function spawn(edge) {
+        var p = { x: Math.random() * w, y: Math.random() * h, age: 0, life: 50 + Math.random() * 90, hist: [] };
+        if (edge) { p.x = w + 4; p.y = Math.random() * h; }
+        return p;
+      }
+      function field(x, y) {
+        var cx = w * 0.74, cy = h * 0.36, dx = x - cx, dy = y - cy;
+        var dist = Math.sqrt(dx * dx + dy * dy) + 10, swirl = 160 / dist;
+        return { vx: -0.7 + (-dy / dist) * swirl * 26, vy: 0.2 + (dx / dist) * swirl * 26 };
+      }
+      for (var i = 0; i < N; i++) parts.push(spawn(false));
+      function tick() {
+        if (hidden) return;
+        ctx.clearRect(0, 0, w, h);
+        ctx.lineCap = "round";
+        ctx.lineWidth = 1.2;
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i], v = field(p.x, p.y);
+          p.x += v.vx; p.y += v.vy; p.age++;
+          p.hist.push([p.x, p.y]);
+          if (p.hist.length > 12) p.hist.shift();
+          if (p.age > p.life || p.x < -30 || p.y < -30 || p.x > w + 30 || p.y > h + 30) { parts[i] = spawn(true); continue; }
+          if (p.hist.length < 2) continue;
+          ctx.beginPath();
+          ctx.moveTo(p.hist[0][0], p.hist[0][1]);
+          for (var k = 1; k < p.hist.length; k++) ctx.lineTo(p.hist[k][0], p.hist[k][1]);
+          ctx.strokeStyle = "rgba(255,255,255," + (0.26 * (1 - p.age / p.life)).toFixed(3) + ")";
+          ctx.stroke();
+        }
+        raf = requestAnimationFrame(tick);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+      document.addEventListener("visibilitychange", function () {
+        hidden = document.visibilityState !== "visible";
+        if (hidden) { if (raf) cancelAnimationFrame(raf); }
+        else tick();
+      });
+      tick();
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initDayCard(); initMap(); initScrubber(); initCards(); initChart(); initAtoll(); initReady();
-    initCounters(); initReveal(); initParallax();
+    initCounters(); initReveal(); initParallax(); initHeatTints(); initWindField();
     listeners.forEach(function (fn) { fn(day, "init"); });
   });
 })();

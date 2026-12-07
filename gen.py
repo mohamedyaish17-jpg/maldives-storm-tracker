@@ -6,7 +6,8 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "13"
+V = "14"
+SCALE = """<div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>"""
 
 ICON = {
  "home": '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -42,9 +43,9 @@ PAGES = [
 ]
 
 WAVES = '''<div class="waves" aria-hidden="true">
-<svg class="w1" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#38A8D8" fill-opacity=".25" d="M0 38c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v32H0z"/></svg>
-<svg class="w2" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#6B6BF0" fill-opacity=".25" d="M0 46c120 18 240 18 360 0s240-18 360 0 240 18 360 0 240-18 360 0v24H0z"/></svg>
-<svg class="w3" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#F4F8FB" d="M0 54c120-12 240-12 360 0s240 12 360 0 240-12 360 0 240 12 360 0v16H0z"/></svg>
+<svg class="w1" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#1AA6A8" fill-opacity=".25" d="M0 38c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v32H0z"/></svg>
+<svg class="w2" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#2ECF9A" fill-opacity=".25" d="M0 46c120 18 240 18 360 0s240-18 360 0 240 18 360 0 240-18 360 0v24H0z"/></svg>
+<svg class="w3" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#E7F3F4" d="M0 54c120-12 240-12 360 0s240 12 360 0 240-12 360 0 240 12 360 0v16H0z"/></svg>
 </div>'''
 
 def head(title, desc, page):
@@ -56,7 +57,7 @@ def head(title, desc, page):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0B0B3F">
+<meta name="theme-color" content="#071B2C">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_NAME}">
@@ -102,14 +103,14 @@ def foot(page):
 '''
 
 def page_head(eyebrow, h1, lede):
-    return f'''<section class="page-head"><div class="glow" aria-hidden="true"></div><div class="wrap">
+    return f'''<section class="page-head"><canvas class="wind-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
 <span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p>{lede}</p></div>{WAVES}</section>
 '''
 
 # ---------------- index ----------------
 index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
   "A calm, plain-English guide to the depression east of Malé: what is expected, when, and exactly what to do. You have days to prepare.", "index.html") + nav("index.html") + f'''
-<section class="hero"><div class="glow" aria-hidden="true"></div><div class="wrap">
+<section class="hero"><canvas class="wind-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
 <span class="eyebrow">Independent summary · as of 5:30 PM MVT, 7 Dec 2026</span>
 <h1 class="wordmark-name">{SITE_NAME}</h1>
 <p class="hero-tag">{SITE_TAGLINE}</p>
@@ -121,6 +122,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 <div class="chips dark" style="margin-top:14px" role="group" aria-label="Choose a day"></div>
 <div class="big-row" aria-live="polite"><span class="big" data-f="big">40–50</span><span class="unit" data-f="unit">km/h</span><span class="stage" data-f="stage">Depression (RSMC)</span></div>
 <div class="tiny" style="margin-top:6px">Sustained wind · RSMC sea-area forecast, via MV+ · swipe to change day</div>
+<div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
 <div class="hair"></div>
 <div class="stats">
 <div><div class="tiny">Gusts</div><div class="v" data-f="gusts">60 km/h</div></div>
@@ -181,6 +183,7 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <div class="tile icon">{ico("info")}<div><div class="tiny">What this means</div><p data-f="tip"></p></div></div>
 </div></section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC sea-area forecast as reported by MV+; island conditions can differ.</p>
+<div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
 <svg id="chart" viewBox="0 0 520 220" role="img" aria-label="Forecast sustained wind range and gusts, 7 to 11 December" style="width:100%;display:block"></svg>
 <p class="chart-tip" id="chartTip" aria-live="polite"></p>
 <p class="note">No wind figures have been published yet for 12 to 14 December.</p>
@@ -264,5 +267,5 @@ for name, html in [("index.html", index), ("map.html", mapp), ("atoll.html", ato
     with open(name, "w", encoding="utf-8") as f:
         f.write(html)
 with open("site.webmanifest","w") as f:
-    f.write('{"name":' + json.dumps(SITE_NAME) + ',"short_name":' + json.dumps(SITE_NAME) + ',"start_url":"index.html","display":"standalone","background_color":"#F4F8FB","theme_color":"#0B0B3F","icons":[{"src":"assets/apple-touch-icon.png","sizes":"180x180","type":"image/png"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"}]}\n')
+    f.write('{"name":' + json.dumps(SITE_NAME) + ',"short_name":' + json.dumps(SITE_NAME) + ',"start_url":"index.html","display":"standalone","background_color":"#E7F3F4","theme_color":"#071B2C","icons":[{"src":"assets/apple-touch-icon.png","sizes":"180x180","type":"image/png"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"}]}\n')
 print("generated", SITE)
