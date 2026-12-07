@@ -3,7 +3,7 @@
 Run `python3 gen.py` after editing. Output files are committed, so no build step is needed to host."""
 import os
 SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com").rstrip("/")
-V = "6"
+V = "7"
 
 ICON = {
  "home": '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -146,20 +146,9 @@ index = head("Maldives Storm Tracker · 10–14 December 2026",
 </div>
 <p class="note">It is still worth taking seriously: MMS expects widespread rain, strong winds and rough seas from 10 to 14 December, and some islands may flood. Being ready is the best way to feel at ease.</p>
 </section>
-<section class="card reveal"><h2>Latest status</h2><p class="sub">As of 5:30 PM MVT, 7 Dec 2026. No newer RSMC bulletin or MMS advisory than these had been published.</p>
-<div class="grid">
-<div class="tile"><div class="tiny">Position</div><p>Near 4.3°N, 82.9°E (RSMC), about 280 km southeast of Hambantota, Sri Lanka, and about 1,040 km east of Malé. From the 8:30 AM IST (8:00 AM MVT) bulletin.</p></div>
-<div class="tile"><div class="tiny">Strength</div><p>Depression now. Likely to become a deep depression within 24 hours, then possibly a cyclonic storm around 9 December (RSMC and MMS). High confidence in the track, moderate in the strength.</p></div>
-<div class="tile"><div class="tiny">Movement</div><p>West-southwest. RSMC: 12 km/h over the past 3 hours; MV+ reported about 7 km/h.</p></div>
-<div class="tile"><div class="tiny">Expected arrival</div><p>MMS expects it to cross the Maldives 10–12 December, with rain, strong winds and rough seas across the country 10–14 December.</p></div>
-</div>
-<p class="note">MMS's outlook was updated today. On Sunday night an MMS meteorologist expected the system to cross without becoming a cyclone; today's update says it could become a cyclonic storm around 9 December. Models still differ on strength, so more updates will follow.</p>
-</section>
 <section class="grid cta-grid reveal" aria-label="Explore">
 <a class="card lift" href="map.html"><div class="t"><h2>Storm map</h2>{ico("arrow")}</div><p class="sub" style="margin-bottom:0">Scrub through the days and watch the system's approximate path.</p></a>
 <a class="card lift" href="atoll.html"><div class="t"><h2>Your atoll</h2>{ico("arrow")}</div><p class="sub" style="margin-bottom:0">What the north, central and south atolls should expect, and when.</p></a>
-<a class="card lift" href="ready.html"><div class="t"><h2>Am I ready?</h2>{ico("arrow")}</div><p class="sub" style="margin-bottom:0">A simple checklist you can tick off at home.</p></a>
-<a class="card lift" href="emergency.html"><div class="t"><h2>Emergency numbers</h2>{ico("arrow")}</div><p class="sub" style="margin-bottom:0">Tap to call police, coast guard, ambulance and NDMA.</p></a>
 </section>
 </div></main>
 ''' + foot("index.html")
