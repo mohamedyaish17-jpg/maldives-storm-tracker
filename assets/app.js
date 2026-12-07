@@ -680,7 +680,7 @@
     it.onsize = function () { drops = []; for (var i = 0; i < N; i++) drops.push({ x: rnd(0, it.w), y: rnd(0, it.h), l: rnd(7, 15), v: rnd(4, 8) }); };
     it.draw = function (k) {
       ctx.clearRect(0, 0, it.w, it.h);
-      ctx.lineWidth = 1; ctx.lineCap = "round"; ctx.strokeStyle = "rgba(205,228,245,.32)";
+      ctx.lineWidth = 1; ctx.lineCap = "round"; ctx.strokeStyle = "rgba(205,228,245,.42)";
       ctx.beginPath();
       for (var i = 0; i < drops.length; i++) {
         var d = drops[i];

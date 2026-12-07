@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "18"
+V = "19"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -129,13 +129,11 @@ def page_head(eyebrow, h1, lede, fx=""):
 # ---------------- index ----------------
 index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
   "A calm, plain-English guide to the depression east of Malé: what is expected, when, and exactly what to do. You have days to prepare.", "index.html") + nav("index.html") + f'''
-<section class="hero"><canvas class="wind-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
+<section class="hero"><canvas class="wind-field" aria-hidden="true"></canvas><canvas class="rain-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
 <span class="eyebrow">{UPDATED}</span>
 <h1 class="wordmark-name">{SITE_NAME}</h1>
 <p class="hero-tag">{SITE_TAGLINE}</p>
 <p class="lede">What is expected, when, and what to do — 10–14 December 2026.</p>
-<div class="hero-media">
-<div class="hero-img"><canvas class="rain-field" aria-hidden="true"></canvas><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1280w" sizes="(max-width: 1040px) 100vw, 1008px" width="1280" height="720" alt="Illustration of a small island with palms under evening storm clouds over a teal ocean" fetchpriority="high"></div>
 <div class="glass" id="dayCard">
 <div class="glass-top"><span class="pill-ghost">Maldives waters · pick a day in December</span><span class="muted-w" data-f="long">Monday 7 December</span></div>
 <div class="chips dark" style="margin-top:14px" role="group" aria-label="Choose a day"></div>
@@ -151,8 +149,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 </div>
 <div class="spark-row"><span class="muted-w">Wind outlook, 7–11 Dec</span><svg id="spark" viewBox="0 0 300 76" role="img" aria-label="Upper end of sustained wind rising from 50 to 90 km/h between 7 and 11 December"></svg></div>
 </div>
-<p class="caption">Illustration only. Not satellite imagery of this storm.</p>
-</div></div>{WAVES}</section>
+</div>{WAVES}</section>
 <main id="main"><div class="wrap stack">
 <div class="strip reveal">
 <div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="1040">1,040</span><small>km</small></div></div>

@@ -24,9 +24,9 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=18">
-<script src="assets/data.js?v=18" defer></script>
-<script src="assets/app.js?v=18" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=19">
+<script src="assets/data.js?v=19" defer></script>
+<script src="assets/app.js?v=19" defer></script>
 </head>
 <body data-theme="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,13 +35,11 @@
 <nav aria-label="Main"><ul class="nav-links"><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="map.html">Storm map</a></li><li><a href="atoll.html">Your atoll</a></li><li><a href="ready.html">Get ready</a></li><li><a href="emergency.html">Emergency</a></li></ul></nav>
 </div></header>
 
-<section class="hero"><canvas class="wind-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
+<section class="hero"><canvas class="wind-field" aria-hidden="true"></canvas><canvas class="rain-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
 <span class="eyebrow">Updated 5:30 PM, 7 Dec</span>
 <h1 class="wordmark-name">Kanduhiyaa</h1>
 <p class="hero-tag">Maldives Storm Tracker</p>
 <p class="lede">What is expected, when, and what to do — 10–14 December 2026.</p>
-<div class="hero-media">
-<div class="hero-img"><canvas class="rain-field" aria-hidden="true"></canvas><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1280w" sizes="(max-width: 1040px) 100vw, 1008px" width="1280" height="720" alt="Illustration of a small island with palms under evening storm clouds over a teal ocean" fetchpriority="high"></div>
 <div class="glass" id="dayCard">
 <div class="glass-top"><span class="pill-ghost">Maldives waters · pick a day in December</span><span class="muted-w" data-f="long">Monday 7 December</span></div>
 <div class="chips dark" style="margin-top:14px" role="group" aria-label="Choose a day"></div>
@@ -57,8 +55,7 @@
 </div>
 <div class="spark-row"><span class="muted-w">Wind outlook, 7–11 Dec</span><svg id="spark" viewBox="0 0 300 76" role="img" aria-label="Upper end of sustained wind rising from 50 to 90 km/h between 7 and 11 December"></svg></div>
 </div>
-<p class="caption">Illustration only. Not satellite imagery of this storm.</p>
-</div></div><div class="waves" aria-hidden="true">
+</div><div class="waves" aria-hidden="true">
 <svg class="w1" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#1AA6A8" fill-opacity=".25" d="M0 38c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v32H0z"/></svg>
 <svg class="w2" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#2ECF9A" fill-opacity=".25" d="M0 46c120 18 240 18 360 0s240-18 360 0 240 18 360 0 240-18 360 0v24H0z"/></svg>
 <svg class="w3" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#E7F3F4" d="M0 54c120-12 240-12 360 0s240 12 360 0 240-12 360 0 240 12 360 0v16H0z"/></svg>

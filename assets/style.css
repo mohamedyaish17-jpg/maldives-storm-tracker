@@ -34,12 +34,7 @@ a{color:var(--peri)}
 .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;color:rgba(255,255,255,.85)}
 .hero h1{margin:14px 0 6px;font-size:clamp(32px,6vw,52px);font-weight:300;line-height:1.08}
 .hero .lede{margin:0;max-width:720px;font-size:17px;color:rgba(255,255,255,.8)}
-.hero-media{position:relative;margin-top:22px}
-.hero-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;max-height:460px;width:100%}
-.hero-img img{width:100%;height:100%;object-fit:cover}
-.hero-media::after{content:"";position:absolute;left:0;right:0;top:0;height:min(460px,calc((100vw - 32px)*.5625));border-radius:var(--radius);background:linear-gradient(180deg,rgba(11,11,63,.1) 0%,rgba(11,11,63,.5) 60%,rgba(11,11,63,.95) 100%);pointer-events:none}
-.glass{position:relative;z-index:1;margin:-110px 12px 0;max-width:620px;background:rgba(22,22,92,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:18px;color:#fff;box-shadow:0 20px 40px rgba(0,0,30,.25)}
-.caption{font-size:12px;color:rgba(255,255,255,.6);margin:10px 12px 0}
+.glass{position:relative;z-index:1;margin:22px 0 0;max-width:620px;background:rgba(22,22,92,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:18px;color:#fff;box-shadow:0 20px 40px rgba(0,0,30,.25)}
 .glass-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
 .pill-ghost{font-size:13px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.08)}
 .muted-w{font-size:13px;color:rgba(255,255,255,.75)}
@@ -125,10 +120,9 @@ ol.steps b{display:block;color:var(--head);font-size:15px}
 .site-footer nav a{color:var(--head);text-decoration:none}
 
 @media (max-width:520px){
-  .glass{margin:-70px 6px 0;padding:16px}
+  .glass{margin-top:18px;padding:16px}
   .big{font-size:46px}
   .card{padding:16px}
-  .hero-media::after{height:calc((100vw - 32px)*.5625)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -156,7 +150,6 @@ main{animation:pagein .45s ease both}
 .waves .w3{animation:drift 30s linear infinite}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .page-head{position:relative;overflow:hidden;padding-bottom:58px}
-.hero-img img{transform:scale(1.08);transform-origin:center top;will-change:transform}
 .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(92,92,230,.35),transparent 65%);top:-160px;right:-120px;pointer-events:none;animation:breathe 9s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.12);opacity:.8}}
 
@@ -268,7 +261,6 @@ body{background:
 .hero .wrap,.page-head .wrap{position:relative;z-index:1}
 .waves{position:absolute;z-index:1}
 .glow{background:radial-gradient(circle,rgba(26,166,168,.42),transparent 65%);z-index:0}
-.hero-media::after{background:linear-gradient(180deg,rgba(6,21,37,.12) 0%,rgba(6,21,37,.45) 55%,rgba(6,21,37,.92) 100%)}
 .glass{background:rgba(6,21,37,.62);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
 .card{background:var(--card);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);border:1px solid rgba(255,255,255,.7)}
 .strip .s{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -363,8 +355,7 @@ body{background:
 
 /* ===== weather fx + interactive layer ===== */
 .wind-field{width:100%;height:100%}
-.hero-img{position:relative}
-.rain-field{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.rain-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .fx-sun,.fx-beam{position:absolute;pointer-events:none;z-index:0}
 .fx-sun{right:-18%;top:-70%;width:min(95vw,720px);aspect-ratio:1;
   background:radial-gradient(circle,rgba(255,228,150,.6) 0,rgba(255,228,150,.2) 13%,transparent 36%),
