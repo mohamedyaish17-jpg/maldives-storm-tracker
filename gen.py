@@ -152,7 +152,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 </div>{WAVES}</section>
 <main id="main"><div class="wrap stack">
 <div class="strip reveal">
-<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="970">970</span><small>km</small></div></div>
+<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="950">950</span><small>km</small></div></div>
 <div class="s"><div class="tiny">Years of MMS records</div><div class="n">~<span data-count="80">80</span><small>yrs</small></div></div>
 <div class="s"><div class="tiny">Calm on land until</div><div class="n">~10<small>Dec</small></div></div>
 <div class="s"><div class="tiny">Crossing window</div><div class="n">10–12<small>Dec</small></div></div>
@@ -192,7 +192,7 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of the deep depression's approximate track toward the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi (bulletin No. 05, 9:00 AM MVT 8 Dec), from 7 Dec 11:00 PM to 12 Dec 5:00 AM MVT.</li><li>Deep depression at 3.5°N, 82.2°E at 5:00 AM 8 Dec, about 970 km east of Malé. Cyclonic storm expected on 9 Dec.</li><li>Dips to about 1.7°N on 9 Dec, then heads west at the latitude of Laamu, Thaa and Meemu on 10–11 Dec, still east of the islands.</li><li>Then curves north: 3.6°N, 73.5°E at 5:00 AM 12 Dec, near Vaavu, south of Malé.</li><li>Faster than the last track: about 12 hours further west by 11 Dec. Strongest: 90–100 km/h, gusts 110 km/h near the centre, 11 Dec.</li><li>No track position is published yet for 13–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi (bulletin No. 05, 9:00 AM MVT 8 Dec), from 7 Dec 11:00 PM to 12 Dec 5:00 AM MVT.</li><li>Deep depression at 3.3°N, 82.0°E at 8:00 AM 8 Dec, about 950 km east of Malé, drifting southwest at 5 km/h. Cyclonic storm expected on 9 Dec.</li><li>MMS (8 Dec): centre expected over the Faafu–Meemu area; strong effects as far south as Laamu.</li><li>Dips to about 1.7°N on 9 Dec, then heads west at the latitude of Laamu, Thaa and Meemu on 10–11 Dec, still east of the islands.</li><li>Then curves north: 3.6°N, 73.5°E at 5:00 AM 12 Dec, near Vaavu, south of Malé.</li><li>Faster than the last track: about 12 hours further west by 11 Dec. Strongest: 90–100 km/h, gusts 110 km/h near the centre, 11 Dec.</li><li>No track position is published yet for 13–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC sea-area forecast as reported by MV+; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>

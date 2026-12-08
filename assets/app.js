@@ -204,7 +204,7 @@
         box.innerHTML = '<span class="tn-day">' + D[i].short + '</span>' +
           '<span class="tn-pos">' + (later ? "Last forecast position (" + p.when + " MVT): " : "Storm centre: ") +
           p.lat.toFixed(1) + "°N, " + p.lon.toFixed(1) + "°E · " + p.cat + "</span>" +
-          '<span class="tn-when">' + (later ? "No track position published yet for 13–14 Dec." : p.when + " MVT" + (p.km ? " · " + p.km : (DT[i] > 1 ? " · forecast" : ""))) + "</span>";
+          '<span class="tn-when">' + (later ? "No track position published yet for 13–14 Dec." : p.when + " MVT" + (p.km ? " · " + p.km : (DT[i] > 2 ? " · forecast" : ""))) + "</span>";
       };
       onDay(showPos);
       showPos(day);
@@ -437,10 +437,12 @@
       else if (a.region === "north") bits.push("An MMS meteorologist named the north, with the central atolls, among the areas likely to feel the greatest impact.");
       else bits.push("Rain and thunderstorms; heavy rain possible on some islands. Most significant effects: 10–12 December.");
       var tp = (ST.track || [])[(ST.dayTrack || [])[day]];
-      if (tp && day <= 5) bits.push("Storm centre (RSMC" + ((ST.dayTrack || [])[day] > 1 ? " forecast" : "") + ", " + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase() + ".");
+      if (tp && day <= 5) bits.push("Storm centre (RSMC" + ((ST.dayTrack || [])[day] > 2 ? " forecast" : "") + ", " + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase() + ".");
       else if (tp) bits.push("No track position published yet for this day. Last forecast position: " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E (" + tp.when + " MVT).");
       /* Approximate atoll latitudes against the RSMC track (bulletin No. 05): 10–11 Dec the centre moves west at about 1.8–2.9°N,
          still east of the islands; 12 Dec 5 AM it is forecast at 3.6°N 73.5°E, near Vaavu. */
+      if (a.id === "f" || a.id === "m") bits.push("MMS (8 Dec): the storm centre is expected to pass over the Faafu–Meemu area.");
+      else if (a.id === "l") bits.push("MMS (8 Dec): strong effects expected as far south as Laamu.");
       if (a.lat >= 2.9 && a.lat <= 4.3) bits.push("Among the atolls to watch: closest to the 12 Dec forecast position (3.6°N, 73.5°E, near Vaavu).");
       else if (a.lat >= 1.8 && a.lat < 2.9) bits.push("Among the atolls to watch: on 10–11 Dec the centre moves west at about this latitude, still east of the islands.");
       else if (a.region === "south") bits.push("South of the latest RSMC track, which stays north of about 1.7°N.");
