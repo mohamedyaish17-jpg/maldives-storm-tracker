@@ -12,12 +12,25 @@
 
   /* ---------- shared day state ---------- */
   var listeners = [];
-  var day = parseInt(store("st-day") || "0", 10);
-  if (!(day >= 0 && day < D.length)) day = 0;
+  /* Default day = the day holding the latest observed track point (last obs:true entry).
+     A remembered day is kept only if it was chosen while this data version (asOf) was live. */
+  function latestObsDay() {
+    var T = ST.track || [], DT = ST.dayTrack || [], ti = -1;
+    T.forEach(function (p, i) { if (p.obs) ti = i; });
+    var d = DT.indexOf(ti);
+    if (d < 0 && ti >= 0) D.forEach(function (x, i) { if (x.num === T[ti].day) d = i; });
+    return d >= 0 && d < D.length ? d : 0;
+  }
+  var saved = store("st-day");
+  var onMap = document.body && document.body.getAttribute("data-theme") === "map";
+  var day = onMap
+    ? (saved !== null && store("st-day-asof") === ST.asOf ? parseInt(saved, 10) : latestObsDay())
+    : parseInt(saved || "0", 10);
+  if (!(day >= 0 && day < D.length)) day = onMap ? latestObsDay() : 0;
   function setDay(i, src) {
     i = Math.max(0, Math.min(D.length - 1, i));
     if (i === day && src !== "init") return;
-    day = i; store("st-day", String(i));
+    day = i; store("st-day", String(i)); store("st-day-asof", String(ST.asOf));
     listeners.forEach(function (fn) { fn(i, src); });
   }
   function onDay(fn) { listeners.push(fn); }
