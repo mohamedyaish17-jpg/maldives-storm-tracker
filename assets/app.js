@@ -69,10 +69,10 @@
     spark.innerHTML = html;
     onDay(function (i) {
       var d = D[i], numeric = /\d/.test(d.wind);
-      swapText(big, d.wind.replace(" km/h", ""));
+      swapText(big, d.wind.replace(" km/h",""));
       big.classList.toggle("small", !numeric);
       unit.style.display = numeric ? "" : "none";
-      ["stage", "gusts", "seaShort", "rainShort", "long"].forEach(function (k) { swapText($("[data-f=" + k + "]", card), d[k]); });
+      ["stage","gusts","seaShort","rainShort","long"].forEach(function (k) { swapText($("[data-f=" + k + "]", card), d[k]); });
       $$("circle", spark).forEach(function (c) {
         var on = +c.getAttribute("data-i") === i;
         c.setAttribute("r", on ? "6.5" : "3.5"); c.setAttribute("fill", on ? "#FFFFFF" : "#E8C15A");
@@ -175,7 +175,7 @@
     var tCur = DT[day] == null ? 0 : DT[day], raf = 0;
     function place(u) {
       var p = posAt(u);
-      marker.setAttribute("transform", "translate(" + p[0].toFixed(1) + "," + p[1].toFixed(1) + ")");
+      marker.setAttribute("transform","translate(" + p[0].toFixed(1) + "," + p[1].toFixed(1) + ")");
     }
     onDay(function (i) {
       marker.style.opacity = i >= 6 ? "0.4" : "1";
@@ -329,29 +329,29 @@
     {id:"s", name:"Addu (Seenu)", short:"S", region:"south", lat:-0.64, xo:-4}
   ];
   var ISLANDS = [
-    ["Dhidhdhoo","ha"],["Hoarafushi","ha"],["Kelaa","ha"],["Ihavandhoo","ha"],
-    ["Kulhudhuffushi","hdh"],["Nolhivaranfaru","hdh"],["Nellaidhoo","hdh"],["Hanimaadhoo","hdh"],
-    ["Funadhoo","sh"],["Komandoo","sh"],["Milandhoo","sh"],
-    ["Manadhoo","n"],["Velidhoo","n"],["Holhudhoo","n"],
-    ["Ungoofaaru","r"],["Alifushi","r"],["Dhuvaafaru","r"],["Inguraidhoo","r"],
-    ["Eydhafushi","b"],["Thulhaadhoo","b"],["Dharavandhoo","b"],["Kamadhoo","b"],
-    ["Naifaru","lh"],["Hinnavaru","lh"],["Kurendhoo","lh"],
-    ["Malé","k"],["Hulhumalé","k"],["Villingili","k"],["Maafushi","k"],["Thulusdhoo","k"],["Guraidhoo","k"],["Himmafushi","k"],["Dhiffushi","k"],["Huraa","k"],["Kaashidhoo","k"],["Gaafaru","k"],["Gulhi","k"],
-    ["Rasdhoo","aa"],["Ukulhas","aa"],["Feridhoo","aa"],["Mathiveri","aa"],["Bodufolhudhoo","aa"],["Himandhoo","aa"],
-    ["Mahibadhoo","adh"],["Maamigili","adh"],["Dhangethi","adh"],["Dhigurah","adh"],["Fenfushi","adh"],["Mandhoo","adh"],
-    ["Felidhoo","v"],["Keyodhoo","v"],["Rakeedhoo","v"],
-    ["Muli","m"],["Dhiggaru","m"],["Kolhufushi","m"],["Mulah","m"],
-    ["Nilandhoo","f"],["Feeali","f"],["Bilehdhoo","f"],
-    ["Kudahuvadhoo","dh"],["Meedhoo (Dhaalu)","dh"],["Rinbudhoo","dh"],
-    ["Veymandoo","th"],["Thimarafushi","th"],["Kinbidhoo","th"],["Guraidhoo (Thaa)","th"],
-    ["Fonadhoo","l"],["Gan (Laamu)","l"],["Isdhoo","l"],["Maamendhoo","l"],["Hithadhoo (Laamu)","l"],
-    ["Villingili (GA)","ga"],["Dhaandhoo","ga"],["Dhevvadhoo","ga"],
-    ["Thinadhoo","gdh"],["Fiyoaree","gdh"],["Gadhdhoo","gdh"],["Vaadhoo","gdh"],["Madaveli","gdh"],
+    ["Dhidhdhoo","ha","Dhiddhoo"],["Hoarafushi","ha"],["Kelaa","ha"],["Ihavandhoo","ha"],["Baarah","ha"],["Filladhoo","ha"],["Maarandhoo","ha"],["Mulhadhoo","ha"],["Muraidhoo","ha"],["Thakandhoo","ha"],["Thuraakunu","ha"],["Uligamu","ha"],["Utheemu","ha"],["Vashafaru","ha"],
+    ["Kulhudhuffushi","hdh"],["Nolhivaranfaru","hdh"],["Nellaidhoo","hdh"],["Hanimaadhoo","hdh"],["Finey","hdh"],["Naivaadhoo","hdh"],["Nolhivaram","hdh"],["Kurinbi","hdh"],["Kumundhoo","hdh"],["Neykurendhoo","hdh"],["Vaikaradhoo","hdh"],["Makunudhoo","hdh"],["Hirimaradhoo","hdh"],
+    ["Funadhoo","sh"],["Komandoo","sh"],["Milandhoo","sh"],["Bileffahi","sh"],["Feevah","sh"],["Feydhoo (Shaviyani)","sh"],["Foakaidhoo","sh"],["Goidhoo (Shaviyani)","sh"],["Kanditheemu","sh"],["Lhaimagu","sh"],["Maaungoodhoo","sh"],["Maroshi","sh"],["Narudhoo","sh"],["Noomaraa","sh"],
+    ["Manadhoo","n"],["Velidhoo","n"],["Holhudhoo","n"],["Foddhoo","n"],["Henbadhoo","n"],["Kendhikulhudhoo","n"],["Kudafari","n"],["Landhoo","n"],["Lhohi","n"],["Maafaru","n"],["Maalhendhoo","n"],["Magoodhoo (Noonu)","n"],["Miladhoo","n"],
+    ["Ungoofaaru","r"],["Alifushi","r"],["Dhuvaafaru","r"],["Inguraidhoo","r"],["Angolhitheemu","r"],["Fainu","r"],["Hulhudhuffaaru","r"],["Innamaadhoo","r"],["Kinolhas","r"],["Maakurathu","r"],["Maduvvaree (Raa)","r"],["Meedhoo (Raa)","r"],["Rasgetheemu","r"],["Rasmaadhoo","r"],["Vaadhoo (Raa)","r"],
+    ["Eydhafushi","b"],["Thulhaadhoo","b"],["Dharavandhoo","b"],["Kamadhoo","b"],["Dhonfanu","b"],["Fehendhoo","b"],["Fulhadhoo","b"],["Goidhoo (Baa)","b"],["Hithaadhoo","b"],["Kendhoo","b"],["Kihaadhoo","b"],["Kudarikilu","b"],["Maalhos (Baa)","b"],
+    ["Naifaru","lh"],["Hinnavaru","lh"],["Kurendhoo","lh"],["Maafilaafushi","lh"],["Olhuvelifushi","lh"],["Ookolhufinolhu","lh"],
+    ["Malé","k"],["Hulhumalé","k"],["Villingili","k","Villimalé"],["Maafushi","k"],["Thulusdhoo","k"],["Guraidhoo","k"],["Himmafushi","k"],["Dhiffushi","k"],["Huraa","k"],["Kaashidhoo","k"],["Gaafaru","k"],["Gulhi","k"],
+    ["Rasdhoo","aa"],["Ukulhas","aa"],["Feridhoo","aa"],["Mathiveri","aa"],["Bodufolhudhoo","aa"],["Himandhoo","aa"],["Maalhos (Alif Alif)","aa"],["Thoddoo","aa"],["Fesdhoo","aa"],
+    ["Mahibadhoo","adh"],["Maamigili","adh","Maamingili"],["Dhangethi","adh"],["Dhigurah","adh"],["Fenfushi","adh"],["Mandhoo","adh"],["Dhidhdhoo (Alif Dhaal)","adh","Dhiddhoo"],["Haggnaameedhoo","adh"],["Kunburudhoo","adh"],["Omadhoo (Alif Dhaal)","adh"],
+    ["Felidhoo","v"],["Keyodhoo","v"],["Rakeedhoo","v"],["Fulidhoo","v"],["Thinadhoo (Vaavu)","v"],
+    ["Muli","m"],["Dhiggaru","m"],["Kolhufushi","m"],["Mulah","m","Mulak"],["Maduvvaree (Meemu)","m"],["Naalaafushi","m"],["Raimmandhoo","m"],["Veyvah","m"],
+    ["Nilandhoo","f"],["Feeali","f"],["Bilehdhoo","f","Bileddhoo"],["Dharanboodhoo","f"],["Magoodhoo (Faafu)","f"],
+    ["Kudahuvadhoo","dh"],["Meedhoo (Dhaalu)","dh"],["Rinbudhoo","dh"],["Bandidhoo","dh"],["Hulhudheli","dh"],["Maaenboodhoo","dh"],["Vaanee","dh"],
+    ["Veymandoo","th"],["Thimarafushi","th"],["Kinbidhoo","th"],["Guraidhoo (Thaa)","th"],["Burunee","th"],["Vilufushi","th"],["Madifushi","th"],["Dhiyamingili","th"],["Gaadhiffushi","th"],["Omadhoo (Thaa)","th"],["Hirilandhoo","th"],["Kandoodhoo","th"],["Vandhoo","th"],
+    ["Fonadhoo","l"],["Gan (Laamu)","l"],["Isdhoo","l"],["Maamendhoo","l"],["Hithadhoo (Laamu)","l"],["Dhanbidhoo","l"],["Kunahandhoo","l"],["Maabaidhoo","l"],["Maavah","l"],["Mundoo","l"],["Kalaidhoo","l"],
+    ["Villingili (GA)","ga"],["Dhaandhoo","ga"],["Dhevvadhoo","ga"],["Gemanafushi","ga"],["Kanduhulhudhoo","ga"],["Kolamaafushi","ga"],["Kondey","ga"],["Maamendhoo (GA)","ga"],["Nilandhoo (GA)","ga"],
+    ["Thinadhoo","gdh"],["Fiyoaree","gdh"],["Gadhdhoo","gdh"],["Vaadhoo","gdh"],["Madaveli","gdh"],["Fares-Maathodaa","gdh"],["Hoandeddhoo","gdh"],["Nadellaa","gdh"],["Rathafandhoo","gdh"],
     ["Fuvahmulah","gn"],
-    ["Hithadhoo","s"],["Maradhoo","s"],["Feydhoo","s"],["Hulhudhoo","s"],["Meedhoo","s"],["Gan (Addu)","s"],["Addu City","s"]
+    ["Hithadhoo","s"],["Maradhoo","s"],["Feydhoo","s"],["Hulhudhoo","s"],["Meedhoo","s"],["Gan (Addu)","s"],["Addu City","s"],["Maradhoo-Feydhoo","s"]
   ];
   /* Qualitative tint only, from existing regional bulletin text — not a measured per-atoll figure. */
-  var LEVEL_COL = ["#8AA0AA", "#1488A8", "#2ECF9A", "#E8C15A"];
+  var LEVEL_COL = ["#8AA0AA","#1488A8","#2ECF9A","#E8C15A"];
   function regionLevel(region, i) {
     if (i < 3) return (region === "south" && i <= 1) ? 1 : 0;
     if (i <= 5) return (region === "central" && i >= 4) ? 3 : 2;
@@ -437,7 +437,7 @@
       else if (a.region === "north") bits.push("An MMS meteorologist named the north, with the central atolls, among the areas likely to feel the greatest impact.");
       else bits.push("Rain and thunderstorms; heavy rain possible on some islands. Most significant effects: 10–12 December.");
       var tp = (ST.track || [])[(ST.dayTrack || [])[day]];
-      if (tp && day <= 5) bits.push("Storm centre (RSMC" + ((ST.dayTrack || [])[day] > 2 ? " forecast" : "") + ", " + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase() + ".");
+      if (tp && day <= 5) bits.push("Storm centre (RSMC" + ((ST.dayTrack || [])[day] > 2 ? " forecast" : "") + "," + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase() + ".");
       else if (tp) bits.push("No track position published yet for this day. Last forecast position: " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E (" + tp.when + " MVT).");
       /* Approximate atoll latitudes against the RSMC track (bulletin No. 05): 10–11 Dec the centre moves west at about 1.8–2.9°N,
          still east of the islands; 12 Dec 5 AM it is forecast at 3.6°N 73.5°E, near Vaavu. */
@@ -489,7 +489,7 @@
 
     /* Find my island */
     var input = $("#islandFind"), list = $("#islandSugs"), active = -1, matches = [];
-    function hideSugs() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
+    function hideSugs() { list.hidden = true; input.setAttribute("aria-expanded","false"); active = -1; }
     function showSugs(items) {
       matches = items;
       list.innerHTML = items.slice(0, 8).map(function (it, i) {
@@ -497,7 +497,7 @@
         return '<li role="presentation"><button type="button" role="option" id="sug' + i + '" aria-selected="false"><span>' + it[0] + '</span><span class="sug-atoll">' + (a ? a.name : "") + "</span></button></li>";
       }).join("") || '<li><button type="button" disabled>No matching island in this list</button></li>';
       list.hidden = false;
-      input.setAttribute("aria-expanded", "true");
+      input.setAttribute("aria-expanded","true");
       $$("button", list).forEach(function (b, i) {
         b.addEventListener("click", function () { if (matches[i]) pickIsland(matches[i]); });
       });
@@ -512,7 +512,21 @@
     input.addEventListener("input", function () {
       var q = normQ(input.value.trim());
       if (!q) { hideSugs(); return; }
-      var hits = ISLANDS.filter(function (it) { return normQ(it[0]).indexOf(q) !== -1; });
+      /* Tolerant of case, accents, hyphens/spaces/dots and any alternate names stored in it[2]. */
+      function flat(s) { return normQ(s).replace(/[\s\-–.'’]/g, ""); }
+      var fq = flat(q);
+      function matches(it) {
+        if (flat(it[0]).indexOf(fq) !== -1) return true;
+        return !!it[2] && flat(it[2]).indexOf(fq) !== -1;
+      }
+      /* Names that start with the query come first, so a short query (e.g. "fee") shows the best fits. */
+      var hits = ISLANDS.filter(matches).map(function (it, i) { return [it, i]; });
+      hits.sort(function (a, b) {
+        var pa = flat(a[0][0]).indexOf(fq) === 0 || (a[0][2] && flat(a[0][2]).indexOf(fq) === 0) ? 0 : 1;
+        var pb = flat(b[0][0]).indexOf(fq) === 0 || (b[0][2] && flat(b[0][2]).indexOf(fq) === 0) ? 0 : 1;
+        return pa - pb || a[1] - b[1];
+      });
+      hits = hits.map(function (x) { return x[0]; });
       showSugs(hits);
     });
     input.addEventListener("keydown", function (e) {
@@ -557,7 +571,7 @@
       });
     });
     var reset = $("#resetReady");
-    if (reset) reset.addEventListener("click", function () { state = state.map(function () { return false; }); $$(".check", list).forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); update(); });
+    if (reset) reset.addEventListener("click", function () { state = state.map(function () { return false; }); $$(".check", list).forEach(function (b) { b.setAttribute("aria-pressed","false"); }); update(); });
     update();
   }
 
@@ -810,7 +824,7 @@
       }, { passive: true });
       document.addEventListener("pointerout", function (e) {
         var el = e.target.closest && e.target.closest(SEL_T);
-        if (el && !el.contains(e.relatedTarget)) { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); }
+        if (el && !el.contains(e.relatedTarget)) { el.style.setProperty("--rx","0deg"); el.style.setProperty("--ry","0deg"); }
       }, { passive: true });
     }
     // sliding active pill in the bottom tab bar (animates from the previous page's tab)
