@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "20"
+V = "21"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -191,7 +191,8 @@ mapp = head(f"{SITE_NAME} · Storm map",
 </div>
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of the depression's approximate track toward the Maldives"></svg></div>
-<ul class="bits note-bits"><li>Schematic only: approximate and not to scale.</li><li>Only the 7 December position and the MMS 10–12 December crossing window come from bulletins.</li><li>Day markers and the shaded band follow the west-southwest heading, to show the idea.</li></ul>
+<div class="track-now" id="trackNow" aria-live="polite"></div>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi forecast positions, 12-hourly, from 7 Dec 11:00 PM to 11 Dec 11:00 PM MVT.</li><li>The forecast track dips south, then turns west-northwest toward the central and southern atolls.</li><li>Last forecast point: 2.6°N, 74.7°E on 11 Dec, 11:00 PM MVT — still east of the islands.</li><li>No track position is published yet for 12–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC sea-area forecast as reported by MV+; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>

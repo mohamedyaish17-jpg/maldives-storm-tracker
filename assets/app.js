@@ -90,10 +90,33 @@
   /* ---------- map ---------- */
   function initMap() {
     var svg = $("#map"); if (!svg) return;
-    var mx = function (t) { return 460 - 420 * t; }, my = function (t) { return 100 + 50 * t; }, cw = function (t) { return 6 + 22 * t; };
-    var steps = [0, 0.25, 0.5, 0.75, 1];
-    var cone = steps.map(function (t) { return mx(t) + "," + (my(t) - cw(t)); }).join(" ") + " " +
-      steps.slice().reverse().map(function (t) { return mx(t) + "," + (my(t) + cw(t)); }).join(" ");
+    var T = ST.track || [], DT = ST.dayTrack || [];
+    /* Schematic projection fitted to the drawing's own landmarks:
+       longitude 73.5E (Maldives chain) = x 110, 82.5E = x 460; latitude 4.17N (Malé) = y 105, 1.92N (Laamu) = y 195. */
+    var px = function (lon) { return 110 + (460 - 110) / (82.5 - 73.5) * (lon - 73.5); };
+    var py = function (lat) { return 105 + (195 - 105) / (4.17 - 1.92) * (4.17 - lat); };
+    var P = T.map(function (q) { return [px(q.lon), py(q.lat)]; });
+    var n = P.length;
+    var cum = [0];
+    for (var c = 1; c < n; c++) cum.push(cum[c - 1] + Math.hypot(P[c][0] - P[c - 1][0], P[c][1] - P[c - 1][1]));
+    function posAt(u) {
+      u = Math.max(0, Math.min(n - 1, u));
+      var i = Math.min(n - 2, Math.floor(u)), f = u - i;
+      return [P[i][0] + (P[i + 1][0] - P[i][0]) * f, P[i][1] + (P[i + 1][1] - P[i][1]) * f];
+    }
+    function normalAt(i) {
+      var a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)];
+      var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+      return [-dy / L, dx / L];
+    }
+    function widthAt(i) { return 7 + 17 * i / (n - 1); }
+    var up = [], dn = [];
+    for (var k = 0; k < n; k++) {
+      var nm = normalAt(k), w = widthAt(k);
+      up.push((P[k][0] + nm[0] * w).toFixed(1) + "," + (P[k][1] + nm[1] * w).toFixed(1));
+      dn.push((P[k][0] - nm[0] * w).toFixed(1) + "," + (P[k][1] - nm[1] * w).toFixed(1));
+    }
+    var cone = up.join(" ") + " " + dn.reverse().join(" ");
     var h = '<defs><radialGradient id="sea" cx="70%" cy="30%" r="90%"><stop offset="0" stop-color="#F3F9FD"/><stop offset="1" stop-color="#DCECF7"/></radialGradient></defs>' +
       '<rect width="520" height="340" rx="18" fill="url(#sea)"/>' +
       '<g class="swell" opacity=".5"><path d="M-40 312 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#C9DEEC" stroke-width="2"/></g>' +
@@ -109,20 +132,39 @@
       '<line x1="10" x2="510" y1="240" y2="240" stroke="#B7C9D6" stroke-dasharray="3 6"/>' +
       '<text x="510" y="256" text-anchor="end" font-size="14" fill="' + C.grey + '">Equator (approximate)</text>' +
       '<polygon points="' + cone + '" fill="rgba(26,166,168,.16)"/>' +
-      '<line class="track" x1="' + mx(0) + '" y1="' + my(0) + '" x2="' + mx(1) + '" y2="' + my(1) + '" stroke="' + C.peri + '" stroke-width="2.5" stroke-dasharray="8 7"/>';
-    for (var i = 0; i < 6; i++) {
-      var t = ST.dayT[i];
-      h += '<g class="dmark" data-i="' + i + '" tabindex="0" role="button" aria-label="' + D[i].long + '" style="cursor:pointer">' +
-        '<circle cx="' + mx(t) + '" cy="' + my(t) + '" r="16" fill="transparent"/>' +
-        '<circle class="dot" cx="' + mx(t) + '" cy="' + my(t) + '" r="4.5" fill="#fff" stroke="' + C.peri + '" stroke-width="2"/>' +
-        '<text x="' + mx(t) + '" y="' + (my(t) + cw(t) + 16) + '" text-anchor="middle" font-size="14" fill="' + C.grey + '">' + D[i].num + "</text></g>";
+      '<polyline class="track" points="' + P.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '" fill="none" stroke="' + C.peri + '" stroke-width="2.5" stroke-dasharray="8 7"/>';
+    /* small dots for the 12-hourly forecast points */
+    for (var q = 1; q < n; q++) {
+      if (DT.indexOf(q) !== -1) continue;
+      h += '<circle cx="' + P[q][0].toFixed(1) + '" cy="' + P[q][1].toFixed(1) + '" r="2.6" fill="' + C.peri + '" opacity=".7"/>';
     }
+    /* day markers: one per day that has a published position */
+    var marks = [];
+    for (var i = 0; i < D.length; i++) {
+      var ti = DT[i];
+      if (ti == null || marks.some(function (m) { return m.ti === ti; })) continue;
+      marks.push({i: i, ti: ti});
+    }
+    /* day-number labels: hand-placed offsets (dx, dy) so they stay clear of the atoll names */
+    var LAB_OFF = {"7":[20, 6], "8":[20, 8], "9":[4, -24], "10":[4, -24], "11":[14, 30], "12–14":[0, -22]};
+    marks.forEach(function (m) {
+      var p = P[m.ti];
+      var days = [];
+      for (var j = 0; j < D.length; j++) if (DT[j] === m.ti) days.push(D[j].num);
+      /* the last forecast point is 11 Dec 11:00 PM; 12–14 Dec have no published position, so no day number there */
+      var lab = days[0] >= 12 ? "" : String(days[0]);
+      var off = LAB_OFF[lab] || [0, 26];
+      h += '<g class="dmark" data-i="' + m.i + '" data-ti="' + m.ti + '" tabindex="0" role="button" aria-label="' + D[m.i].long + '" style="cursor:pointer">' +
+        '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="16" fill="transparent"/>' +
+        '<circle class="dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5" fill="#fff" stroke="' + C.peri + '" stroke-width="2"/>' +
+        '<text x="' + (p[0] + off[0]).toFixed(1) + '" y="' + (p[1] + off[1]).toFixed(1) + '" text-anchor="middle" font-size="14" fill="' + C.grey + '">' + lab + "</text></g>";
+    });
     h += '<circle cx="440" cy="305" r="6" fill="#9AA9B5"/><line x1="430" y1="309" x2="392" y2="322" stroke="#9AA9B5" stroke-width="2" stroke-dasharray="4 4"/>' +
       '<text x="510" y="284" text-anchor="end" font-size="14" fill="' + C.head + '">Cyclone Bertrand</text>' +
       '<text x="510" y="299" text-anchor="end" font-size="14" fill="' + C.grey + '">south of the equator, moving away</text>' +
       '<g id="marker"><circle class="pulse" r="12" fill="none" stroke="' + C.peri + '" stroke-width="2"/>' +
       '<circle r="9.5" fill="' + C.peri + '" stroke="#fff" stroke-width="2.5"/>' +
-      '<path d="M-4 -1 a4 4 0 1 1 4 5 M4 1 a4 4 0 1 1 -4 -5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>' ;
+      '<path d="M-4 -1 a4 4 0 1 1 4 5 M4 1 a4 4 0 1 1 -4 -5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>';
     svg.innerHTML = h;
     var marker = $("#marker", svg);
     $$(".dmark", svg).forEach(function (g) {
@@ -130,14 +172,15 @@
       g.addEventListener("click", go);
       g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
-    var tCur = ST.dayT[day], raf = 0;
-    function place(t) {
-      marker.setAttribute("transform", "translate(" + mx(t).toFixed(1) + "," + my(t).toFixed(1) + ")");
+    var tCur = DT[day] == null ? 0 : DT[day], raf = 0;
+    function place(u) {
+      var p = posAt(u);
+      marker.setAttribute("transform", "translate(" + p[0].toFixed(1) + "," + p[1].toFixed(1) + ")");
     }
     onDay(function (i) {
       marker.style.opacity = i >= 6 ? "0.4" : "1";
-      $$(".dmark .dot", svg).forEach(function (c, j) { c.setAttribute("fill", j === i ? C.peri : "#fff"); });
-      var from = tCur, to = ST.dayT[i];
+      $$(".dmark", svg).forEach(function (g) { $(".dot", g).setAttribute("fill", +g.getAttribute("data-ti") === DT[i] ? C.peri : "#fff"); });
+      var from = tCur, to = DT[i] == null ? 0 : DT[i];
       cancelAnimationFrame(raf);
       if (reduce) { tCur = to; place(to); return; }
       var start = null;
@@ -150,7 +193,22 @@
       raf = requestAnimationFrame(step);
     });
     place(tCur);
+    $$(".dmark", svg).forEach(function (g) { $(".dot", g).setAttribute("fill", +g.getAttribute("data-ti") === DT[day] ? C.peri : "#fff"); });
 
+    /* position readout under the map */
+    var box = $("#trackNow");
+    if (box) {
+      var showPos = function (i) {
+        var p = T[DT[i]]; if (!p) return;
+        var later = i >= 5;
+        box.innerHTML = '<span class="tn-day">' + D[i].short + '</span>' +
+          '<span class="tn-pos">' + (later ? "Last forecast position (" + p.when + " MVT): " : "Storm centre: ") +
+          p.lat.toFixed(1) + "°N, " + p.lon.toFixed(1) + "°E · " + p.cat + "</span>" +
+          '<span class="tn-when">' + (later ? "No track position published yet for 12–14 Dec." : p.when + " MVT" + (DT[i] === 0 ? " · about 1,000 km east of Malé" : "")) + "</span>";
+      };
+      onDay(showPos);
+      showPos(day);
+    }
   }
 
   /* ---------- scrubber + swipe cards ---------- */
@@ -204,6 +262,9 @@
     var px = function (i) { return X0 + i * (X1 - X0) / 4; }, py = function (v) { return Y0 - v / 100 * (Y0 - Y1); };
     var hiP = ST.hi.map(function (v, i) { return [px(i), py(v)]; }), loP = ST.lo.map(function (v, i) { return [px(i), py(v)]; });
     var band = smooth(hiP) + " L" + px(4) + "," + py(ST.lo[4]) + " " + smooth(loP.slice().reverse()).replace(/^M[^C]*/, "") + " Z";
+    var gustSegs = [], seg = [];
+    ST.gust.forEach(function (g, i) { if (g === null) { if (seg.length > 1) gustSegs.push(seg); seg = []; } else seg.push(i); });
+    if (seg.length > 1) gustSegs.push(seg);
     var h = '<defs><linearGradient id="bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1AA6A8" stop-opacity=".38"/><stop offset="1" stop-color="#1AA6A8" stop-opacity=".08"/></linearGradient></defs>' +
       '<rect id="hcol" y="' + (Y1 - 8) + '" width="' + colW + '" height="' + (Y0 - Y1 + 16) + '" rx="10" fill="rgba(26,166,168,.12)"/>';
     [0, 25, 50, 75, 100].forEach(function (t) {
@@ -214,7 +275,7 @@
       '<path d="' + band + '" fill="url(#bf)"/>' +
       '<path class="draw" d="' + smooth(hiP) + '" fill="none" stroke="#1AA6A8" stroke-width="2"/>' +
       '<path class="draw" d="' + smooth(loP) + '" fill="none" stroke="#1AA6A8" stroke-width="2"/>' +
-      '<path class="draw" d="' + smooth([0, 1, 2].map(function (i) { return [px(i), py(ST.gust[i])]; })) + '" fill="none" stroke="#E8C15A" stroke-width="3" stroke-linecap="round"/>';
+      gustSegs.map(function (seg) { return '<path class="draw" d="' + smooth(seg.map(function (i) { return [px(i), py(ST.gust[i])]; })) + '" fill="none" stroke="#E8C15A" stroke-width="3" stroke-linecap="round"/>'; }).join("");
     ST.gust.forEach(function (g, i) {
       if (g === null) return;
       h += '<circle class="gdot" data-i="' + i + '" cx="' + px(i) + '" cy="' + py(g) + '" r="4.5" fill="#E8C15A" stroke="#fff" stroke-width="2"/>' +
@@ -223,7 +284,7 @@
     for (var i = 0; i < 5; i++) h += '<text x="' + px(i) + '" y="' + (Y0 + 22) + '" text-anchor="middle" font-size="15" fill="' + C.grey + '">' + D[i].wd + " " + D[i].num + "</text>";
     h += '<text x="' + (px(0) + 8) + '" y="' + (py(ST.lo[0]) + 20) + '" font-size="15" fill="' + C.head + '">Sustained wind range</text>' +
       '<text x="' + (px(0) + 8) + '" y="' + (py(60) - 26) + '" font-size="15" fill="' + C.head + '">Gusts</text>' +
-      '<text x="' + px(3) + '" y="' + py(52) + '" text-anchor="middle" font-size="13" fill="' + C.grey + '">No gust figure for 10 Dec</text>';
+      (ST.gust[3] === null ? '<text x="' + px(3) + '" y="' + py(52) + '" text-anchor="middle" font-size="13" fill="' + C.grey + '">No gust figure for 10 Dec</text>' : "");
     for (var j = 0; j < 5; j++) h += '<rect class="hit" data-i="' + j + '" x="' + (px(j) - colW / 2) + '" y="' + (Y1 - 8) + '" width="' + colW + '" height="' + (Y0 - Y1 + 36) + '" fill="transparent" style="cursor:pointer"/>';
     svg.innerHTML = h;
     var tipEl = $("#chartTip"), hcol = $("#hcol", svg), hov = null;
@@ -375,6 +436,10 @@
       else if (a.region === "central") bits.push("MMS expects the central atolls, Malé to Laamu, to be hit hardest — especially Friday and Saturday.");
       else if (a.region === "north") bits.push("An MMS meteorologist named the north, with the central atolls, among the areas likely to feel the greatest impact.");
       else bits.push("Rain and thunderstorms; heavy rain possible on some islands. Most significant effects: 10–12 December.");
+      if (a.region === "central" || a.region === "south") {
+        bits.push("Latest RSMC forecast track runs closer to the central and southern atolls" +
+          ((a.id === "l" || a.id === "th" || a.id === "m") ? " — " + a.name + " is among the atolls to watch." : "."));
+      }
       $("#sheetBits").innerHTML = bits.map(function (b) { return "<li>" + b + "</li>"; }).join("");
       lastFocus = document.activeElement;
       sheet.hidden = false;
