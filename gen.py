@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "28"
+V = "29"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -152,7 +152,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 </div>{WAVES}</section>
 <main id="main"><div class="wrap stack">
 <div class="strip reveal">
-<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="950">950</span><small>km</small></div></div>
+<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="780">780</span><small>km</small></div></div>
 <div class="s"><div class="tiny">Years of MMS records</div><div class="n">~<span data-count="80">80</span><small>yrs</small></div></div>
 <div class="s"><div class="tiny">Calm on land until</div><div class="n">~10<small>Dec</small></div></div>
 <div class="s"><div class="tiny">Crossing window</div><div class="n">10–12<small>Dec</small></div></div>
