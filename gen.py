@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "22"
+V = "23"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -128,7 +128,7 @@ def page_head(eyebrow, h1, lede, fx=""):
 
 # ---------------- index ----------------
 index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
-  "A calm, plain-English guide to the depression east of Malé: what is expected, when, and exactly what to do. You have days to prepare.", "index.html") + nav("index.html") + f'''
+  "A calm, plain-English guide to the deep depression east of Malé: what is expected, when, and exactly what to do. You have days to prepare.", "index.html") + nav("index.html") + f'''
 <section class="hero"><canvas class="wind-field" aria-hidden="true"></canvas><canvas class="rain-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
 <span class="eyebrow">{UPDATED}</span>
 <h1 class="wordmark-name">{SITE_NAME}</h1>
@@ -152,7 +152,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 </div>{WAVES}</section>
 <main id="main"><div class="wrap stack">
 <div class="strip reveal">
-<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="1000">1,000</span><small>km</small></div></div>
+<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="970">970</span><small>km</small></div></div>
 <div class="s"><div class="tiny">Years of MMS records</div><div class="n">~<span data-count="80">80</span><small>yrs</small></div></div>
 <div class="s"><div class="tiny">Calm on land until</div><div class="n">~10<small>Dec</small></div></div>
 <div class="s"><div class="tiny">Crossing window</div><div class="n">10–12<small>Dec</small></div></div>
@@ -171,7 +171,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 
 # ---------------- map ----------------
 mapp = head(f"{SITE_NAME} · Storm map",
-  "Scrub through 7–14 December and see the depression's approximate path toward the Maldives, with the wind forecast for each day.", "map.html") + nav("map.html") + page_head(
+  "Scrub through 7–14 December and see the deep depression's approximate path toward the Maldives, with the wind forecast for each day.", "map.html") + nav("map.html") + page_head(
   "Storm map", "The days ahead", "Swipe the day cards or drag the scrubber to move the marker.") + f'''
 <main id="main"><div class="wrap stack">
 <section class="card reveal" id="liveWind">
@@ -190,15 +190,15 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <input class="scrub" id="scrub" type="range" min="0" max="7" step="1" value="0">
 </div>
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
-<div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of the depression's approximate track toward the Maldives"></svg></div>
+<div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of the deep depression's approximate track toward the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi forecast positions, 12-hourly, from 7 Dec 11:00 PM to 11 Dec 11:00 PM MVT.</li><li>The forecast track dips south, then turns west-northwest toward the central and southern atolls.</li><li>Last forecast point: 2.6°N, 74.7°E on 11 Dec, 11:00 PM MVT — still east of the islands.</li><li>No track position is published yet for 12–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi (bulletin No. 05, 9:00 AM MVT 8 Dec), from 7 Dec 11:00 PM to 12 Dec 5:00 AM MVT.</li><li>Deep depression at 3.5°N, 82.2°E at 5:00 AM 8 Dec, about 970 km east of Malé. Cyclonic storm expected on 9 Dec.</li><li>Dips to about 1.7°N on 9 Dec, then heads west at the latitude of Laamu, Thaa and Meemu on 10–11 Dec, still east of the islands.</li><li>Then curves north: 3.6°N, 73.5°E at 5:00 AM 12 Dec, near Vaavu, south of Malé.</li><li>Faster than the last track: about 12 hours further west by 11 Dec. Strongest: 90–100 km/h, gusts 110 km/h near the centre, 11 Dec.</li><li>No track position is published yet for 13–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC sea-area forecast as reported by MV+; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
 <svg id="chart" viewBox="0 0 520 220" role="img" aria-label="Forecast sustained wind range and gusts, 7 to 11 December" style="width:100%;display:block"></svg>
 <p class="chart-tip" id="chartTip" aria-live="polite"></p>
-<p class="note">No wind figures have been published yet for 12 to 14 December.</p>
+<p class="note">Chart: 7–11 Dec. For 12 Dec, RSMC gives 80–90 km/h, gusts 100 km/h near the centre. No figures yet for 13–14 Dec.</p>
 </section>
 </div></main>
 ''' + foot("map.html")
