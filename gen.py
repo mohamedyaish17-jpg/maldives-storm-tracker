@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "30"
+V = "31"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -152,7 +152,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 </div>{WAVES}</section>
 <main id="main"><div class="wrap stack">
 <div class="strip reveal">
-<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="780">780</span><small>km</small></div></div>
+<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="740">740</span><small>km</small></div></div>
 <div class="s"><div class="tiny">Years of MMS records</div><div class="n">~<span data-count="80">80</span><small>yrs</small></div></div>
 <div class="s"><div class="tiny">Calm on land until</div><div class="n">~10<small>Dec</small></div></div>
 <div class="s"><div class="tiny">Crossing window</div><div class="n">10–12<small>Dec</small></div></div>
@@ -192,7 +192,7 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of Cyclonic Storm Kaani's approximate track toward the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 5:00 PM 8 Dec; forecast positions from National Bulletin No. 8 (2:00 PM MVT 8 Dec) to 12 Dec 11:00 AM MVT.</li><li>Named Cyclonic Storm Kaani at 5:00 PM 8 Dec: 3.3°N, 80.5°E, about 780 km east of Malé, moving west at 19 km/h (RSMC).</li><li>Severe cyclonic storm expected by the evening of 9 Dec, earlier than forecast before (RSMC).</li><li>MMS (8 Dec, latest): expected to cross between Kaafu and Vaavu; most severe weather Friday 11 Dec afternoon; strong effects as far south as Laamu.</li><li>Dips to about 1.8°N on 9 Dec, then heads west-northwest at the latitude of Laamu, Thaa and Meemu on 10–11 Dec, still east of the islands.</li><li>Near the centre on 10–11 Dec: 90–100 km/h, gusts 110 km/h (RSMC).</li><li>Crosses the chain near Vaavu overnight 11–12 Dec; 3.9°N, 73.1°E at 11:00 AM 12 Dec, between South Malé and Alif Dhaal.</li><li>No track position is published yet for 13–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 8:00 PM 8 Dec; forecast positions from National Bulletin No. 8 (2:00 PM MVT 8 Dec) to 12 Dec 11:00 AM MVT.</li><li>Named Cyclonic Storm Kaani at 5:00 PM 8 Dec. At 8:00 PM: 3.3°N, 80.1°E, about 740 km east of Malé, moving west at 17 km/h; expected to move west-southwest (RSMC).</li><li>Severe cyclonic storm expected by the evening of 9 Dec, earlier than forecast before (RSMC).</li><li>MMS (8 Dec, latest): expected to cross between Kaafu and Vaavu; most severe weather Friday 11 Dec afternoon; strong effects as far south as Laamu.</li><li>Dips to about 1.8°N on 9 Dec, then heads west-northwest at the latitude of Laamu, Thaa and Meemu on 10–11 Dec, still east of the islands.</li><li>Near the centre on 10–11 Dec: 90–100 km/h, gusts 110 km/h (RSMC).</li><li>Crosses the chain near Vaavu overnight 11–12 Dec; 3.9°N, 73.1°E at 11:00 AM 12 Dec, between South Malé and Alif Dhaal.</li><li>No track position is published yet for 13–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC sea-area forecast as reported by MV+; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
