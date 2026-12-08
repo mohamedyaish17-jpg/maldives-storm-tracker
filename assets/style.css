@@ -461,3 +461,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 /* footer: YAVE brand mark beside the credit */
 .site-footer .credit{display:flex;align-items:center;justify-content:center;gap:8px;margin:0}
 .site-footer .yave-logo{display:block;height:22px;width:auto;flex:none;box-sizing:content-box;padding:4px 5px;border-radius:7px;background:var(--navy);box-shadow:0 1px 3px rgba(7,27,44,.25)}
+
+/* ===== Help page: contact cards (Milandhoo + National) ===== */
+.grid.contact-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));grid-auto-rows:1fr;align-items:stretch}
+.contact-grid .tel{display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;min-width:0}
+.contact-grid .tel .name{order:0;margin:0;font-size:15px;font-weight:650;line-height:1.3;color:var(--head);letter-spacing:.01em}
+.contact-grid .numlist{display:flex;flex-direction:column;gap:8px}
+.contact-grid .numline{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:6px 10px 6px 12px;border-radius:12px;background:rgba(255,255,255,.62);border:1px solid rgba(18,138,140,.14);color:var(--head);text-decoration:none;position:relative;z-index:1;white-space:nowrap;transition:background .2s,border-color .2s}
+.tel.local .numline{border-bottom:1px solid rgba(18,138,140,.14)}
+.contact-grid .numline:last-of-type{border-bottom:1px solid rgba(18,138,140,.14)}
+.contact-grid .numline .num{font-size:25px;font-weight:400;line-height:1.1;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.contact-grid .numline .call{display:inline-flex;align-items:center;gap:5px;flex:none;margin:0;padding:5px 10px;border-radius:999px;background:rgba(18,138,140,.12);color:#0E6B6C;font-size:12px;font-weight:650;letter-spacing:.04em;text-transform:none;white-space:nowrap;line-height:1}
+.contact-grid .numline .call .ph{width:14px;height:14px;flex:none}
+.contact-grid .tel .call::after,.contact-grid .tel .numline .call::after{content:none}
+.contact-grid .cue-m{display:none}
+@media (hover:hover){
+  .contact-grid a.numline:hover{background:#fff;border-color:rgba(18,138,140,.4)}
+  .contact-grid a.numline:hover .num{color:var(--peri)}
+}
+.contact-grid a.numline:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+/* national: the whole card is the link; push the number row to the bottom so rows line up */
+.contact-grid .tel.nat .numline{margin-top:auto;background:rgba(255,255,255,.62)}
+@media (max-width:600px){
+  .grid.contact-grid{grid-template-columns:1fr;grid-auto-rows:auto;gap:12px}
+  .contact-grid .cue-d{display:none}
+  .contact-grid .cue-m{display:inline}
+  .contact-grid .numline .num{font-size:27px}
+}

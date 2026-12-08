@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "23"
+V = "24"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -294,21 +294,25 @@ MIL_LOCAL = [
   ("MTCC", ["7903795", "7535565"]),
   ("RDC", ["7795015", "9702000", "9923405"]),
 ]
+PHONE_SVG = ('<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>')
+def cue():
+    return f'<span class="call">{PHONE_SVG}<span class="cue-d">Call</span><span class="cue-m">Tap to call</span></span>'
 def _mil_tile(name, nums):
-    rows = "".join(f'<a class="numline" href="tel:+960{n}" aria-label="Call {name}, {n}"><span class="num">{n}</span><span class="call">Tap to call</span></a>' for n in nums)
-    return f'<div class="tel local lift">{rows}<span class="name">{name}</span></div>'
+    rows = "".join(f'<a class="numline" href="tel:+960{n}" aria-label="Call {name}, {n}"><span class="num">{n}</span>{cue()}</a>' for n in nums)
+    return f'<div class="tel local lift"><span class="name">{name}</span><div class="numlist">{rows}</div></div>'
 MIL_CONTACTS = ('''<section class="card reveal" id="milContacts"><h2>Milandhoo</h2><p class="sub">Local contacts on Sh. Milandhoo. Tap a number to call it.</p>
-<div class="grid sm local-grid">''' + "".join(_mil_tile(n, nums) for n, nums in MIL_LOCAL) + "</div>\n</section>\n")
+<div class="grid contact-grid local-grid">''' + "".join(_mil_tile(n, nums) for n, nums in MIL_LOCAL) + "</div>\n</section>\n")
 # ---------------- emergency ----------------
 NUMS = [("119","Police Service"),("118","Fire and Rescue Service"),("100","National Ambulance Service"),("191","Coast Guard (MNDF)"),
         ("115","National Disaster Management Authority"),("3333456","NDMA landline"),("1425","Maldivian Red Crescent"),("1622","Malé City Council flood hotline (Malé)")]
-tels = "".join(f'<a class="tel lift" href="tel:{n}"><span class="num">{n}</span><span class="name">{name}</span><span class="call">Tap to call</span></a>' for n,name in NUMS)
+tels = "".join(f'<a class="tel nat lift" href="tel:{n}"><span class="name">{name}</span><span class="numline"><span class="num">{n}</span>{cue()}</span></a>' for n,name in NUMS)
 emerg = head(f"{SITE_NAME} · Emergency numbers",
   "Verified Maldives emergency numbers: police, fire and rescue, ambulance, coast guard, NDMA and the Maldivian Red Crescent. Tap to call.", "emergency.html") + nav("emergency.html") + page_head(
   "Emergency", "Help is a tap away", "Keep these handy. On a phone, tap a number to call it.", fx=FX_BEAM) + f'''
 <main id="main"><div class="wrap stack">
 {MIL_CONTACTS}<section class="card reveal"><h2>National emergency numbers</h2><p class="sub">Listed on the NDMA website (ndma.gov.mv), except the Malé City Council hotline.</p>
-<div class="grid sm">{tels}</div>
+<div class="grid contact-grid">{tels}</div>
 </section>
 </div></main>
 ''' + foot("emergency.html")
