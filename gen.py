@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "25"
+V = "26"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -192,13 +192,13 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of the deep depression's approximate track toward the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi (bulletin No. 05, 9:00 AM MVT 8 Dec), from 7 Dec 11:00 PM to 12 Dec 5:00 AM MVT.</li><li>Deep depression at 3.3°N, 82.0°E at 8:00 AM 8 Dec, about 950 km east of Malé, drifting southwest at 5 km/h. Cyclonic storm expected on 9 Dec.</li><li>MMS (8 Dec): centre expected over the Faafu–Meemu area; strong effects as far south as Laamu.</li><li>Dips to about 1.7°N on 9 Dec, then heads west at the latitude of Laamu, Thaa and Meemu on 10–11 Dec, still east of the islands.</li><li>Then curves north: 3.6°N, 73.5°E at 5:00 AM 12 Dec, near Vaavu, south of Malé.</li><li>Faster than the last track: about 12 hours further west by 11 Dec. Strongest: 90–100 km/h, gusts 110 km/h near the centre, 11 Dec.</li><li>No track position is published yet for 13–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi (National Bulletin No. 8, 2:00 PM MVT 8 Dec), from 7 Dec 11:00 PM to 12 Dec 11:00 AM MVT.</li><li>Deep depression at 3.3°N, 81.5°E at 11:00 AM 8 Dec, about 890 km east of Malé, moving west-southwest at 13 km/h. Cyclonic storm expected by about 11 AM 9 Dec.</li><li>MMS (8 Dec): centre expected over the Faafu–Meemu area; strong effects as far south as Laamu.</li><li>Dips to about 1.8°N on 9 Dec, then heads west-northwest at the latitude of Laamu, Thaa and Meemu on 10–11 Dec, still east of the islands.</li><li>Severe cyclonic storm from about 11 PM 10 Dec into 11 Dec: 90–100 km/h, gusts 110 km/h near the centre.</li><li>Crosses the chain near Vaavu overnight 11–12 Dec; 3.9°N, 73.1°E at 11:00 AM 12 Dec, between South Malé and Alif Dhaal.</li><li>No track position is published yet for 13–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC sea-area forecast as reported by MV+; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
 <svg id="chart" viewBox="0 0 520 220" role="img" aria-label="Forecast sustained wind range and gusts, 7 to 11 December" style="width:100%;display:block"></svg>
 <p class="chart-tip" id="chartTip" aria-live="polite"></p>
-<p class="note">Chart: 7–11 Dec. For 12 Dec, RSMC gives 80–90 km/h, gusts 100 km/h near the centre. No figures yet for 13–14 Dec.</p>
+<p class="note">Chart: 7–11 Dec. For 12 Dec, RSMC gives 70–80 km/h, gusts 90 km/h near the centre at 11 AM. No figures yet for 13–14 Dec.</p>
 </section>
 </div></main>
 ''' + foot("map.html")
@@ -275,7 +275,7 @@ ready = head(f"{SITE_NAME} · Get ready",
 <section class="sand reveal"><div class="t">Fishermen and boat operators</div>
 <ul class="bits">
 <li>RSMC: do not go out to sea.</li>
-<li>Rough to high seas are forecast through 11 December.</li>
+<li>High seas are forecast along and off the Maldives, 9–12 December (RSMC).</li>
 <li>Check the latest MMS update before any sea trip.</li>
 <li>Check moorings and safety equipment.</li>
 <li>Secure vessels well before the weather changes.</li>

@@ -146,12 +146,12 @@
       marks.push({i: i, ti: ti});
     }
     /* day-number labels: hand-placed offsets (dx, dy) so they stay clear of the atoll names */
-    var LAB_OFF = {"7":[20, 6], "8":[20, 10], "9":[4, -24], "10":[4, -24], "11":[18, -12], "12":[-20, 22]};
+    var LAB_OFF = {"7":[20, 6], "8":[20, 10], "9":[4, -24], "10":[4, -24], "11":[18, -12], "12":[-18, 24]};
     marks.forEach(function (m) {
       var p = P[m.ti];
       var days = [];
       for (var j = 0; j < D.length; j++) if (DT[j] === m.ti) days.push(D[j].num);
-      /* the last forecast point is 12 Dec 5:00 AM; 13–14 Dec have no published position, so they share the "12" marker */
+      /* the last forecast point is 12 Dec 11:00 AM; 13–14 Dec have no published position, so they share the "12" marker */
       var lab = days[0] >= 13 ? "" : String(days[0]);
       var off = LAB_OFF[lab] || [0, 26];
       h += '<g class="dmark" data-i="' + m.i + '" data-ti="' + m.ti + '" tabindex="0" role="button" aria-label="' + D[m.i].long + '" style="cursor:pointer">' +
@@ -204,7 +204,7 @@
         box.innerHTML = '<span class="tn-day">' + D[i].short + '</span>' +
           '<span class="tn-pos">' + (later ? "Last forecast position (" + p.when + " MVT): " : "Storm centre: ") +
           p.lat.toFixed(1) + "°N, " + p.lon.toFixed(1) + "°E · " + p.cat + "</span>" +
-          '<span class="tn-when">' + (later ? "No track position published yet for 13–14 Dec." : p.when + " MVT" + (p.km ? " · " + p.km : (DT[i] > 2 ? " · forecast" : ""))) + "</span>";
+          '<span class="tn-when">' + (later ? "No track position published yet for 13–14 Dec." : p.when + " MVT" + (p.km ? " · " + p.km : (DT[i] > 3 ? " · forecast" : ""))) + "</span>";
       };
       onDay(showPos);
       showPos(day);
@@ -437,16 +437,16 @@
       else if (a.region === "north") bits.push("An MMS meteorologist named the north, with the central atolls, among the areas likely to feel the greatest impact.");
       else bits.push("Rain and thunderstorms; heavy rain possible on some islands. Most significant effects: 10–12 December.");
       var tp = (ST.track || [])[(ST.dayTrack || [])[day]];
-      if (tp && day <= 5) bits.push("Storm centre (RSMC" + ((ST.dayTrack || [])[day] > 2 ? " forecast" : "") + "," + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase() + ".");
+      if (tp && day <= 5) bits.push("Storm centre (RSMC" + ((ST.dayTrack || [])[day] > 3 ? " forecast" : "") + "," + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase() + ".");
       else if (tp) bits.push("No track position published yet for this day. Last forecast position: " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E (" + tp.when + " MVT).");
-      /* Approximate atoll latitudes against the RSMC track (bulletin No. 05): 10–11 Dec the centre moves west at about 1.8–2.9°N,
-         still east of the islands; 12 Dec 5 AM it is forecast at 3.6°N 73.5°E, near Vaavu. */
+      /* Approximate atoll latitudes against the RSMC track (National Bulletin No. 8): 10–11 Dec the centre moves west-northwest at about 1.9–2.7°N,
+         still east of the islands; it crosses near Vaavu overnight 11–12 Dec and is at 3.9°N 73.1°E at 11 AM 12 Dec. */
       if (a.id === "f" || a.id === "m") bits.push("MMS (8 Dec): the storm centre is expected to pass over the Faafu–Meemu area.");
       else if (a.id === "l") bits.push("MMS (8 Dec): strong effects expected as far south as Laamu.");
-      if (a.lat >= 2.9 && a.lat <= 4.3) bits.push("Among the atolls to watch: closest to the 12 Dec forecast position (3.6°N, 73.5°E, near Vaavu).");
-      else if (a.lat >= 1.8 && a.lat < 2.9) bits.push("Among the atolls to watch: on 10–11 Dec the centre moves west at about this latitude, still east of the islands.");
-      else if (a.region === "south") bits.push("South of the latest RSMC track, which stays north of about 1.7°N.");
-      else bits.push("North of the latest RSMC track; its last forecast position is 3.6°N on 12 Dec.");
+      if (a.lat >= 2.9 && a.lat <= 4.3) bits.push("Among the atolls to watch: the RSMC track crosses the chain near here overnight 11–12 Dec (3.3°N, 73.9°E at 11 PM; 3.9°N, 73.1°E at 11 AM 12 Dec).");
+      else if (a.lat >= 1.8 && a.lat < 2.9) bits.push("Among the atolls to watch: on 10–11 Dec the centre moves west-northwest at about this latitude, still east of the islands.");
+      else if (a.region === "south") bits.push("South of the latest RSMC track, which stays north of about 1.8°N.");
+      else bits.push("North of the latest RSMC track; its last forecast position is 3.9°N on 12 Dec.");
       $("#sheetBits").innerHTML = bits.map(function (b) { return "<li>" + b + "</li>"; }).join("");
       lastFocus = document.activeElement;
       sheet.hidden = false;
