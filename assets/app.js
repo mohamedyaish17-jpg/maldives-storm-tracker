@@ -441,7 +441,7 @@
       else if (tp) bits.push("No track position published yet for this day. Last forecast position: " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E (" + tp.when + " MVT).");
       /* Approximate atoll latitudes against the RSMC track (National Bulletin No. 8): 10–11 Dec the centre moves west-northwest at about 1.9–2.7°N,
          still east of the islands; it crosses near Vaavu overnight 11–12 Dec and is at 3.9°N 73.1°E at 11 AM 12 Dec. */
-      if (a.id === "f" || a.id === "m") bits.push("MMS (8 Dec): the storm centre is expected to pass over the Faafu–Meemu area.");
+      if (a.id === "k" || a.id === "v") bits.push("MMS (8 Dec, latest): the storm is expected to cross the Maldives between Kaafu and Vaavu; most severe weather Friday afternoon.");
       else if (a.id === "l") bits.push("MMS (8 Dec): strong effects expected as far south as Laamu.");
       if (a.lat >= 2.9 && a.lat <= 4.3) bits.push("Among the atolls to watch: the RSMC track crosses the chain near here overnight 11–12 Dec (3.3°N, 73.9°E at 11 PM; 3.9°N, 73.1°E at 11 AM 12 Dec).");
       else if (a.lat >= 1.8 && a.lat < 2.9) bits.push("Among the atolls to watch: on 10–11 Dec the centre moves west-northwest at about this latitude, still east of the islands.");
