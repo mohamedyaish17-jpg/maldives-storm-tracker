@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "27"
+V = "28"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -128,7 +128,7 @@ def page_head(eyebrow, h1, lede, fx=""):
 
 # ---------------- index ----------------
 index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
-  "A calm, plain-English guide to the deep depression east of Malé: what is expected, when, and exactly what to do. You have days to prepare.", "index.html") + nav("index.html") + f'''
+  "A calm, plain-English guide to Cyclonic Storm Kaani east of Malé: what is expected, when, and exactly what to do. You have days to prepare.", "index.html") + nav("index.html") + f'''
 <section class="hero"><canvas class="wind-field" aria-hidden="true"></canvas><canvas class="rain-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
 <span class="eyebrow">{UPDATED}</span>
 <h1 class="wordmark-name">{SITE_NAME}</h1>
@@ -171,7 +171,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 
 # ---------------- map ----------------
 mapp = head(f"{SITE_NAME} · Storm map",
-  "Scrub through 7–14 December and see the deep depression's approximate path toward the Maldives, with the wind forecast for each day.", "map.html") + nav("map.html") + page_head(
+  "Scrub through 7–14 December and see Cyclonic Storm Kaani's approximate path toward the Maldives, with the wind forecast for each day.", "map.html") + nav("map.html") + page_head(
   "Storm map", "The days ahead", "Swipe the day cards or drag the scrubber to move the marker.") + f'''
 <main id="main"><div class="wrap stack">
 <section class="card reveal" id="liveWind">
@@ -190,9 +190,9 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <input class="scrub" id="scrub" type="range" min="0" max="7" step="1" value="0">
 </div>
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
-<div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of the deep depression's approximate track toward the Maldives"></svg></div>
+<div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of Cyclonic Storm Kaani's approximate track toward the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi (National Bulletin No. 8, 2:00 PM MVT 8 Dec), from 7 Dec 11:00 PM to 12 Dec 11:00 AM MVT.</li><li>Deep depression at 3.3°N, 81.5°E at 11:00 AM 8 Dec, about 890 km east of Malé, moving west-southwest at 13 km/h. Cyclonic storm expected by about 11 AM 9 Dec.</li><li>MMS (8 Dec, latest): expected to cross between Kaafu and Vaavu; most severe weather Friday 11 Dec afternoon; strong effects as far south as Laamu.</li><li>Dips to about 1.8°N on 9 Dec, then heads west-northwest at the latitude of Laamu, Thaa and Meemu on 10–11 Dec, still east of the islands.</li><li>Severe cyclonic storm from about 11 PM 10 Dec into 11 Dec: 90–100 km/h, gusts 110 km/h near the centre.</li><li>Crosses the chain near Vaavu overnight 11–12 Dec; 3.9°N, 73.1°E at 11:00 AM 12 Dec, between South Malé and Alif Dhaal.</li><li>No track position is published yet for 13–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 5:00 PM 8 Dec; forecast positions from National Bulletin No. 8 (2:00 PM MVT 8 Dec) to 12 Dec 11:00 AM MVT.</li><li>Named Cyclonic Storm Kaani at 5:00 PM 8 Dec: 3.3°N, 80.5°E, about 780 km east of Malé, moving west at 19 km/h (RSMC).</li><li>Severe cyclonic storm expected by the evening of 9 Dec, earlier than forecast before (RSMC).</li><li>MMS (8 Dec, latest): expected to cross between Kaafu and Vaavu; most severe weather Friday 11 Dec afternoon; strong effects as far south as Laamu.</li><li>Dips to about 1.8°N on 9 Dec, then heads west-northwest at the latitude of Laamu, Thaa and Meemu on 10–11 Dec, still east of the islands.</li><li>Near the centre on 10–11 Dec: 90–100 km/h, gusts 110 km/h (RSMC).</li><li>Crosses the chain near Vaavu overnight 11–12 Dec; 3.9°N, 73.1°E at 11:00 AM 12 Dec, between South Malé and Alif Dhaal.</li><li>No track position is published yet for 13–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC sea-area forecast as reported by MV+; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>

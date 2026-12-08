@@ -204,7 +204,7 @@
         box.innerHTML = '<span class="tn-day">' + D[i].short + '</span>' +
           '<span class="tn-pos">' + (later ? "Last forecast position (" + p.when + " MVT): " : "Storm centre: ") +
           p.lat.toFixed(1) + "°N, " + p.lon.toFixed(1) + "°E · " + p.cat + "</span>" +
-          '<span class="tn-when">' + (later ? "No track position published yet for 13–14 Dec." : p.when + " MVT" + (p.km ? " · " + p.km : (DT[i] > 3 ? " · forecast" : ""))) + "</span>";
+          '<span class="tn-when">' + (later ? "No track position published yet for 13–14 Dec." : p.when + " MVT" + (p.km ? " · " + p.km : (!p.obs ? " · forecast" : ""))) + "</span>";
       };
       onDay(showPos);
       showPos(day);
@@ -437,7 +437,7 @@
       else if (a.region === "north") bits.push("An MMS meteorologist named the north, with the central atolls, among the areas likely to feel the greatest impact.");
       else bits.push("Rain and thunderstorms; heavy rain possible on some islands. Most significant effects: 10–12 December.");
       var tp = (ST.track || [])[(ST.dayTrack || [])[day]];
-      if (tp && day <= 5) bits.push("Storm centre (RSMC" + ((ST.dayTrack || [])[day] > 3 ? " forecast" : "") + "," + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase() + ".");
+      if (tp && day <= 5) bits.push("Storm centre (RSMC" + (!tp.obs ? " forecast" : "") + ", " + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase().replace("kaani", "Kaani") + ".");
       else if (tp) bits.push("No track position published yet for this day. Last forecast position: " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E (" + tp.when + " MVT).");
       /* Approximate atoll latitudes against the RSMC track (National Bulletin No. 8): 10–11 Dec the centre moves west-northwest at about 1.9–2.7°N,
          still east of the islands; it crosses near Vaavu overnight 11–12 Dec and is at 3.9°N 73.1°E at 11 AM 12 Dec. */
