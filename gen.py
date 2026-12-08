@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "21"
+V = "22"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -114,7 +114,7 @@ def nav(page):
 def foot(page):
     tabs = "".join(f'<a href="{f}"{" aria-current=\"page\"" if f==page else ""}>{icon(k)}<span>{label}</span></a>' for f,k,_l,label in PAGES)
     return f'''<footer class="site-footer"><div class="wrap">
-<p>Created by YAVE 🌊</p>
+<p class="credit"><img class="yave-logo" src="assets/yave-logo.png?v={V}" alt="YAVE" width="33" height="22" decoding="async">Created by YAVE 🌊</p>
 </div></footer>
 <nav class="tabbar" aria-label="Pages"><span class="tab-pill" aria-hidden="true"></span>{tabs}</nav>
 </body>

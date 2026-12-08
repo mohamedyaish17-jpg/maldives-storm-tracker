@@ -457,3 +457,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .track-now .tn-day{font-weight:700;color:var(--head,#0C3D48)}
 .track-now .tn-pos{font-weight:600}
 .track-now .tn-when{color:var(--grey);font-size:13px}
+
+/* footer: YAVE brand mark beside the credit */
+.site-footer .credit{display:flex;align-items:center;justify-content:center;gap:8px;margin:0}
+.site-footer .yave-logo{display:block;height:22px;width:auto;flex:none;box-sizing:content-box;padding:4px 5px;border-radius:7px;background:var(--navy);box-shadow:0 1px 3px rgba(7,27,44,.25)}
