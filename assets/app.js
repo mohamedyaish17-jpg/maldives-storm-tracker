@@ -69,7 +69,7 @@
     chipRow($(".chips", card), function (d) { return String(d.num); });
     var big = $("[data-f=big]", card), unit = $("[data-f=unit]", card);
     var spark = $("#spark");
-    var sx = function (i) { return 14 + i * 68; }, sy = function (v) { return 58 - (v - 40) * 0.75; };
+    var sx = function (i) { return 14 + i * 68; }, sy = function (v) { return 58 - (v - 40) * 0.65; };
     var pts = ST.hi.map(function (v, i) { return [sx(i), sy(v)]; });
     var line = smooth(pts);
     var html = '<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1AA6A8"/><stop offset="1" stop-color="#E8C15A"/></linearGradient><linearGradient id="sfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C15A" stop-opacity=".32"/><stop offset="1" stop-color="#1AA6A8" stop-opacity="0"/></linearGradient></defs>' +
@@ -452,14 +452,14 @@
       var tp = (ST.track || [])[(ST.dayTrack || [])[day]];
       if (tp && day <= 5) bits.push("Storm centre (RSMC" + (!tp.obs ? " forecast" : "") + ", " + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase().replace("kaani", "Kaani") + ".");
       else if (tp) bits.push(ST.laterNote || "");
-      /* Approximate atoll latitudes against the RSMC track (Advisory No. 3, 1800 UTC 8 Dec): 10–11 Dec the centre moves west-northwest at about 2.1–2.5°N,
-         east of the islands; it crosses the chain between 2.0°N and 3.5°N around 5 PM 11 Dec (2.5°N 74.3°E at 11 AM; 2.7°N 72.9°E at 11 PM). */
-      if (a.id === "k" || a.id === "v") bits.push("MMS (8 Dec): most severe weather Friday afternoon.");
-      else if (a.id === "l") bits.push("MMS (8 Dec): strong effects expected as far south as Laamu.");
-      if (a.lat >= 1.8 && a.lat <= 3.5) bits.push("Among the atolls to watch: the latest RSMC track crosses the chain between 2.0°N and 3.5°N around 5 PM 11 Dec (2.5°N, 74.3°E at 11 AM; 2.7°N, 72.9°E at 11 PM).");
-      else if (a.lat > 3.5 && a.lat <= 4.3) bits.push("Just north of the latest RSMC crossing band (2.0–3.5°N); MMS (8 Dec) named Kaafu–Vaavu for the crossing.");
-      else if (a.region === "south") bits.push("South of the latest RSMC track, which stays north of about 2.1°N.");
-      else bits.push("North of the latest RSMC track, which stays south of about 3.2°N.");
+      /* Approximate atoll latitudes against the RSMC track (Advisory No. 5, 0000 UTC 9 Dec): 10 Dec the centre moves west-northwest at about 2.3–2.5°N,
+         east of the islands; it crosses the chain between 2.0°N and 3.5°N during 5 AM–noon 11 Dec (2.8°N 73.7°E at 5 AM; 3.1°N 72.0°E at 5 PM). */
+      if (a.id === "v" || a.id === "l") bits.push("Task force (9 Dec): crossing expected between Vaavu and Laamu.");
+      if (a.id === "l") bits.push("MMS (8 Dec): strong effects expected as far south as Laamu.");
+      if (a.lat >= 1.8 && a.lat <= 3.5) bits.push("Among the atolls to watch: the latest RSMC track crosses the chain between 2.0°N and 3.5°N between 5 AM and noon 11 Dec (2.8°N, 73.7°E at 5 AM; 3.1°N, 72.0°E at 5 PM). Storm surge of 1.5–2.5 m possible in low-lying areas.");
+      else if (a.lat > 3.5 && a.lat <= 4.3) bits.push("Just north of the latest RSMC crossing band (2.0–3.5°N); the task force (9 Dec) expects it between Vaavu and Laamu.");
+      else if (a.region === "south") bits.push("South of the latest RSMC track, which stays north of about 2.3°N.");
+      else bits.push("North of the latest RSMC track, which stays south of about 3.5°N near the islands.");
       $("#sheetBits").innerHTML = bits.map(function (b) { return "<li>" + b + "</li>"; }).join("");
       lastFocus = document.activeElement;
       sheet.hidden = false;
