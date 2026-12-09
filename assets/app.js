@@ -69,7 +69,7 @@
     chipRow($(".chips", card), function (d) { return String(d.num); });
     var big = $("[data-f=big]", card), unit = $("[data-f=unit]", card);
     var spark = $("#spark");
-    var sx = function (i) { return 14 + i * 68; }, sy = function (v) { return 58 - (v - 40) * 0.85; };
+    var sx = function (i) { return 14 + i * 68; }, sy = function (v) { return 58 - (v - 40) * 0.75; };
     var pts = ST.hi.map(function (v, i) { return [sx(i), sy(v)]; });
     var line = smooth(pts);
     var html = '<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1AA6A8"/><stop offset="1" stop-color="#E8C15A"/></linearGradient><linearGradient id="sfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C15A" stop-opacity=".32"/><stop offset="1" stop-color="#1AA6A8" stop-opacity="0"/></linearGradient></defs>' +
@@ -215,9 +215,9 @@
         var p = T[DT[i]]; if (!p) return;
         var later = i >= 6;
         box.innerHTML = '<span class="tn-day">' + D[i].short + '</span>' +
-          '<span class="tn-pos">' + (later ? "Last forecast position (" + p.when + " MVT): " : "Storm centre: ") +
-          p.lat.toFixed(1) + "°N, " + p.lon.toFixed(1) + "°E · " + p.cat + "</span>" +
-          '<span class="tn-when">' + (later ? "No track position published yet for 13–14 Dec." : p.when + " MVT" + (p.km ? " · " + p.km : (!p.obs ? " · forecast" : ""))) + "</span>";
+          '<span class="tn-pos">' + (later ? (ST.laterNote || "") : "Storm centre: " +
+          p.lat.toFixed(1) + "°N, " + p.lon.toFixed(1) + "°E · " + p.cat) + "</span>" +
+          '<span class="tn-when">' + (later ? "RSMC forecast, 13 Dec" : p.when + " MVT" + (p.km ? " · " + p.km : (!p.obs ? " · forecast" : ""))) + "</span>";
       };
       onDay(showPos);
       showPos(day);
@@ -272,7 +272,7 @@
   function initChart() {
     var svg = $("#chart"); if (!svg) return;
     var X0 = 62, X1 = 488, Y0 = 186, Y1 = 34, colW = (X1 - X0) / 4;
-    var px = function (i) { return X0 + i * (X1 - X0) / 4; }, py = function (v) { return Y0 - v / 100 * (Y0 - Y1); };
+    var px = function (i) { return X0 + i * (X1 - X0) / 4; }, py = function (v) { return Y0 - v / 125 * (Y0 - Y1); };
     var hiP = ST.hi.map(function (v, i) { return [px(i), py(v)]; }), loP = ST.lo.map(function (v, i) { return [px(i), py(v)]; });
     var band = smooth(hiP) + " L" + px(4) + "," + py(ST.lo[4]) + " " + smooth(loP.slice().reverse()).replace(/^M[^C]*/, "") + " Z";
     var gustSegs = [], seg = [];
@@ -280,7 +280,7 @@
     if (seg.length > 1) gustSegs.push(seg);
     var h = '<defs><linearGradient id="bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1AA6A8" stop-opacity=".38"/><stop offset="1" stop-color="#1AA6A8" stop-opacity=".08"/></linearGradient></defs>' +
       '<rect id="hcol" y="' + (Y1 - 8) + '" width="' + colW + '" height="' + (Y0 - Y1 + 16) + '" rx="10" fill="rgba(26,166,168,.12)"/>';
-    [0, 25, 50, 75, 100].forEach(function (t) {
+    [0, 25, 50, 75, 100, 125].forEach(function (t) {
       h += '<line x1="' + X0 + '" x2="' + X1 + '" y1="' + py(t) + '" y2="' + py(t) + '" stroke="' + C.border + '"/>' +
         '<text x="' + (X0 - 10) + '" y="' + (py(t) + 4) + '" text-anchor="end" font-size="15" fill="' + C.grey + '">' + t + "</text>";
     });
@@ -451,15 +451,15 @@
       else bits.push("Rain and thunderstorms; heavy rain possible on some islands. Most significant effects: 10–12 December.");
       var tp = (ST.track || [])[(ST.dayTrack || [])[day]];
       if (tp && day <= 5) bits.push("Storm centre (RSMC" + (!tp.obs ? " forecast" : "") + ", " + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase().replace("kaani", "Kaani") + ".");
-      else if (tp) bits.push("No track position published yet for this day. Last forecast position: " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E (" + tp.when + " MVT).");
-      /* Approximate atoll latitudes against the RSMC track (National Bulletin No. 8): 10–11 Dec the centre moves west-northwest at about 1.9–2.7°N,
-         still east of the islands; it crosses near Vaavu overnight 11–12 Dec and is at 3.9°N 73.1°E at 11 AM 12 Dec. */
-      if (a.id === "k" || a.id === "v") bits.push("MMS (8 Dec, latest): the storm is expected to cross the Maldives between Kaafu and Vaavu; most severe weather Friday afternoon.");
+      else if (tp) bits.push(ST.laterNote || "");
+      /* Approximate atoll latitudes against the RSMC track (Advisory No. 3, 1800 UTC 8 Dec): 10–11 Dec the centre moves west-northwest at about 2.1–2.5°N,
+         east of the islands; it crosses the chain between 2.0°N and 3.5°N around 5 PM 11 Dec (2.5°N 74.3°E at 11 AM; 2.7°N 72.9°E at 11 PM). */
+      if (a.id === "k" || a.id === "v") bits.push("MMS (8 Dec): the storm is expected to cross the Maldives between Kaafu and Vaavu; most severe weather Friday afternoon.");
       else if (a.id === "l") bits.push("MMS (8 Dec): strong effects expected as far south as Laamu.");
-      if (a.lat >= 2.9 && a.lat <= 4.3) bits.push("Among the atolls to watch: the RSMC track crosses the chain near here overnight 11–12 Dec (3.3°N, 73.9°E at 11 PM; 3.9°N, 73.1°E at 11 AM 12 Dec).");
-      else if (a.lat >= 1.8 && a.lat < 2.9) bits.push("Among the atolls to watch: on 10–11 Dec the centre moves west-northwest at about this latitude, still east of the islands.");
-      else if (a.region === "south") bits.push("South of the latest RSMC track, which stays north of about 1.8°N.");
-      else bits.push("North of the latest RSMC track; its last forecast position is 3.9°N on 12 Dec.");
+      if (a.lat >= 1.8 && a.lat <= 3.5) bits.push("Among the atolls to watch: the latest RSMC track crosses the chain between 2.0°N and 3.5°N around 5 PM 11 Dec (2.5°N, 74.3°E at 11 AM; 2.7°N, 72.9°E at 11 PM).");
+      else if (a.lat > 3.5 && a.lat <= 4.3) bits.push("Just north of the latest RSMC crossing band (2.0–3.5°N); MMS (8 Dec) named Kaafu–Vaavu for the crossing.");
+      else if (a.region === "south") bits.push("South of the latest RSMC track, which stays north of about 2.1°N.");
+      else bits.push("North of the latest RSMC track, which stays south of about 3.2°N.");
       $("#sheetBits").innerHTML = bits.map(function (b) { return "<li>" + b + "</li>"; }).join("");
       lastFocus = document.activeElement;
       sheet.hidden = false;

@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "31"
+V = "32"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -147,12 +147,12 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 <div><div class="tiny">Rain</div><div class="v" data-f="rainShort">Isolated showers</div></div>
 <div><div class="tiny">MMS outlook</div><div class="v">10–14 Dec</div></div>
 </div>
-<div class="spark-row"><span class="muted-w">Wind outlook, 7–11 Dec</span><svg id="spark" viewBox="0 0 300 76" role="img" aria-label="Upper end of sustained wind rising from 50 to 90 km/h between 7 and 11 December"></svg></div>
+<div class="spark-row"><span class="muted-w">Wind outlook, 7–11 Dec</span><svg id="spark" viewBox="0 0 300 76" role="img" aria-label="Upper end of sustained wind rising from 50 to 110 km/h between 7 and 11 December"></svg></div>
 </div>
 </div>{WAVES}</section>
 <main id="main"><div class="wrap stack">
 <div class="strip reveal">
-<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="740">740</span><small>km</small></div></div>
+<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="690">690</span><small>km</small></div></div>
 <div class="s"><div class="tiny">Years of MMS records</div><div class="n">~<span data-count="80">80</span><small>yrs</small></div></div>
 <div class="s"><div class="tiny">Calm on land until</div><div class="n">~10<small>Dec</small></div></div>
 <div class="s"><div class="tiny">Crossing window</div><div class="n">10–12<small>Dec</small></div></div>
@@ -192,13 +192,13 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of Cyclonic Storm Kaani's approximate track toward the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 8:00 PM 8 Dec; forecast positions from National Bulletin No. 8 (2:00 PM MVT 8 Dec) to 12 Dec 11:00 AM MVT.</li><li>Named Cyclonic Storm Kaani at 5:00 PM 8 Dec. At 8:00 PM: 3.3°N, 80.1°E, about 740 km east of Malé, moving west at 17 km/h; expected to move west-southwest (RSMC).</li><li>Severe cyclonic storm expected by the evening of 9 Dec, earlier than forecast before (RSMC).</li><li>MMS (8 Dec, latest): expected to cross between Kaafu and Vaavu; most severe weather Friday 11 Dec afternoon; strong effects as far south as Laamu.</li><li>Dips to about 1.8°N on 9 Dec, then heads west-northwest at the latitude of Laamu, Thaa and Meemu on 10–11 Dec, still east of the islands.</li><li>Near the centre on 10–11 Dec: 90–100 km/h, gusts 110 km/h (RSMC).</li><li>Crosses the chain near Vaavu overnight 11–12 Dec; 3.9°N, 73.1°E at 11:00 AM 12 Dec, between South Malé and Alif Dhaal.</li><li>No track position is published yet for 13–14 Dec. MMS crossing window: 10–12 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 11:00 PM 8 Dec; forecast positions from Tropical Cyclone Advisory No. 3 (based on 11:00 PM MVT 8 Dec).</li><li>At 11:00 PM 8 Dec: Cyclonic Storm Kaani, 3.2°N, 79.7°E, about 690 km east of Malé, moving west at 15 km/h (RSMC).</li><li>Severe cyclonic storm expected around 5:00 PM 9 Dec; dips to about 2.1°N on 9–10 Dec, east of the islands.</li><li>Crosses the Maldives between 2.0°N and 3.5°N (about Laamu to Faafu) around 5:00 PM 11 Dec; 110–120 km/h, gusts 130 km/h near the centre (RSMC).</li><li>MMS (8 Dec): expected to cross between Kaafu and Vaavu; most severe weather Friday 11 Dec afternoon; strong effects as far south as Laamu.</li><li>West of the islands by 11:00 AM 12 Dec (2.9°N, 71.5°E), weakening; a depression far to the west on 13 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
-<section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC sea-area forecast as reported by MV+; island conditions can differ.</p>
+<section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC forecast for along and off the Maldives; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
 <svg id="chart" viewBox="0 0 520 220" role="img" aria-label="Forecast sustained wind range and gusts, 7 to 11 December" style="width:100%;display:block"></svg>
 <p class="chart-tip" id="chartTip" aria-live="polite"></p>
-<p class="note">Chart: 7–11 Dec. For 12 Dec, RSMC gives 70–80 km/h, gusts 90 km/h near the centre at 11 AM. No figures yet for 13–14 Dec.</p>
+<p class="note">Chart: 7–11 Dec. For 12 Dec, RSMC gives 80–90 km/h, gusts 100 km/h along and off the Maldives by morning, then easing. No figures yet for 13–14 Dec.</p>
 </section>
 </div></main>
 ''' + foot("map.html")
