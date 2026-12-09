@@ -454,7 +454,7 @@
       else if (tp) bits.push(ST.laterNote || "");
       /* Approximate atoll latitudes against the RSMC track (Advisory No. 3, 1800 UTC 8 Dec): 10–11 Dec the centre moves west-northwest at about 2.1–2.5°N,
          east of the islands; it crosses the chain between 2.0°N and 3.5°N around 5 PM 11 Dec (2.5°N 74.3°E at 11 AM; 2.7°N 72.9°E at 11 PM). */
-      if (a.id === "k" || a.id === "v") bits.push("MMS (8 Dec): the storm is expected to cross the Maldives between Kaafu and Vaavu; most severe weather Friday afternoon.");
+      if (a.id === "k" || a.id === "v") bits.push("MMS (8 Dec): most severe weather Friday afternoon.");
       else if (a.id === "l") bits.push("MMS (8 Dec): strong effects expected as far south as Laamu.");
       if (a.lat >= 1.8 && a.lat <= 3.5) bits.push("Among the atolls to watch: the latest RSMC track crosses the chain between 2.0°N and 3.5°N around 5 PM 11 Dec (2.5°N, 74.3°E at 11 AM; 2.7°N, 72.9°E at 11 PM).");
       else if (a.lat > 3.5 && a.lat <= 4.3) bits.push("Just north of the latest RSMC crossing band (2.0–3.5°N); MMS (8 Dec) named Kaafu–Vaavu for the crossing.");

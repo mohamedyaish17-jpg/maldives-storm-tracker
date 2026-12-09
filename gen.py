@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "32"
+V = "33"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -192,7 +192,7 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of Cyclonic Storm Kaani's approximate track toward the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 11:00 PM 8 Dec; forecast positions from Tropical Cyclone Advisory No. 3 (based on 11:00 PM MVT 8 Dec).</li><li>At 11:00 PM 8 Dec: Cyclonic Storm Kaani, 3.2°N, 79.7°E, about 690 km east of Malé, moving west at 15 km/h (RSMC).</li><li>Severe cyclonic storm expected around 5:00 PM 9 Dec; dips to about 2.1°N on 9–10 Dec, east of the islands.</li><li>Crosses the Maldives between 2.0°N and 3.5°N (about Laamu to Faafu) around 5:00 PM 11 Dec; 110–120 km/h, gusts 130 km/h near the centre (RSMC).</li><li>MMS (8 Dec): expected to cross between Kaafu and Vaavu; most severe weather Friday 11 Dec afternoon; strong effects as far south as Laamu.</li><li>West of the islands by 11:00 AM 12 Dec (2.9°N, 71.5°E), weakening; a depression far to the west on 13 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 11:00 PM 8 Dec; forecast positions from Tropical Cyclone Advisory No. 3 (based on 11:00 PM MVT 8 Dec).</li><li>At 11:00 PM 8 Dec: Cyclonic Storm Kaani, 3.2°N, 79.7°E, about 690 km east of Malé, moving west at 15 km/h (RSMC).</li><li>Severe cyclonic storm expected around 5:00 PM 9 Dec; dips to about 2.1°N on 9–10 Dec, east of the islands.</li><li>Crosses the Maldives between 2.0°N and 3.5°N (about Laamu to Faafu) around 5:00 PM 11 Dec; 110–120 km/h, gusts 130 km/h near the centre (RSMC).</li><li>MMS (8 Dec): most severe weather Friday 11 Dec afternoon; strong effects as far south as Laamu.</li><li>West of the islands by 11:00 AM 12 Dec (2.9°N, 71.5°E), weakening; a depression far to the west on 13 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC forecast for along and off the Maldives; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
