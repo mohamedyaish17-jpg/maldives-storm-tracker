@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "34"
+V = "35"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -152,7 +152,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 </div>{WAVES}</section>
 <main id="main"><div class="wrap stack">
 <div class="strip reveal">
-<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="630">630</span><small>km</small></div></div>
+<div class="s"><div class="tiny">East of Malé</div><div class="n"><span data-count="590">590</span><small>km</small></div></div>
 <div class="s"><div class="tiny">Years of MMS records</div><div class="n">~<span data-count="80">80</span><small>yrs</small></div></div>
 <div class="s"><div class="tiny">Calm on land until</div><div class="n">~10<small>Dec</small></div></div>
 <div class="s"><div class="tiny">Crossing window</div><div class="n">10–12<small>Dec</small></div></div>
@@ -192,7 +192,7 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of Cyclonic Storm Kaani's approximate track toward the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 5:00 AM 9 Dec; forecast positions from Tropical Cyclone Advisory No. 5 (based on 5:00 AM MVT 9 Dec).</li><li>At 5:00 AM 9 Dec: Cyclonic Storm Kaani, 3.0°N, 79.1°E, about 630 km east-southeast of Malé, moving west-southwest at 7 km/h (RSMC).</li><li>Severe cyclonic storm expected around 5:00 PM 9 Dec; dips to about 2.3°N on 10 Dec, east of the islands.</li><li>Crosses the Maldives between 2.0°N and 3.5°N between 5:00 AM and noon 11 Dec; 110–120 km/h, gusts 130 km/h near the centre (RSMC). Task force: between Vaavu and Laamu.</li><li>Storm surge of 1.5–2.5 m possible in low-lying areas as it crosses (RSMC).</li><li>West of the islands by 5:00 PM 11 Dec (3.1°N, 72.0°E); weakening from 12 Dec, a depression far to the west on 13 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 2:00 PM 9 Dec; forecast positions from Tropical Cyclone Advisory No. 8 (based on 2:00 PM MVT 9 Dec).</li><li>At 2:00 PM 9 Dec: Cyclonic Storm Kaani, 2.3°N, 78.5°E, about 590 km east-southeast of Malé, moving southwest at 10 km/h (RSMC).</li><li>Severe cyclonic storm expected around 5:00 PM 9 Dec; track shifted slightly south, dipping to about 1.5°N on 10 Dec, east of the islands.</li><li>Crosses the Maldives between 2.0°N and 3.5°N between 5:00 AM and noon 11 Dec; 110–120 km/h, gusts 130 km/h near the centre (RSMC). Near 2.3°N, 73.1°E at 11:00 AM 11 Dec. Task force: between Vaavu and Laamu.</li><li>Storm surge of 1.5–2.5 m possible in low-lying areas as it crosses (RSMC).</li><li>West of the islands by 11:00 PM 11 Dec (2.7°N, 71.2°E); weakening from 12 Dec, a depression far to the west on 13 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC forecast for along and off the Maldives; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>

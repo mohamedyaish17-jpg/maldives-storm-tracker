@@ -452,13 +452,13 @@
       var tp = (ST.track || [])[(ST.dayTrack || [])[day]];
       if (tp && day <= 5) bits.push("Storm centre (RSMC" + (!tp.obs ? " forecast" : "") + ", " + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase().replace("kaani", "Kaani") + ".");
       else if (tp) bits.push(ST.laterNote || "");
-      /* Approximate atoll latitudes against the RSMC track (Advisory No. 5, 0000 UTC 9 Dec): 10 Dec the centre moves west-northwest at about 2.3–2.5°N,
-         east of the islands; it crosses the chain between 2.0°N and 3.5°N during 5 AM–noon 11 Dec (2.8°N 73.7°E at 5 AM; 3.1°N 72.0°E at 5 PM). */
+      /* Approximate atoll latitudes against the RSMC track (Advisory No. 8, 0900 UTC 9 Dec): 10 Dec the centre dips to about 1.5°N east of the islands, then turns
+         west-northwest; it crosses the chain between 2.0°N and 3.5°N during 5 AM–noon 11 Dec (1.9°N 74.7°E at 11 PM 10 Dec; 2.3°N 73.1°E at 11 AM 11 Dec). */
       if (a.id === "v" || a.id === "l") bits.push("Task force (9 Dec): crossing expected between Vaavu and Laamu.");
       if (a.id === "l") bits.push("MMS (8 Dec): strong effects expected as far south as Laamu.");
-      if (a.lat >= 1.8 && a.lat <= 3.5) bits.push("Among the atolls to watch: the latest RSMC track crosses the chain between 2.0°N and 3.5°N between 5 AM and noon 11 Dec (2.8°N, 73.7°E at 5 AM; 3.1°N, 72.0°E at 5 PM). Storm surge of 1.5–2.5 m possible in low-lying areas.");
+      if (a.lat >= 1.8 && a.lat <= 3.5) bits.push("Among the atolls to watch: the latest RSMC track crosses the chain between 2.0°N and 3.5°N between 5 AM and noon 11 Dec (1.9°N, 74.7°E at 11 PM 10 Dec; 2.3°N, 73.1°E at 11 AM 11 Dec). Storm surge of 1.5–2.5 m possible in low-lying areas.");
       else if (a.lat > 3.5 && a.lat <= 4.3) bits.push("Just north of the latest RSMC crossing band (2.0–3.5°N); the task force (9 Dec) expects it between Vaavu and Laamu.");
-      else if (a.region === "south") bits.push("South of the latest RSMC track, which stays north of about 2.3°N.");
+      else if (a.region === "south") bits.push("South of the latest RSMC crossing band (2.0–3.5°N); the track dips to about 1.5°N on 10 Dec, but far east of the islands.");
       else bits.push("North of the latest RSMC track, which stays south of about 3.5°N near the islands.");
       $("#sheetBits").innerHTML = bits.map(function (b) { return "<li>" + b + "</li>"; }).join("");
       lastFocus = document.activeElement;
