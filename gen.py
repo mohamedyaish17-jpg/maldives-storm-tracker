@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "35"
+V = "36"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -192,7 +192,7 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of Cyclonic Storm Kaani's approximate track toward the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 8:00 PM 9 Dec; forecast positions from IMD National Bulletin No. 18 (issued 10:00 PM MVT 9 Dec).</li><li>At 8:00 PM 9 Dec: Severe Cyclonic Storm Kaani, 1.5°N, 77.8°E, about 560 km east-southeast of Malé, moving southwest at 19 km/h; 90–100 km/h, gusts 110 km/h near the centre (RSMC).</li><li>Became a severe cyclonic storm at 5:00 PM 9 Dec; track shifted slightly south again, dipping to about 1.3°N on 10 Dec, east of the islands.</li><li>Crosses the Maldives between 1.5°N and 3.0°N (roughly Laamu to Meemu) during morning to noon 11 Dec; 110–120 km/h, gusts 130 km/h near the centre (RSMC). Near 1.9°N, 73.8°E at 5:00 AM 11 Dec. Task force (9 Dec): between Vaavu and Laamu.</li><li>Storm surge of 1.5–2.5 m possible in low-lying areas as it crosses (RSMC).</li><li>West of the islands by 5:00 PM 11 Dec (2.2°N, 72.3°E); weakening from 12 Dec, a depression far to the west on 13 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 8:00 PM 9 Dec; forecast positions from IMD National Bulletin No. 18 (issued 10:00 PM MVT 9 Dec).</li><li>At 8:00 PM 9 Dec: Severe Cyclonic Storm Kaani, 1.5°N, 77.8°E, about 560 km east-southeast of Malé, moving southwest at 19 km/h; 90–100 km/h, gusts 110 km/h near the centre (RSMC).</li><li>Became a severe cyclonic storm at 5:00 PM 9 Dec; track shifted slightly south again, dipping to about 1.3°N on 10 Dec, east of the islands.</li><li>Crosses the Maldives between 1.5°N and 3.0°N (roughly Laamu to Meemu) during morning to noon 11 Dec; 110–120 km/h, gusts 130 km/h near the centre (RSMC). Near 1.9°N, 73.8°E at 5:00 AM 11 Dec.</li><li>Storm surge of 1.5–2.5 m possible in low-lying areas as it crosses (RSMC).</li><li>West of the islands by 5:00 PM 11 Dec (2.2°N, 72.3°E); weakening from 12 Dec, a depression far to the west on 13 Dec.</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC forecast for along and off the Maldives; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
