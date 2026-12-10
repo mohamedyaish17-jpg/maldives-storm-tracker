@@ -452,12 +452,12 @@
       var tp = (ST.track || [])[(ST.dayTrack || [])[day]];
       if (tp && day <= 5) bits.push("Storm centre (RSMC" + (!tp.obs ? " forecast" : "") + ", " + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase().replace("kaani", "Kaani") + ".");
       else if (tp) bits.push(ST.laterNote || "");
-      /* Approximate atoll latitudes against the RSMC track (RSMC Advisory No. 12, 2 AM MVT 10 Dec): 10 Dec the centre dips to about 1.3°N east of the islands, then turns
-         west-northwest; it crosses the chain between 1.5°N and 3.0°N during morning to noon 11 Dec (1.6°N 75.1°E at 5 PM 10 Dec; 2.0°N 72.9°E at 11 AM 11 Dec). */
+      /* Approximate atoll latitudes against the RSMC track (RSMC Advisory No. 14, 8 AM MVT 10 Dec): centre 1.6N 76.1E, moving WNW;
+         crosses the chain between 1.5N and 3.0N, close to north of Kadhdhoo, 5 AM to noon 11 Dec (1.8N 75.0E 5 PM 10 Dec; 2.1N 73.5E 5 AM 11 Dec). */
       if (a.id === "l") bits.push("MMS (8 Dec): strong effects expected as far south as Laamu.");
-      if (a.lat >= 1.5 && a.lat <= 3.0) bits.push("Among the atolls to watch: the latest RSMC track crosses the chain between 1.5°N and 3.0°N between 5 AM and noon 11 Dec (1.6°N, 75.1°E at 5 PM 10 Dec; 2.0°N, 72.9°E at 11 AM 11 Dec). Storm surge of 1.5–2.5 m possible in low-lying areas.");
+      if (a.lat >= 1.5 && a.lat <= 3.0) bits.push("Among the atolls to watch: the latest RSMC track crosses the chain between 1.5°N and 3.0°N close to north of Kadhdhoo, between 5 AM and noon 11 Dec (2.1°N, 73.5°E at 5 AM 11 Dec; 2.3°N, 71.9°E at 5 PM 11 Dec). Storm surge of 1.5–2.5 m possible in low-lying areas.");
       else if (a.lat > 3.0 && a.lat <= 4.3) bits.push("Just north of the latest RSMC crossing band (1.5–3.0°N).");
-      else if (a.region === "south") bits.push("South of the latest RSMC crossing band (1.5–3.0°N); the track dips to about 1.2°N on 10 Dec, but far east of the islands.");
+      else if (a.region === "south") bits.push("South of the latest RSMC crossing band (1.5–3.0°N), which passes close to north of Kadhdhoo.");
       else bits.push("North of the latest RSMC track, which stays south of about 3.0°N near the islands.");
       $("#sheetBits").innerHTML = bits.map(function (b) { return "<li>" + b + "</li>"; }).join("");
       lastFocus = document.activeElement;
