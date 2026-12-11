@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "39"
+V = "40"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -128,7 +128,7 @@ def page_head(eyebrow, h1, lede, fx=""):
 
 # ---------------- index ----------------
 index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
-  "A calm, plain-English guide to Cyclonic Storm Kaani east of Malé: what is expected, when, and exactly what to do. You have days to prepare.", "index.html") + nav("index.html") + f'''
+  "A calm, plain-English guide to Kaani for the Maldives: what is expected, when, and exactly what to do.", "index.html") + nav("index.html") + f'''
 <section class="hero"><canvas class="wind-field" aria-hidden="true"></canvas><canvas class="rain-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
 <span class="eyebrow">{UPDATED}</span>
 <h1 class="wordmark-name">{SITE_NAME}</h1>
@@ -152,7 +152,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 </div>{WAVES}</section>
 <main id="main"><div class="wrap stack">
 <div class="strip reveal">
-<div class="s"><div class="tiny">SW of Malé</div><div class="n"><span data-count="240">240</span><small>km</small></div></div>
+<div class="s"><div class="tiny">SW of Malé</div><div class="n"><span data-count="270">270</span><small>km</small></div></div>
 <div class="s"><div class="tiny">Years of MMS records</div><div class="n">~<span data-count="80">80</span><small>yrs</small></div></div>
 <div class="s"><div class="tiny">Calm on land until</div><div class="n">~10<small>Dec</small></div></div>
 <div class="s"><div class="tiny">Crossing window</div><div class="n">10–12<small>Dec</small></div></div>
@@ -171,7 +171,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 
 # ---------------- map ----------------
 mapp = head(f"{SITE_NAME} · Storm map",
-  "Scrub through 7–14 December and see Cyclonic Storm Kaani's approximate path toward the Maldives, with the wind forecast for each day.", "map.html") + nav("map.html") + page_head(
+  "Scrub through 7–14 December and see Kaani's approximate path past the Maldives, with the wind forecast for each day.", "map.html") + nav("map.html") + page_head(
   "Storm map", "The days ahead", "Swipe the day cards or drag the scrubber to move the marker.") + f'''
 <main id="main"><div class="wrap stack">
 <section class="card reveal" id="liveWind">
@@ -190,15 +190,15 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <input class="scrub" id="scrub" type="range" min="0" max="7" step="1" value="0">
 </div>
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
-<div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of Cyclonic Storm Kaani's approximate track toward the Maldives"></svg></div>
+<div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of Kaani's approximate track past the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 2:00 PM 11 Dec; forecast positions from the RSMC bulletin based on 2:00 PM MVT 11 Dec.</li><li>Crossed the east coast of the Maldives close to Kadhdhoo (Laamu) between 1:00 and 2:00 AM 11 Dec as a severe cyclonic storm, 110–120 km/h, gusts 130 km/h; landfall process completed by 10:00 AM (RSMC).</li><li>At 2:00 PM 11 Dec: a cyclonic storm at 2.4°N, 72.3°E, about 150 km west-northwest of Kadhdhoo and 240 km southwest of Malé, moving northwest at 5 km/h; 70–80 km/h, gusts 90 km/h near the centre (RSMC).</li><li>MMS Alert White, Raa to Meemu, 2:00 to 8:00 PM 11 Dec: winds 22–27 mph, gusts 40 mph, rough seas.</li><li>Storm surge of 1.5–2.5 m possible in low-lying areas (RSMC).</li><li>Near 2.4°N, 71.9°E by 5:00 PM; a deep depression near 2.5°N, 71.4°E by 11:00 PM 11 Dec, a depression by 5:00 AM 12 Dec, a well-marked low far to the west by 11:00 PM 12 Dec (RSMC).</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 8:00 PM 11 Dec; forecast from IMD National Bulletin No. 34, issued 10:15 PM MVT 11 Dec.</li><li>Crossed the east coast of the Maldives close to Kadhdhoo (Laamu) between 1:00 and 2:00 AM 11 Dec as a severe cyclonic storm; landfall process completed by 10:00 AM (RSMC).</li><li>At 8:00 PM 11 Dec: a deep depression near 2.5°N, 71.8°E, about 270 km southwest of Malé, moving west-northwest at 10 km/h; 55–65 km/h, gusts 75 km/h (RSMC).</li><li>MMS Alert White, Raa to Meemu, extended until 2:00 AM 12 Dec: winds 22–27 mph, gusts 40–45 mph, rough seas.</li><li>A depression by the morning of 12 Dec; a well-marked low near 3.0°N, 68.6°E by 5:00 PM 12 Dec, far to the west (RSMC).</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC forecast for along and off the Maldives; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
 <svg id="chart" viewBox="0 0 520 220" role="img" aria-label="Forecast sustained wind range and gusts, 7 to 11 December" style="width:100%;display:block"></svg>
 <p class="chart-tip" id="chartTip" aria-live="polite"></p>
-<p class="note">Chart: 7–11 Dec. RSMC: 70–80 km/h, gusts 90 km/h near the centre at 2 PM 11 Dec, 60–70 km/h by 5 PM, easing after that. 12 Dec figures are near the centre, far west of the islands; none yet for 13–14 Dec.</p>
+<p class="note">Chart: 7–11 Dec. RSMC: 55–65 km/h, gusts 75 km/h near the centre at 8 PM 11 Dec; 40–50 km/h, gusts 60 km/h, along and off the Maldives by the morning of 12 Dec, then decreasing. None yet for 13–14 Dec.</p>
 </section>
 </div></main>
 ''' + foot("map.html")
@@ -274,8 +274,8 @@ ready = head(f"{SITE_NAME} · Get ready",
 </ol></section>
 <section class="sand reveal"><div class="t">Fishermen and boat operators</div>
 <ul class="bits">
-<li>RSMC: do not go out to sea.</li>
-<li>High seas are forecast along and off the Maldives, 9–12 December (RSMC).</li>
+<li>RSMC: do not go out along and off the Maldives until 12 December.</li>
+<li>Seas very rough to rough until the morning of 12 December, improving after that (RSMC).</li>
 <li>Check the latest MMS update before any sea trip.</li>
 <li>Check moorings and safety equipment.</li>
 <li>Secure vessels well before the weather changes.</li>
