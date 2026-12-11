@@ -452,15 +452,16 @@
       var tp = (ST.track || [])[(ST.dayTrack || [])[day]];
       if (tp && day <= 5) bits.push("Storm centre (RSMC" + (!tp.obs ? " forecast" : "") + ", " + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase().replace("kaani", "Kaani") + ".");
       else if (tp) bits.push(ST.laterNote || "");
-      /* Approximate atoll latitudes against the RSMC track (bulletin based on 5 AM MVT 11 Dec): crossed the chain close to Kadhdhoo 1-2 AM 11 Dec;
-         centre 2.1N 72.8E at 5 AM, moving WNW (2.3N 71.9E 11 AM; 2.5N 71.0E 5 PM 11 Dec). */
+      /* Approximate atoll latitudes against the RSMC track (bulletin based on 2 PM MVT 11 Dec): crossed the chain close to Kadhdhoo 1-2 AM 11 Dec;
+         centre 2.4N 72.3E at 2 PM, moving WNW (2.4N 71.9E 5 PM; 2.5N 71.4E 11 PM 11 Dec). */
       if (["m","dh","th","l"].indexOf(a.id) !== -1 && day === 3) bits.push("MMS Red Warning, Meemu to Laamu, 9 PM 10 Dec to 7 AM 11 Dec: landfall between Meemu and Laamu; torrential rain, flooding, gusts 70 mph, very rough seas, storm surge.");
       if (["b","aa","adh","k","v","f"].indexOf(a.id) !== -1 && day === 3) bits.push("MMS Yellow Advisory, Baa to Vaavu, 11 PM 10 Dec to 5 AM 11 Dec: winds 25–30 mph, gusts 50 mph, rough seas.");
       if (["m","dh","th","l"].indexOf(a.id) !== -1 && day === 4) bits.push("MMS (11 Dec): Kaani's centre crossed close to here, with very strong winds and tidal surges; flooding on several islands.");
       if (["m","dh","th","l"].indexOf(a.id) !== -1 && day === 4) bits.push("MMS Red Warning, Meemu to Laamu, 7 AM to 1 PM 11 Dec: Kaani about 103 km west-northwest of Kadhdhoo, 65–75 mph, gusts 80 mph; weakening to a cyclonic storm around 11 AM.");
       if (["b","lh","k","aa","adh","v","f","m","dh","th","l"].indexOf(a.id) !== -1 && day === 4) bits.push("MMS Yellow Alert, Baa to Laamu including Greater Malé, 5 AM to 10 AM 11 Dec: heavy rain, winds 25–30 mph, gusts 50 mph, rough seas.");
+      if (["r","b","lh","k","aa","adh","v","m"].indexOf(a.id) !== -1 && day === 4) bits.push("MMS Alert White, Raa to Meemu, 2 PM to 8 PM 11 Dec: winds 22–27 mph, gusts 40 mph, rough seas.");
       if (a.id === "l") bits.push("MMS (8 Dec): strong effects expected as far south as Laamu.");
-      if (a.lat >= 1.5 && a.lat <= 3.0) bits.push("Among the atolls to watch: Kaani's centre crossed the chain close to Kadhdhoo between 1 and 2 AM 11 Dec (RSMC), within the 1.5–3.0°N band, and is moving away west (about 80 km west-northwest of Kadhdhoo at 5 AM; 2.3°N, 71.9°E by 11 AM; 2.5°N, 71.0°E by 5 PM 11 Dec). Storm surge of 1.5–2.5 m possible in low-lying areas.");
+      if (a.lat >= 1.5 && a.lat <= 3.0) bits.push("Among the atolls to watch: Kaani's centre crossed the chain close to Kadhdhoo between 1 and 2 AM 11 Dec (RSMC), within the 1.5–3.0°N band, landfall process completed by 10 AM, and it is moving away west (2.4°N, 72.3°E, about 150 km west-northwest of Kadhdhoo, at 2 PM; a deep depression near 2.5°N, 71.4°E by 11 PM 11 Dec). Storm surge of 1.5–2.5 m possible in low-lying areas.");
       else if (a.lat > 3.0 && a.lat <= 4.3) bits.push("Just north of the latest RSMC crossing band (1.5–3.0°N).");
       else if (a.region === "south") bits.push("South of the latest RSMC crossing band (1.5–3.0°N), which passes close to Kadhdhoo.");
       else bits.push("North of the latest RSMC track, which stays south of about 3.0°N near the islands.");
