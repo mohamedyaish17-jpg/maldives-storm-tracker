@@ -152,7 +152,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 </div>{WAVES}</section>
 <main id="main"><div class="wrap stack">
 <div class="strip reveal">
-<div class="s"><div class="tiny">SW of Malé</div><div class="n"><span data-count="270">270</span><small>km</small></div></div>
+<div class="s"><div class="tiny">SW of Malé</div><div class="n"><span data-count="290">290</span><small>km</small></div></div>
 <div class="s"><div class="tiny">Years of MMS records</div><div class="n">~<span data-count="80">80</span><small>yrs</small></div></div>
 <div class="s"><div class="tiny">Calm on land until</div><div class="n">~10<small>Dec</small></div></div>
 <div class="s"><div class="tiny">Crossing window</div><div class="n">10–12<small>Dec</small></div></div>
@@ -192,13 +192,13 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of Kaani's approximate track past the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 8:00 PM 11 Dec; forecast from IMD National Bulletin No. 34, issued 10:15 PM MVT 11 Dec.</li><li>Crossed the east coast of the Maldives close to Kadhdhoo (Laamu) between 1:00 and 2:00 AM 11 Dec as a severe cyclonic storm; landfall process completed by 10:00 AM (RSMC).</li><li>At 8:00 PM 11 Dec: a deep depression near 2.5°N, 71.8°E, about 270 km southwest of Malé, moving west-northwest at 10 km/h; 55–65 km/h, gusts 75 km/h (RSMC).</li><li>MMS Alert White, Raa to Meemu, extended until 2:00 AM 12 Dec: winds 22–27 mph, gusts 40–45 mph, rough seas.</li><li>A depression by the morning of 12 Dec; a well-marked low near 3.0°N, 68.6°E by 5:00 PM 12 Dec, far to the west (RSMC).</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 11:00 PM 11 Dec; forecast from IMD National Bulletin No. 35, issued 1:30 AM MVT 12 Dec.</li><li>Crossed the east coast of the Maldives close to Kadhdhoo (Laamu) between 1:00 and 2:00 AM 11 Dec as a severe cyclonic storm; landfall process completed by 10:00 AM (RSMC).</li><li>At 11:00 PM 11 Dec: a deep depression near 2.5°N, 71.5°E, about 290 km southwest of Malé, moving west at 10 km/h; 50–60 km/h, gusts 70 km/h (RSMC).</li><li>MMS Alert White, Raa to Meemu, ended at 2:00 AM 12 Dec; no newer MMS alert.</li><li>A depression by the morning of 12 Dec; a well-marked low near 2.6°N, 70.0°E by 5:00 PM 12 Dec, far to the west (RSMC).</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC forecast for along and off the Maldives; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
 <svg id="chart" viewBox="0 0 520 220" role="img" aria-label="Forecast sustained wind range and gusts, 7 to 11 December" style="width:100%;display:block"></svg>
 <p class="chart-tip" id="chartTip" aria-live="polite"></p>
-<p class="note">Chart: 7–11 Dec. RSMC: 55–65 km/h, gusts 75 km/h near the centre at 8 PM 11 Dec; 40–50 km/h, gusts 60 km/h, along and off the Maldives by the morning of 12 Dec, then decreasing. None yet for 13–14 Dec.</p>
+<p class="note">Chart: 7–11 Dec. RSMC: 50–60 km/h, gusts 70 km/h near the centre at 11 PM 11 Dec; 40–50 km/h, gusts 60 km/h, along and off the Maldives by the morning of 12 Dec, then decreasing. None yet for 13–14 Dec.</p>
 </section>
 </div></main>
 ''' + foot("map.html")
