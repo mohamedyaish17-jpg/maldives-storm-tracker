@@ -141,7 +141,7 @@
       '<text x="124" y="110" font-size="17" fill="' + C.head + '" font-weight="600">Malé</text>' +
       '<text x="124" y="200" font-size="17" fill="' + C.head + '" font-weight="600">Laamu</text>' +
       '<text x="124" y="270" font-size="15" fill="' + C.grey + '">Addu (south)</text>' +
-      '<text x="124" y="228" font-size="14" fill="' + C.grey + '">MMS: worst impacts expected Malé to Laamu</text>' +
+      '<text x="124" y="228" font-size="14" fill="' + C.grey + '">Crossed near Kadhdhoo, early 11 Dec</text>' +
       '<line x1="10" x2="510" y1="240" y2="240" stroke="#B7C9D6" stroke-dasharray="3 6"/>' +
       '<text x="510" y="256" text-anchor="end" font-size="14" fill="' + C.grey + '">Equator (approximate)</text>' +
       '<polygon points="' + cone + '" fill="rgba(26,166,168,.16)"/>' +
@@ -428,7 +428,10 @@
       });
     }
     function windowLine(i) {
-      return i < 3 ? D[i].short + ": before the MMS window (effects expected from Thu 10 Dec)" : D[i].short + ": inside the MMS 10–14 Dec weather window";
+      if (i < 3) return D[i].short + ": before Kaani's effects (from Thu 10 Dec)";
+      if (i <= 4) return D[i].short + ": during Kaani's passage";
+      if (i === 5) return D[i].short + ": Kaani moving away; MMS normal weather from 4 AM";
+      return D[i].short + ": after Kaani; MMS normal weather";
     }
     function openSheet(id) {
       var a = atollById(id); if (!a) return;
@@ -449,10 +452,11 @@
       ];
       if (a.region === "south" && day <= 1) bits.push("On 7 December, MMS expected rain across the southern atolls over the next 24 hours.");
       else if (day < 3) bits.push("Land conditions expected to stay calm until about 10 December.");
-      else if (day >= 5) bits.push("Conditions easing as Kaani weakens and moves away west (RSMC).");
-      else if (a.region === "central") bits.push("MMS expects the central atolls, Malé to Laamu, to be hit hardest — especially Friday and Saturday.");
-      else if (a.region === "north") bits.push("An MMS meteorologist named the north, with the central atolls, among the areas likely to feel the greatest impact.");
-      else bits.push("Rain and thunderstorms; heavy rain possible on some islands. Most significant effects: 10–12 December.");
+      else if (day >= 6) bits.push("Kaani has passed. MMS: normal weather from 4 AM 12 Dec; no active MMS alerts (13 Dec).");
+      else if (day === 5) bits.push("Conditions easing as Kaani weakened and moved away west (RSMC).");
+      else if (a.region === "central") bits.push("MMS expected the central atolls, Malé to Laamu, to be hit hardest — especially Friday and Saturday.");
+      else if (a.region === "north") bits.push("Before the storm, an MMS meteorologist named the north, with the central atolls, among the areas likely to feel the greatest impact.");
+      else bits.push("Most significant effects for the Maldives: 10–12 December.");
       var tp = (ST.track || [])[(ST.dayTrack || [])[day]];
       if (tp && day <= 4) bits.push("Storm centre (RSMC" + (!tp.obs ? " forecast" : "") + ", " + tp.when + " MVT): " + tp.lat.toFixed(1) + "°N, " + tp.lon.toFixed(1) + "°E, " + tp.cat.toLowerCase().replace("kaani", "Kaani") + ".");
       else if (tp) bits.push(ST.laterNote || "");
@@ -464,11 +468,12 @@
       if (["m","dh","th","l"].indexOf(a.id) !== -1 && day === 4) bits.push("MMS Red Warning, Meemu to Laamu, 7 AM to 1 PM 11 Dec: Kaani about 103 km west-northwest of Kadhdhoo, 65–75 mph, gusts 80 mph; weakening to a cyclonic storm around 11 AM.");
       if (["b","lh","k","aa","adh","v","f","m","dh","th","l"].indexOf(a.id) !== -1 && day === 4) bits.push("MMS Yellow Alert, Baa to Laamu including Greater Malé, 5 AM to 10 AM 11 Dec: heavy rain, winds 25–30 mph, gusts 50 mph, rough seas.");
       if (["r","b","lh","k","aa","adh","v","m"].indexOf(a.id) !== -1 && (day === 4 || day === 5)) bits.push("MMS Alert White, Raa to Meemu, from 2 PM 11 Dec until 2 AM 12 Dec (now ended): winds 22–27 mph, gusts 40–45 mph, rough seas.");
-      if (a.id === "l") bits.push("MMS (8 Dec): strong effects expected as far south as Laamu.");
-      if (a.lat >= 1.5 && a.lat <= 3.0) bits.push("Among the atolls to watch: Kaani's centre crossed the chain close to Kadhdhoo between 1 and 2 AM 11 Dec (RSMC), within the 1.5–3.0°N band, landfall process completed by 10 AM, and it is moving away west (a deep depression near 2.5°N, 71.5°E, about 240 km west-northwest of Kadhdhoo, at 11 PM 11 Dec).");
-      else if (a.lat > 3.0 && a.lat <= 4.3) bits.push("Just north of the latest RSMC crossing band (1.5–3.0°N).");
-      else if (a.region === "south") bits.push("South of the latest RSMC crossing band (1.5–3.0°N), which passes close to Kadhdhoo.");
-      else bits.push("North of the latest RSMC track, which stays south of about 3.0°N near the islands.");
+      if (a.id === "l") bits.push("MMS (8 Dec): strong effects were expected as far south as Laamu.");
+      if (a.lat >= 1.5 && a.lat <= 3.0) bits.push("Kaani's centre crossed the chain close to Kadhdhoo between 1 and 2 AM 11 Dec (RSMC), within the 1.5–3.0°N band; the landfall process was completed by 10 AM. It then moved away west and weakened, and has passed.");
+      else if (a.lat > 3.0 && a.lat <= 4.3) bits.push("Just north of the RSMC crossing band (1.5–3.0°N).");
+      else if (a.region === "south") bits.push("South of the RSMC crossing band (1.5–3.0°N), which passed close to Kadhdhoo.");
+      else bits.push("North of the RSMC track, which stayed south of about 3.0°N near the islands.");
+      if (["m","f","dh","th","l"].indexOf(a.id) !== -1 && day >= 5) bits.push("State of Regional Disaster in force for Meemu, Faafu, Dhaalu, Thaa and Laamu for 30 days from 12 Dec.");
       $("#sheetBits").innerHTML = bits.map(function (b) { return "<li>" + b + "</li>"; }).join("");
       lastFocus = document.activeElement;
       sheet.hidden = false;
@@ -576,9 +581,9 @@
       bar.style.width = Math.round(n / tot * 100) + "%";
       $(".progress").setAttribute("aria-valuenow", String(n));
       count.textContent = n + " of " + tot;
-      msg.textContent = n === 0 ? "Tick off what you have already done. The rest can wait for the calm days." :
-        n < 4 ? "A good start. There is time to do the rest." :
-        n < tot ? "Nearly there. You are well ahead of the weather." :
+      msg.textContent = n === 0 ? "Tick off what you have already done." :
+        n < 4 ? "A good start. Keep going through the list." :
+        n < tot ? "Nearly there." :
         "You are prepared. Keep following MMS for updates.";
       $("#readyCard").classList.toggle("all-done", n === tot);
       store("st-ready", JSON.stringify(state));

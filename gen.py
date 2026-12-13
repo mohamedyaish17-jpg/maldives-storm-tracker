@@ -6,7 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://maldives-storm-tracker.onrender.com")
 # Public brand name — change this one string (and ST.siteName in assets/data.js) when a new name is chosen.
 SITE_NAME = "Kanduhiyaa"
 SITE_TAGLINE = "Maldives Storm Tracker"
-V = "40"
+V = "41"
 
 def updated_label():
     raw = "5:30 PM MVT, 7 Dec 2026"
@@ -128,12 +128,12 @@ def page_head(eyebrow, h1, lede, fx=""):
 
 # ---------------- index ----------------
 index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
-  "A calm, plain-English guide to Kaani for the Maldives: what is expected, when, and exactly what to do.", "index.html") + nav("index.html") + f'''
+  "A calm, plain-English guide to Kaani for the Maldives: what happened, where things stand now, and what to do next.", "index.html") + nav("index.html") + f'''
 <section class="hero"><canvas class="wind-field" aria-hidden="true"></canvas><canvas class="rain-field" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
 <span class="eyebrow">{UPDATED}</span>
 <h1 class="wordmark-name">{SITE_NAME}</h1>
 <p class="hero-tag">{SITE_TAGLINE}</p>
-<p class="lede">What is expected, when, and what to do — 10–14 December 2026.</p>
+<p class="lede">Kaani has passed. Normal weather from MMS since 4 AM, 12 December 2026.</p>
 <div class="glass" id="dayCard">
 <div class="glass-top"><span class="pill-ghost">Maldives waters · pick a day in December</span><span class="muted-w" data-f="long">Monday 7 December</span></div>
 <div class="chips dark" style="margin-top:14px" role="group" aria-label="Choose a day"></div>
@@ -154,17 +154,17 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 <div class="strip reveal">
 <div class="s"><div class="tiny">SW of Malé</div><div class="n"><span data-count="290">290</span><small>km</small></div></div>
 <div class="s"><div class="tiny">Years of MMS records</div><div class="n">~<span data-count="80">80</span><small>yrs</small></div></div>
-<div class="s"><div class="tiny">Calm on land until</div><div class="n">~10<small>Dec</small></div></div>
-<div class="s"><div class="tiny">Crossing window</div><div class="n">10–12<small>Dec</small></div></div>
+<div class="s"><div class="tiny">Crossed near Kadhdhoo</div><div class="n">11<small>Dec</small></div></div>
+<div class="s"><div class="tiny">MMS normal weather from</div><div class="n">12<small>Dec</small></div></div>
 </div>
 <section class="card reveal"><h2>First, the steady facts</h2><p class="sub">From MMS and local authorities.</p>
 <div class="grid two">
 <div class="tile icon lift">{ico("globe")}<div><div class="t">Close to the equator</div><ul class="bits"><li>Strong cyclones rarely threaten the Maldives (MMS).</li><li>The islands sit so close to the equator that the spin that powers cyclones is practically absent.</li></ul></div></div>
-<div class="tile icon lift">{ico("calendar")}<div><div class="t">About 80 years of records</div><p>No cyclone has passed directly over the Maldives in about 80 years (MMS).</p></div></div>
+<div class="tile icon lift">{ico("calendar")}<div><div class="t">About 80 years of records</div><p>Before Kaani, no cyclone had passed directly over the Maldives in about 80 years (MMS).</p></div></div>
 <div class="tile icon lift">{ico("wave")}<div><div class="t">A seasonal pattern</div><ul class="bits"><li>December starts the northeast monsoon.</li><li>Westward-moving rain systems are a regular seasonal feature (MMS, via edition.mv).</li></ul></div></div>
-<div class="tile icon lift">{ico("shield")}<div><div class="t">Time to prepare</div><ul class="bits"><li>Calm conditions expected until about 10 December.</li><li>NDMA, MNDF, Police, Red Crescent, the Health Protection Agency and MMS have already met to coordinate.</li><li>Councils are preparing pumps and sandbags.</li></ul></div></div>
+<div class="tile icon lift">{ico("shield")}<div><div class="t">Where things stand</div><ul class="bits"><li>Kaani crossed the Maldives close to Kadhdhoo (Laamu) early on 11 December.</li><li>MMS declared normal weather from 4 AM on 12 December. No active MMS alerts.</li><li>The nationwide state of disaster was scaled back to a State of Regional Disaster for Meemu, Faafu, Dhaalu, Thaa and Laamu.</li></ul></div></div>
 </div>
-<p class="note">MMS expects widespread rain, strong winds and rough seas from 10 to 14 December. Some islands may flood.</p>
+<p class="note">MMS: Kaani is no longer expected to significantly affect the Maldives. The State of Regional Disaster for Meemu, Faafu, Dhaalu, Thaa and Laamu stays in force for 30 days from 12 December to support recovery.</p>
 </section>
 </div></main>
 ''' + foot("index.html")
@@ -172,7 +172,7 @@ index = head(f"{SITE_NAME} · {SITE_TAGLINE}",
 # ---------------- map ----------------
 mapp = head(f"{SITE_NAME} · Storm map",
   "Scrub through 7–14 December and see Kaani's approximate path past the Maldives, with the wind forecast for each day.", "map.html") + nav("map.html") + page_head(
-  "Storm map", "The days ahead", "Swipe the day cards or drag the scrubber to move the marker.") + f'''
+  "Storm map", "Kaani's path, day by day", "Swipe the day cards or drag the scrubber to move the marker.") + f'''
 <main id="main"><div class="wrap stack">
 <section class="card reveal" id="liveWind">
 <h2>Live wind map</h2>
@@ -192,7 +192,7 @@ mapp = head(f"{SITE_NAME} · Storm map",
 <div class="ticks" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div>
 <div class="map-bleed"><svg id="map" viewBox="0 0 520 340" role="img" aria-label="Schematic map of Kaani's approximate track past the Maldives"></svg></div>
 <div class="track-now" id="trackNow" aria-live="polite"></div>
-<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 11:00 PM 11 Dec; forecast from IMD National Bulletin No. 35, issued 1:30 AM MVT 12 Dec.</li><li>Crossed the east coast of the Maldives close to Kadhdhoo (Laamu) between 1:00 and 2:00 AM 11 Dec as a severe cyclonic storm; landfall process completed by 10:00 AM (RSMC).</li><li>At 11:00 PM 11 Dec: a deep depression near 2.5°N, 71.5°E, about 290 km southwest of Malé, moving west at 10 km/h; 50–60 km/h, gusts 70 km/h (RSMC).</li><li>MMS Alert White, Raa to Meemu, ended at 2:00 AM 12 Dec.</li><li>MMS, 12 Dec: Kaani no longer expected to significantly affect the Maldives; normal weather from 4:00 AM 12 Dec. No active MMS alerts on 13 Dec.</li><li>A depression by the morning of 12 Dec; a well-marked low near 2.6°N, 70.0°E by 5:00 PM 12 Dec, far to the west (RSMC).</li><li>Schematic only: approximate and not to scale.</li></ul>
+<ul class="bits note-bits"><li>Track: RSMC New Delhi, observed to 11:00 PM 11 Dec; forecast from IMD National Bulletin No. 35, issued 1:30 AM MVT 12 Dec.</li><li>Crossed the east coast of the Maldives close to Kadhdhoo (Laamu) between 1:00 and 2:00 AM 11 Dec as a severe cyclonic storm; landfall process completed by 10:00 AM (RSMC).</li><li>At 11:00 PM 11 Dec: a deep depression near 2.5°N, 71.5°E, about 290 km southwest of Malé, moving west at 10 km/h; 50–60 km/h, gusts 70 km/h (RSMC).</li><li>MMS Alert White, Raa to Meemu, ended at 2:00 AM 12 Dec.</li><li>MMS, 12 Dec: Kaani no longer expected to significantly affect the Maldives; normal weather from 4:00 AM 12 Dec. No active MMS alerts on 13 Dec.</li><li>12 Dec: the nationwide state of disaster was scaled back to a State of Regional Disaster for Meemu, Faafu, Dhaalu, Thaa and Laamu, for 30 days.</li><li>A depression by the morning of 12 Dec; a well-marked low near 2.6°N, 70.0°E by 5:00 PM 12 Dec, far to the west (RSMC).</li><li>Schematic only: approximate and not to scale.</li></ul>
 </section>
 <section class="card reveal"><h2>Wind forecast</h2><p class="sub">Tap a day for its figures. RSMC forecast for along and off the Maldives; island conditions can differ.</p>
 <div class="scale" role="img" aria-label="Wind colour scale from calm at 0 to strong at 100 kilometres per hour"><div class="scale-bar"></div><div class="scale-ticks"><span>0</span><span>40</span><span>70</span><span>100 km/h</span></div></div>
@@ -252,8 +252,8 @@ atoll = head(f"{SITE_NAME} · Your atoll",
 
 # ---------------- ready ----------------
 ready = head(f"{SITE_NAME} · Get ready",
-  "A simple, calm checklist to prepare your home, family and boat for the rain, wind and rough seas expected in the Maldives on 10–14 December.", "ready.html") + nav("ready.html") + page_head(
-  "Get ready", "Am I ready?", "Simple, low-cost steps. Worth doing even if the weather turns out milder.", fx=FX_SUN) + f'''
+  "A simple, calm checklist to keep your home, family and boat safe after Kaani and in future rough weather.", "ready.html") + nav("ready.html") + page_head(
+  "Get ready", "Am I ready?", "Simple, low-cost steps. Useful for recovery now and for future rough weather.", fx=FX_SUN) + f'''
 <main id="main"><div class="wrap stack">
 <section class="card reveal" id="readyCard"><h2>Your checklist</h2><p class="sub">Tap what you have already done. Your ticks stay on this device only.</p>
 <div class="checks" id="checks"></div>
@@ -274,11 +274,11 @@ ready = head(f"{SITE_NAME} · Get ready",
 </ol></section>
 <section class="sand reveal"><div class="t">Fishermen and boat operators</div>
 <ul class="bits">
-<li>RSMC: do not go out along and off the Maldives until 12 December.</li>
-<li>Seas very rough to rough until the morning of 12 December, improving after that (RSMC).</li>
+<li>MMS declared normal weather from 4 AM on 12 December. No active MMS alerts.</li>
+<li>RSMC had advised fishermen not to go out along and off the Maldives until 12 December.</li>
 <li>Check the latest MMS update before any sea trip.</li>
 <li>Check moorings and safety equipment.</li>
-<li>Secure vessels well before the weather changes.</li>
+<li>Secure vessels well before rough weather arrives.</li>
 <li>Follow NDMA and MNDF instructions.</li>
 </ul></section>
 </div></main>
